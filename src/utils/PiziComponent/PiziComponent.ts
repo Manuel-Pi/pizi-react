@@ -1,4 +1,5 @@
-import { ClassNameHelper, filterObject } from '../Utils'
+import { filterObject } from 'pizi-utils/objects'
+import { ClassNameHelper } from 'pizi-utils/dom'
 import { FormInputProps } from './FormInput'
 
 export type Theme = 'default' | 'alt'
