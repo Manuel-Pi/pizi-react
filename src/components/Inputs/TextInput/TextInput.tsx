@@ -1,23 +1,18 @@
 import { useState, type ComponentProps } from 'react'
 import { Field } from '@base-ui/react/field'
 import { twMerge } from 'tailwind-merge'
-import type { Color } from '../../../utils/PiziComponent/PiziComponent'
+import { FormField, type FormFieldProps } from '../FormField'
 
-export interface TextInputProps extends Omit<ComponentProps<'input'>, 'color' | 'size'> {
-	label: string
-	/** Shown as is, for example an error returned by an action. Without it, the browser's own message is shown on blur */
-	error?: string
-	color?: Color
+export interface TextInputProps extends FormFieldProps, Omit<ComponentProps<'input'>, 'size' | keyof FormFieldProps> {
 	/** Name of the button that shows the password, for screen readers */
 	revealLabel?: string
 }
 
-export const TextInput = ({ label, error, color = 'main', revealLabel = 'Show password', className, name, disabled, type = 'text', autoComplete, ...props }: TextInputProps) => {
+export const TextInput = ({ label, error, color, className, name, disabled, revealLabel = 'Show password', type = 'text', autoComplete, ...props }: TextInputProps) => {
 	const [revealed, setRevealed] = useState(false)
 	const password = type === 'password'
 
-	return <Field.Root data-tone={color} name={name} disabled={disabled} invalid={error ? true : undefined} validationMode="onBlur" className={twMerge('flex max-w-72 flex-col gap-1', className)}>
-		<Field.Label className="text-sm text-muted">{label}</Field.Label>
+	return <FormField {...{ label, error, color, className, name, disabled }}>
 		<div className="relative">
 			<Field.Control {...props}
 				type={revealed ? 'text' : type}
@@ -33,6 +28,5 @@ export const TextInput = ({ label, error, color = 'main', revealLabel = 'Show pa
 				<svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-none stroke-current stroke-2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
 			</button>}
 		</div>
-		{error ? <Field.Error match className="text-sm text-error">{error}</Field.Error> : <Field.Error className="text-sm text-error"/>}
-	</Field.Root>
+	</FormField>
 }

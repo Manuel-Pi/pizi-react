@@ -2,6 +2,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState, type FormEvent } from 'react'
 import { Modal, ModalClose } from './Containers/Modal/Modal'
 import { Button } from './Controls/Button/Button'
+import { Switch } from './Controls/Switch/Switch'
+import { CheckBox } from './Inputs/CheckBox/CheckBox'
+import { NumberInput } from './Inputs/NumberInput/NumberInput'
+import { SelectInput } from './Inputs/SelectInput/SelectInput'
 import { TextInput } from './Inputs/TextInput/TextInput'
 
 const meta: Meta = { title: 'Demo' }
@@ -24,6 +28,10 @@ export const Default: StoryObj = {
 			<TextInput label="Nom" name="name" required/>
 			<TextInput label="Courriel" name="email" type="email" placeholder="nom@exemple.com" required/>
 			<TextInput label="Mot de passe" name="password" type="password" minLength={8} autoComplete="new-password" revealLabel="Afficher le mot de passe" required/>
+			<SelectInput label="Pays" name="country" placeholder="Choisir ..." options={[{ label: 'Canada', value: 'ca' }, { label: 'France', value: 'fr' }, { label: 'Italie', value: 'it' }]} required/>
+			<NumberInput label="Joueurs" name="players" defaultValue={2} min={1} max={8} decreaseLabel="Moins" increaseLabel="Plus"/>
+			<Switch label="Recevoir les nouvelles" name="news" defaultChecked/>
+			<CheckBox label="J'accepte les conditions" name="terms" required/>
 			<div className="flex justify-end gap-2">
 				<Button type="reset" appearance="simple">Effacer</Button>
 				<Button type="submit">Créer</Button>

@@ -1,44 +1,14 @@
-import React, { useId, useState } from 'react'
-import './checkbox.less'
-import { ClassNameHelper } from '../../../utils/Utils'
-import { FormInput, FormInputProps } from '../../../utils/PiziComponent/FormInput'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faCheck } from '@fortawesome/free-solid-svg-icons/faCheck'
-import { registerIcons } from "../../../utils/Utils"
-registerIcons(faCheck)
+import { Checkbox } from '@base-ui/react/checkbox'
+import { FormField, type FormFieldProps } from '../FormField'
 
-export interface CheckBoxProps extends FormInputProps<HTMLInputElement>{
-	onChange?: (value: boolean) => void
-	defaultValue?: boolean
-}
+export interface CheckBoxProps extends FormFieldProps, Omit<Checkbox.Root.Props, 'children' | keyof FormFieldProps> {}
 
-/**
- * CheckBox UI component
- */
-export const CheckBox: React.FC<CheckBoxProps> = ({
-	defaultValue = false,
-	onChange = () => null,
-	...props
-}) => {
-
-	const [checked, setChecked] = useState(defaultValue)
-	const inputId = useId()
-
-	return 	<FormInput 	inputName="pizi-checkbox" 
-						labelPosition={props.labelPosition}
-						className={ClassNameHelper({checked: checked, inline: props.labelPosition})}
-						{...{color: props.color, label: props.label}}
-						inputId={inputId}>
-				<input type="checkbox" 
-						id={inputId}
-						onChange={e => {
-							if(props.readOnly) return
-							setChecked(e.currentTarget.checked)
-							onChange(e.currentTarget.checked)
-						}}
-						checked={checked} 
-						readOnly={props.readOnly}
-						name={props.inputName}/>
-				{checked && <FontAwesomeIcon icon="check" className={"checkbox__input__checked animate__animated animate__bounceIn animate__faster"}/>}
-			</FormInput>
-}
+export const CheckBox = ({ label, error, color, className, name, disabled, ...props }: CheckBoxProps) =>
+	<FormField {...{ label, error, color, className, name, disabled }} layout="beside">
+		<Checkbox.Root {...props}
+			className="flex size-6 shrink-0 items-center justify-center rounded-[0.4em] border-3 border-teritary outline-offset-2 outline-(--tone) focus-visible:outline-2 data-invalid:border-error">
+			<Checkbox.Indicator className="text-(--tone) transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] data-ending-style:scale-0 data-starting-style:scale-0 motion-reduce:transition-none">
+				<svg viewBox="0 0 24 24" aria-hidden className="size-6 fill-none stroke-current stroke-4"><path d="M4 12l6 6L21 5"/></svg>
+			</Checkbox.Indicator>
+		</Checkbox.Root>
+	</FormField>

@@ -21,7 +21,7 @@ const components: Record<string, ReactElement> = {
 	Modal: <Modal title="t" trigger={<Button>visible</Button>}>a</Modal>,
 	NumberInput: <NumberInput label="visible"/>,
 	Pagination: <Pagination className="visible"/>,
-	SelectInput: <SelectInput options={[{ label: 'visible' }]}/>,
+	SelectInput: <SelectInput label="a" options={[{ label: 'visible', value: 'v' }]} defaultValue="v"/>,
 	Spinner: <Spinner type="cog" label="visible"/>,
 	Switch: <Switch label="visible"/>,
 	Table: <Table header={['visible']} data={[['a']]}/>,
@@ -46,8 +46,13 @@ test('Button can submit a form, and className wins over its own classes', () => 
 	expect(html).not.toContain('rounded-(')
 })
 
-test('TextInput links its label to its field, and shows the error', () => {
-	const html = renderToString(<TextInput label="Nom" name="nom" error="Déjà pris"/>)
+test.each([
+	['TextInput', <TextInput label="Nom" name="nom" error="Déjà pris"/>],
+	['NumberInput', <NumberInput label="Nom" name="nom" error="Déjà pris"/>],
+	['CheckBox', <CheckBox label="Nom" name="nom" error="Déjà pris"/>],
+	['Switch', <Switch label="Nom" name="nom" error="Déjà pris"/>]
+])('%s links its label to its field, and shows the error', (_, element) => {
+	const html = renderToString(element)
 	expect(html).toContain('name="nom"')
 	expect(html).toContain('aria-invalid="true"')
 	expect(html).toContain('Déjà pris')

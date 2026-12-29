@@ -4,8 +4,8 @@ import { Heading, HeadingProps } from "./components/Typography/Heading/Heading"
 import { ListInput } from "./components/Inputs/ListInput/ListInput"
 import { MenuApp, MenuAppProps, PiziRoute } from "./components/Containers/MenuApp/MenuApp"
 import { Modal, ModalClose, type ModalProps } from "./components/Containers/Modal/Modal"
-import { NumberInput } from "./components/Inputs/NumberInput/NumberInput"
-import { Switch } from "./components/Controls/Switch/Switch"
+import { NumberInput, type NumberInputProps } from "./components/Inputs/NumberInput/NumberInput"
+import { Switch, type SwitchProps } from "./components/Controls/Switch/Switch"
 import { Table } from "./components/Data/Table/Table"
 import { Tabs, Tab } from "./components/Containers/Tabs/Tabs"
 import { TextInput, type TextInputProps } from "./components/Inputs/TextInput/TextInput"
@@ -14,8 +14,8 @@ import { Button, type ButtonProps } from "./components/Controls/Button/Button"
 import { ButtonGroup } from "./components/Controls/ButtonGroup/ButtonGroup"
 import { Menu } from "./components/Sites/Menu/Menu"
 import { Link } from "./components/Typography/Links/Link"
-import { CheckBox } from "./components/Inputs/CheckBox/CheckBox"
-import { SelectInput } from "./components/Inputs/SelectInput/SelectInput"
+import { CheckBox, type CheckBoxProps } from "./components/Inputs/CheckBox/CheckBox"
+import { SelectInput, type SelectInputProps } from "./components/Inputs/SelectInput/SelectInput"
 import { List } from "./components/Typography/List/List"
 import { IAppProps, PiziApp } from "./components/Containers/App/App"
 import { get, list } from "./utils/Rest"
@@ -48,14 +48,18 @@ export {
     ButtonGroup,
     Pagination,
     Switch,
+    type SwitchProps,
     // Data
     Table, 
     Json,
     // Inputs
     CheckBox,
+    type CheckBoxProps,
     ListInput,
     NumberInput,
+    type NumberInputProps,
     SelectInput,
+    type SelectInputProps,
     TextInput,
     type TextInputProps,
     // Typography

@@ -1,39 +1,19 @@
-import React from 'react'
-import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Switch } from './Switch'
-import { Meta, StoryObj } from '@storybook/react-vite'
 
-const meta: Meta<typeof Switch> =  {
+const meta: Meta<typeof Switch> = {
 	title: 'Controls/Switch',
 	component: Switch,
-	argTypes: {
-		display: {
-		  defaultValue: defaultProps.display
-		},
-		appearance: {
-		  defaultValue: defaultProps.appearance
-		}
-	}
+	args: { label: 'Label du switch' }
 }
-  
+
 export default meta
 type Story = StoryObj<typeof Switch>
 
-const Template = ({...args}) => <Switch {...args}></Switch>
+export const Default: Story = {}
 
-export const Default: Story = {
-	render: Template,
-	args: {
-		label:"Label du switch",
-		defaultValue: true
-	}
-}
+export const Checked: Story = { args: { defaultChecked: true } }
 
-export const LabelRight: Story = {
-	render: Template,
-	args: {
-		label:"Label du switch",
-		defaultValue: true,
-		labelPosition: "right"
-	}
-}
+export const Color: Story = { args: { defaultChecked: true, color: 'success' } }
+
+export const Disabled: Story = { args: { defaultChecked: true, disabled: true } }
