@@ -1,9 +1,15 @@
 @charset "UTF-8";
-/* Normalize */
-@import "bootstrap/dist/css/bootstrap-reboot.css";
 @import "animate.css/animate.css";
 @import (reference) "variables";
 @import (reference) "component-mixins";
+
+/* Same order as Tailwind, in case this file loads first: its utilities must win over these global rules */
+@layer theme, base, components, utilities;
+
+@layer components{
+
+/* Normalize */
+@import (inline) "bootstrap/dist/css/bootstrap-reboot.css";
 
 html{
     font-size: @font-size;
@@ -63,6 +69,9 @@ body{
 }
 
 @import "typography";
+
+}
+
 @import "utilities";
 @import "container";
 

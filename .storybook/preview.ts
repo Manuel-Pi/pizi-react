@@ -1,3 +1,4 @@
+import "./preview.css"
 import "../src/styles/main.less"
 import { fas } from '@fortawesome/free-solid-svg-icons'
 import { fab } from '@fortawesome/free-brands-svg-icons'

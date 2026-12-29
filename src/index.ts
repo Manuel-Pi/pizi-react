@@ -3,14 +3,14 @@ import { Breakpoint, ClassNameHelper, debounce, GetBreakpoint, renderApp, isBrow
 import { Heading, HeadingProps } from "./components/Typography/Heading/Heading"
 import { ListInput } from "./components/Inputs/ListInput/ListInput"
 import { MenuApp, MenuAppProps, PiziRoute } from "./components/Containers/MenuApp/MenuApp"
-import { Modal } from "./components/Containers/Modal/Modal"
+import { Modal, ModalClose, type ModalProps } from "./components/Containers/Modal/Modal"
 import { NumberInput } from "./components/Inputs/NumberInput/NumberInput"
 import { Switch } from "./components/Controls/Switch/Switch"
 import { Table } from "./components/Data/Table/Table"
 import { Tabs, Tab } from "./components/Containers/Tabs/Tabs"
-import { InputValidation, TextInput } from "./components/Inputs/TextInput/TextInput"
+import { TextInput, type TextInputProps } from "./components/Inputs/TextInput/TextInput"
 import { Spinner } from "./components/Feedback/Spinner/Spinner"
-import { Button } from "./components/Controls/Button/Button"
+import { Button, type ButtonProps } from "./components/Controls/Button/Button"
 import { ButtonGroup } from "./components/Controls/ButtonGroup/ButtonGroup"
 import { Menu } from "./components/Sites/Menu/Menu"
 import { Link } from "./components/Typography/Links/Link"
@@ -37,11 +37,14 @@ export {
     Menu,
     type MenuAppProps,
     type PiziRoute,
-    Modal, 
+    Modal,
+    ModalClose,
+    type ModalProps,
     Tabs, 
     Tab,
     // Controls
     Button,
+    type ButtonProps,
     ButtonGroup,
     Pagination,
     Switch,
@@ -54,7 +57,7 @@ export {
     NumberInput,
     SelectInput,
     TextInput,
-    InputValidation,
+    type TextInputProps,
     // Typography
     Heading, 
     type HeadingProps,

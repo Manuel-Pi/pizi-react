@@ -1,31 +1,42 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import React from 'react'
-import { CleanProps, ComponentProps, GetComponentClassNames, InitProps } from '../../../utils/PiziComponent/PiziComponent'
-import './button.less'
-import { IconProp } from '@fortawesome/fontawesome-svg-core'
+import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import { Button as Base } from '@base-ui/react/button'
+import { twMerge } from 'tailwind-merge'
+import type { Appeareance, Color, Size } from '../../../utils/PiziComponent/PiziComponent'
 
-export interface ButtonProps extends ComponentProps<HTMLButtonElement> {
-	icon?: IconProp
-	iconLeft?: IconProp
-	iconRight?: IconProp
-	align?: 'right' | 'left' | 'center'
+const appearances: Record<Appeareance, string> = {
+	fill: 'border-(--tone) bg-(--tone) text-(--on-tone)',
+	border: 'border-(--tone) bg-transparent text-(--tone)',
+	simple: 'border-transparent bg-transparent text-(--tone)'
 }
 
-export const Button: React.FC<ButtonProps & React.ButtonHTMLAttributes<HTMLButtonElement>> = ({
-	icon,
-	iconLeft,
-	iconRight,
-	align,
-	...props
-}) => {
-	props = InitProps(props)
-	return <button
-			{...CleanProps(props)}
-			type="button"
-			className={GetComponentClassNames("pizi-button", props, { "icon": !!icon }, align, props.className)}>
-		{iconLeft && <FontAwesomeIcon icon={iconLeft} className="left" />}
-		{icon && <FontAwesomeIcon icon={icon} />}
-		{!icon && props.children}
-		{iconRight && <FontAwesomeIcon icon={iconRight} className="right" />}
-	</button>
+const sizes: Record<Size, string> = {
+	small: 'text-[0.8rem]',
+	medium: 'text-base',
+	large: 'text-2xl'
 }
+
+export type ButtonProps = Omit<ComponentProps<typeof Base>, 'className' | 'color' | 'children'> & {
+	color?: Color
+	appearance?: Appeareance
+	size?: Size
+	className?: string
+} & (
+	| { children: ReactNode, icon?: never }
+	/** Round button with only an icon: it needs a name for screen readers */
+	| { icon: ReactElement, 'aria-label': string, children?: never }
+)
+
+export const Button = ({ color = 'main', appearance = 'fill', size = 'medium', icon, className, children, ...props }: ButtonProps) =>
+	<Base data-tone={color} 
+		className={twMerge(
+			'inline-flex cursor-pointer items-center justify-center gap-[0.4em] rounded-(--radius-pizi) border-3 px-[0.6em] py-[0.3em] leading-normal font-light tracking-[0.02em]',
+			'outline-offset-2 outline-(--tone) transition-[filter] focus-visible:outline-2 not-data-disabled:hover:brightness-115 not-data-disabled:active:brightness-60',
+			'data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-[1em]',
+			appearances[appearance],
+			sizes[size],
+			icon && 'rounded-full p-[0.3em] [&_svg]:size-[1.2em]',
+			className
+		)}
+		{...props}>
+		{icon ?? children}
+	</Base>

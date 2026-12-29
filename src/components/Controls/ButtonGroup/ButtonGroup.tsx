@@ -1,5 +1,5 @@
 import React from 'react'
-import { Button, ButtonProps } from '../Button/Button'
+import { LegacyButton as Button, type LegacyButtonProps as ButtonProps } from '../Button/LegacyButton'
 import { CleanProps, ComponentProps, GetComponentClassNames, InitProps } from '../../../utils/PiziComponent/PiziComponent'
 import './button-group.less'
 

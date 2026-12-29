@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './alert.less'
 import { ComponentProps, GetComponentClassNames, InitProps } from '../../../utils/PiziComponent/PiziComponent'
-import { Button } from '../../Controls/Button/Button'
+import { LegacyButton as Button } from '../../Controls/Button/LegacyButton'
 import { faTimes } from '@fortawesome/free-solid-svg-icons/faTimes'
 import { registerIcons } from "../../../utils/Utils"
 registerIcons(faTimes)

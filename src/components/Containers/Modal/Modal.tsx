@@ -1,154 +1,56 @@
-import React, { ReactElement, useEffect, useState } from 'react'
-import './modal.less'
-import { ComponentProps, GetAltColorFromTest, GetComponentClassNames, InitProps } from '../../../utils/PiziComponent/PiziComponent'
-import { ClassNameHelper } from '../../../utils/Utils'
+import type { ReactElement, ReactNode } from 'react'
+import { Dialog } from '@base-ui/react/dialog'
+import { twMerge } from 'tailwind-merge'
+import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
 import { Button } from '../../Controls/Button/Button'
-import { Heading } from '../../Typography/Heading/Heading'
-import { ButtonGroup } from '../../Controls/ButtonGroup/ButtonGroup'
-import { Tab, TabProps, Tabs, TabsProps } from '../Tabs/Tabs'
-import { faTimes } from '@fortawesome/free-solid-svg-icons/faTimes'
-import { registerIcons } from "../../../utils/Utils"
-registerIcons(faTimes)
 
-export interface ModalProps extends ComponentProps<HTMLDivElement>{
-	type?: 'info' | 'confirm' | 'custom'
-	open?: boolean
-	onClose?: (closeActionName: string | undefined) => void | boolean
-	onClosed?: (closeActionName: string | undefined) => void
-	header?: string | React.ReactElement
-	closeButton?: boolean
-	actions?: React.ReactElement[]
-	confirmButtonDisabled?: () => boolean
-	fullScreen?: boolean
+const appearances: Record<Appeareance, string> = {
+	fill: 'border-(--tone) bg-(--tone) text-(--on-tone)',
+	border: 'border-(--tone) bg-surface text-foreground',
+	simple: 'border-transparent bg-surface text-foreground'
 }
 
-/**
- * Modal UI component
- */
-export const Modal: React.FC<ModalProps> = ({
-	type = "info",
-	open = false,
-	onClose = () => {},
-	onClosed = () => {},
-	header,
-	closeButton = false,
-	children,
-	actions = [],
-	confirmButtonDisabled = () => false,
-	className = "",
-	fullScreen = false,
-	...props
-}) => {
-	props = InitProps(props)
-	const [isClosed, setClosed] = useState(!open)
-	const [closedBy, setClosedBy] = useState<string | undefined>()
-	const [currentTab, setCurrentTab] = useState(0)
+export interface ModalProps extends Pick<Dialog.Root.Props, 'open' | 'defaultOpen' | 'onOpenChange' | 'onOpenChangeComplete'> {
+	title: string
+	children: ReactNode
+	/** Button that opens the modal. Without it, use `open` and `onOpenChange` */
+	trigger?: ReactElement
+	/** Buttons at the bottom. Put the ones that close the modal in <ModalClose render={<Button>…</Button>}/> */
+	actions?: ReactNode
+	color?: Color
+	appearance?: Appeareance
+	fullScreen?: boolean
+	/** Name of the cross, for screen readers */
+	closeLabel?: string
+	className?: string
+}
 
-	useEffect(() => {
-		if(open) {
-			document.body.classList.add("body-modal")
-			setClosed(false)
-		} else if(isClosed){
-			document.body.classList.remove("body-modal")
-		}
-	}, [open, isClosed])
+export const ModalClose = Dialog.Close
 
-	const closeModal = (event: React.MouseEvent<HTMLElement, MouseEvent>) => {
-		if(event.target instanceof HTMLButtonElement){
-			setClosedBy((event.target as HTMLButtonElement).name)
-			onClose((event.target as HTMLButtonElement).name)
-		}
-	}
+export const Modal = ({ title, children, trigger, actions, color = 'main', appearance = 'border', fullScreen, closeLabel = 'Close', className, ...props }: ModalProps) => {
+	const fill = appearance === 'fill'
 
-	const modalActions: React.ReactElement[] = []
-	if(type !== "custom"){
-		const color = GetAltColorFromTest(props.appearance === "fill", props.color)
-		if(type && (type !== "info" || !closeButton)){
-			modalActions.push(<Button key="confirm" color={color} name="confirm" disabled={confirmButtonDisabled()}>Ok</Button>)
-		}
-		if(type === 'confirm'){
-			modalActions.push(<Button key="cancel" color={color} name="cancel" appearance="border">Cancel</Button>)
-		}
-	}
-	modalActions.push(...actions)
-
-	let tabs: React.ReactElement<TabProps>[] = []
-	let currentTabEl: React.ReactElement
-	let childs: any = []
-	React.Children.forEach(children, (child) => {
-		if(React.isValidElement(child) && child.type === Tab) {
-			tabs.push(React.cloneElement(child as ReactElement<TabProps>, {
-				appearance: props.appearance,
-				color: props.color 
-			}))
-		} else if(React.isValidElement(child) && child.type === Tabs) {
-			childs.push(React.cloneElement(child as ReactElement<TabsProps>, {
-				color: props.color,
-				alt: true
-			}))
-		} else {
-			childs.push(child)
-		}
-	})
-
-	if(tabs.length){
-		currentTabEl = tabs.filter((tab, index) => index === currentTab)[0]
-		if(!currentTab) currentTabEl = tabs[0]
-	}
-
-	return <div className={ClassNameHelper("pizi-modal", className, {
-															"hidden": isClosed,
-															"pizi-modal-tabs": !!tabs.length
-														})}>
-				<div className={GetComponentClassNames("pizi-modal-container animate__animated", {
-									...props,
-									color: GetAltColorFromTest(!!tabs.length && props.appearance === "fill", props.color)
-								}, {
-									"animate__bounceIn": open,
-									"animate__bounceOut": !open,
-									"close-button": closeButton,
-									"full-screen": fullScreen
-								})} 
-					onAnimationEnd={e => { 
-						if(open) return
-						setClosed(true) 
-						onClosed(closedBy)
-					}}>
-					{
-						(header || tabs.length !== 0) && <header className={ClassNameHelper("border-alt-light", {"pizi-tabs": !!tabs.length})}>
-									{
-										typeof header === "string" ? <Heading tag="h1" className="alt">{header}</Heading> : header 
-									}
-									{
-										tabs.length ? 	<ul className={ClassNameHelper("border-light", props.appearance, props.color, { simple: !!tabs.length })}>
-														{
-															tabs.map((tab, index) => (tab.props.display === undefined || tab.props.display) && 	<li key={index} 
-																																					className={GetComponentClassNames("pizi-li", props, { current: index === currentTab })}>
-																																						<Button className={"no-active"}
-																																								color={ props.color }
-																																								appearance={"simple"}
-																																								alt={ props.appearance === "fill" }
-																																								size={ props.size }
-																																								onClick={() => setCurrentTab(index)}>{tab.props.title}</Button>
-																																				</li>)
-														}
-														</ul> : null
-									}
-									</header>
-					}
-					{
-						tabs.length ? currentTabEl! : <div className={ClassNameHelper("pizi-container", GetAltColorFromTest(props.appearance === "fill", props.color))}>
-														{childs}
-													</div>
-					}
-					{
-						!!modalActions.length && 	<footer className="border-alt-light">
-														<ButtonGroup onClick={closeModal} color={props.color} appearance="simple">
-															{modalActions}
-														</ButtonGroup>
-													</footer>
-					}
-					{closeButton && <Button name="close-cross" icon="times" align="right" className="alt" appearance={"simple"} onClick={closeModal}/>}
-				</div>
-			</div>
+	return <Dialog.Root {...props}>
+		{trigger && <Dialog.Trigger render={trigger}/>}
+		<Dialog.Portal>
+			<Dialog.Backdrop className="fixed inset-0 z-3000 bg-black/60 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0"/>
+			<Dialog.Popup data-tone={color}
+				className={twMerge(
+					'fixed inset-0 z-3000 m-auto flex h-fit max-h-[85dvh] w-fit max-w-[min(92vw,40rem)] flex-col rounded-(--radius-pizi) border-3 font-light shadow-2xl outline-none',
+					'transition duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] data-ending-style:scale-90 data-ending-style:opacity-0 data-starting-style:scale-90 data-starting-style:opacity-0 motion-reduce:transition-none',
+					appearances[appearance],
+					fullScreen && 'size-full max-h-none max-w-none rounded-none',
+					className
+				)}>
+				<header className="flex items-center justify-between gap-4 px-4 pt-3">
+					<Dialog.Title className={twMerge('m-0 border-0 text-3xl font-extralight', fill ? 'text-(--on-tone)' : 'text-(--tone)')}>{title}</Dialog.Title>
+					<Dialog.Close render={<Button appearance="simple" color={color} aria-label={closeLabel} className={fill ? 'text-(--on-tone) outline-(--on-tone)' : ''}
+						icon={<svg viewBox="0 0 24 24" aria-hidden className="stroke-current stroke-2"><path d="M5 5l14 14M19 5L5 19"/></svg>}/>}/>
+				</header>
+				{/* Focusable, so the keyboard can scroll it */}
+				<div tabIndex={0} className="grow overflow-auto px-4 py-3 -outline-offset-2 outline-current focus-visible:outline-2">{children}</div>
+				{actions && <footer className="flex flex-wrap justify-end gap-2 px-4 pb-4">{actions}</footer>}
+			</Dialog.Popup>
+		</Dialog.Portal>
+	</Dialog.Root>
 }

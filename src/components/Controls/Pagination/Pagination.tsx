@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Button } from '../Button/Button'
+import { LegacyButton as Button } from '../Button/LegacyButton'
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup'
 import { ComponentProps, InitProps } from '../../../utils/PiziComponent/PiziComponent'
 import './pagination.less'

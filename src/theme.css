@@ -1,0 +1,30 @@
+@source "./";
+
+/* Static: always written to the page, so an app can also change a color on one part of it */
+@theme static {
+	--color-main: peru;
+	--color-secondary: #111;
+	--color-teritary: #888;
+	--color-blue: #85c1e9;
+	--color-success: #2ecc71;
+	--color-warn: #f1c40f;
+	--color-error: #ec7063;
+
+	--color-surface: #111;
+	--color-foreground: #ddd;
+	--color-muted: #999;
+
+	--radius-pizi: 0.8em;
+}
+
+/* A component with a color writes data-tone, then only uses --tone and --on-tone, the text color on top of it */
+@layer components {
+	[data-tone] { --on-tone: var(--color-secondary); }
+	[data-tone="main"] { --tone: var(--color-main); }
+	[data-tone="secondary"] { --tone: var(--color-secondary); --on-tone: var(--color-main); }
+	[data-tone="teritary"] { --tone: var(--color-teritary); }
+	[data-tone="blue"] { --tone: var(--color-blue); }
+	[data-tone="success"] { --tone: var(--color-success); }
+	[data-tone="warn"] { --tone: var(--color-warn); }
+	[data-tone="error"] { --tone: var(--color-error); }
+}

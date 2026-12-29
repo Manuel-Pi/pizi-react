@@ -6,7 +6,7 @@ import { Link } from "../../Typography/Links/Link"
 import { faGhost } from '@fortawesome/free-solid-svg-icons/faGhost'
 import { faBug } from '@fortawesome/free-solid-svg-icons/faBug'
 import { ClassNameHelper, registerIcons } from "../../../utils/Utils"
-import { Button } from "../../Controls/Button/Button"
+import { LegacyButton as Button } from "../../Controls/Button/LegacyButton"
 registerIcons(faGhost, faBug)
 
 export const ErrorScreen: React.FC<React.HTMLAttributes<HTMLDivElement>> = (props) => {

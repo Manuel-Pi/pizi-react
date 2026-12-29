@@ -1,3 +1,5 @@
 tsconfig.json
-webpack.config.js
 .storybook
+.fttemplates
+*.stories.tsx
+*.test.tsx

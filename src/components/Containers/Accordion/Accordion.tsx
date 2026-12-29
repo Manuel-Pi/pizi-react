@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import './accordion.less'
 import { ComponentProps, GetComponentClassNames, GetProps, InitProps } from '../../../utils/PiziComponent/PiziComponent'
 import { ClassNameHelper } from '../../../utils/Utils'
-import { Button } from '../../Controls/Button/Button'
+import { LegacyButton as Button } from '../../Controls/Button/LegacyButton'
 import { Heading } from '../../Typography/Heading/Heading'
 
 /**

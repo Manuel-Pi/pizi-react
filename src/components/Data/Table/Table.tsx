@@ -1,6 +1,6 @@
 import React, { ReactElement, useEffect, useState, useCallback } from 'react'
 import { ClassNameHelper } from '../../../utils/Utils'
-import { Button } from '../../Controls/Button/Button'
+import { LegacyButton as Button } from '../../Controls/Button/LegacyButton'
 import { Pagination, PaginationProps } from '../../Controls/Pagination/Pagination'
 import { ComponentProps, GetComponentClassNames, InitProps, GetAltColor, CleanProps, GetAltColorFromTest, GetProps } from '../../../utils/PiziComponent/PiziComponent'
 import './table.less';

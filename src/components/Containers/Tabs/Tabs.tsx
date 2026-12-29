@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, ReactElement } from 'react'
 import './tabs.less'
 import { ComponentProps, GetComponentClassNames, GetProps, InitProps } from '../../../utils/PiziComponent/PiziComponent'
 import { ClassNameHelper } from '../../../utils/Utils'
-import { Button } from '../../Controls/Button/Button'
+import { LegacyButton as Button } from '../../Controls/Button/LegacyButton'
 
 export interface TabProps extends Omit<ComponentProps, 'title'> {
 	title?: React.JSX.Element | string

@@ -1,102 +1,38 @@
-import React, { useState, useEffect, Ref} from 'react'
-import './text-input.less'
-import { ClassNameHelper } from '../../../utils/Utils'
-import { FormInput, FormInputProps } from '../../../utils/PiziComponent/FormInput'
-import { Button } from '../../Controls/Button/Button'
-import { registerIcons } from "../../../utils/Utils"
-import { faEye } from '@fortawesome/free-regular-svg-icons/faEye'
-import { faEyeSlash } from '@fortawesome/free-regular-svg-icons/faEyeSlash'
-registerIcons(faEye, faEyeSlash)
+import { useState, type ComponentProps } from 'react'
+import { Field } from '@base-ui/react/field'
+import { twMerge } from 'tailwind-merge'
+import type { Color } from '../../../utils/PiziComponent/PiziComponent'
 
-export interface TextInputProps extends FormInputProps<HTMLInputElement>{
-	defaultValue?: string
-	type?: string
-	valdationRegex?: RegExp
-	valdationMessage?: string
-	onChange?: (value: string) => void 
-	onError?: (hasError: boolean) => void
-	onKeyEnter?: () => void
-	forwardRef?: Ref<HTMLInputElement>
+export interface TextInputProps extends Omit<ComponentProps<'input'>, 'color' | 'size'> {
+	label: string
+	/** Shown as is, for example an error returned by an action. Without it, the browser's own message is shown on blur */
+	error?: string
+	color?: Color
+	/** Name of the button that shows the password, for screen readers */
+	revealLabel?: string
 }
 
-export const InputValidation = {
-	text: {
-		regex: /^\w*$/,
-		message: "this value is not allowed!"
-	},
-	password: {
-		regex: /^[^\s]{8,}$/,
-		message: "8 character minimum"
-	},
-	email: {
-		regex: /(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21\x23-\x5b\x5d-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\x01-\x08\x0b\x0c\x0e-\x1f\x21-\x5a\x53-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])+)\])/,
-		message: "email not valid"
-	},
-	code: {
-		regex: /^\d{6}$/,
-		message: "6 numbers"
-	},
-}
+export const TextInput = ({ label, error, color = 'main', revealLabel = 'Show password', className, name, disabled, type = 'text', autoComplete, ...props }: TextInputProps) => {
+	const [revealed, setRevealed] = useState(false)
+	const password = type === 'password'
 
-/**
- * TextInput UI component
- */
-export const TextInput: React.FC<TextInputProps & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "onError">> = ({
-	type = 'text',
-	valdationRegex,
-	valdationMessage = "this value is not allowed!",
-	onChange = (value: string) => null,
-	onError = (hasError: boolean) => null,
-	onKeyEnter = () => null,
-	defaultValue = "",
-	forwardRef= null,
-	display,
-	...props
-}) => {
-
-	const [value, setValue] = useState(defaultValue)
-	const [error, setError] = useState(props.error)
-	const [inputType, setType] = useState(type)
-
-	const validate = () => {
-		if(props.readOnly) return
-		// Check for error
-		let hasError = false;
-		let regExp = valdationRegex;
-		switch(type){
-			case "text":
-				regExp = regExp || /^\w*$/
-				hasError = !value || !value.match(regExp)
-		}
-		setError(hasError ? valdationMessage : undefined)
-		onError(hasError)
-	}
-
-	useEffect(() => setValue(defaultValue), [defaultValue])
-	useEffect(() => setError(props.error), [props.error])
-	useEffect(() => setType(type), [type])
-
-	return 	<FormInput inputName="pizi-text-input" 
-				className={ClassNameHelper({color: props.color}, props.className)}
-				{...{color: props.color, label: props.label, error, appearance: props.appearance, display: display}}>
-				<input 	{...props as React.HTMLAttributes<HTMLInputElement>}
-						type={inputType} 
-						ref={forwardRef}
-						name={props.inputName}
-						className={ClassNameHelper({password: type === "password"})}
-						value={value} 
-						autoFocus={props.autoFocus}
-						onBlur={validate}
-						onChange={(e) => {
-							setValue(e.currentTarget.value)
-							error && validate()
-							onChange(e.currentTarget.value)
-						}}
-						placeholder={props.placeholder}
-						readOnly={props.readOnly}
-						onKeyDown={event => {
-							if(event.key === 'Enter') onKeyEnter()
-						}}/>
-					<Button display={type === "password" && !!value} icon={inputType === "password" ? faEye: faEyeSlash} appearance="simple" color="teritary" className='password-show-button' onClick={() => setType(inputType === "password" ? "text": "password")}/>
-			</FormInput>
+	return <Field.Root data-tone={color} name={name} disabled={disabled} invalid={error ? true : undefined} validationMode="onBlur" className={twMerge('flex max-w-72 flex-col gap-1', className)}>
+		<Field.Label className="text-sm text-muted">{label}</Field.Label>
+		<div className="relative">
+			<Field.Control {...props}
+				type={revealed ? 'text' : type}
+				// A revealed password is a text field: the browser must not save it in its history
+				autoComplete={revealed ? 'off' : autoComplete}
+				className={twMerge(
+					'w-full border-b-2 border-muted bg-transparent py-1 text-xl font-light text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted placeholder:italic',
+					'focus:border-(--tone) focus:shadow-[0_2px_0_var(--tone)] data-disabled:opacity-50 data-invalid:border-error',
+					password && 'pr-9'
+				)}/>
+			{password && <button type="button" aria-label={revealLabel} aria-pressed={revealed} disabled={disabled} onClick={() => setRevealed(!revealed)}
+				className="absolute inset-y-0 right-0 cursor-pointer rounded-(--radius-pizi) px-2 text-muted outline-(--tone) focus-visible:outline-2 aria-pressed:text-(--tone)">
+				<svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-none stroke-current stroke-2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+			</button>}
+		</div>
+		{error ? <Field.Error match className="text-sm text-error">{error}</Field.Error> : <Field.Error className="text-sm text-error"/>}
+	</Field.Root>
 }
