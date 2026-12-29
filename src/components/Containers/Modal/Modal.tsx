@@ -72,7 +72,7 @@ export const Modal: React.FC<ModalProps> = ({
 	}
 	modalActions.push(...actions)
 
-	let tabs: React.ReactElement[] = []
+	let tabs: React.ReactElement<TabProps>[] = []
 	let currentTabEl: React.ReactElement
 	let childs: any = []
 	React.Children.forEach(children, (child) => {

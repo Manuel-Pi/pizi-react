@@ -1,7 +1,7 @@
 import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { [FTName] } from './[FTName]'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof [FTName]> =  {
 	title: '[FTName]',

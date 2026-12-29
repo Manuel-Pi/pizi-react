@@ -19,7 +19,7 @@ import { SelectInput } from "./components/Inputs/SelectInput/SelectInput"
 import { List } from "./components/Typography/List/List"
 import { IAppProps, PiziApp } from "./components/Containers/App/App"
 import { get, list } from "./utils/Rest"
-import { Accordion } from "./components/Containers/Accordion/Accordion"
+import { Accordion, AccordionItem } from "./components/Containers/Accordion/Accordion"
 import { Pagination } from "./components/Controls/Pagination/Pagination"
 import { Alert } from "./components/Feedback/Alert/Alert"
 import { Token, TokenContext } from "./utils/Token"
@@ -30,12 +30,13 @@ const REST = { get, list }
 export {
     // Containers
     Accordion,
-    IAppProps,
+    AccordionItem,
+    type IAppProps,
     PiziApp,
     MenuApp,
     Menu,
-    MenuAppProps,
-    PiziRoute,
+    type MenuAppProps,
+    type PiziRoute,
     Modal, 
     Tabs, 
     Tab,
@@ -56,7 +57,7 @@ export {
     InputValidation,
     // Typography
     Heading, 
-    HeadingProps,
+    type HeadingProps,
     Link,
     List,
     // Feedback
@@ -78,6 +79,6 @@ export {
     TokenContext,
     getServerState,
     createAppContext,
-    IAppContextData,
-    AppContext
+    type IAppContextData,
+    type AppContext
 }

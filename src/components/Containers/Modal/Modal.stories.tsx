@@ -2,11 +2,11 @@ import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { Modal } from './Modal'
 import { Heading } from '../../Typography/Heading/Heading'
-import { action } from '@storybook/addon-actions'
+import { action } from 'storybook/actions'
 import { Button } from '../../Controls/Button/Button'
-import { useArgs } from '@storybook/preview-api'
+import { useArgs } from 'storybook/preview-api'
 import { Tab } from '../Tabs/Tabs'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof Modal> = {
 	title: 'Containers/Modal',

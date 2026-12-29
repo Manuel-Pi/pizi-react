@@ -2,7 +2,7 @@ import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { Table } from './Table'
 import { Pagination } from '../../Controls/Pagination/Pagination'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof Table> = {
 	title: 'Data/Table',

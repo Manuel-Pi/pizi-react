@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { SelectInput } from './SelectInput'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof SelectInput> =  {
 	title: 'inputs/SelectInput',
@@ -31,7 +31,7 @@ const TemplateOnChange = (args: any) => {
 			</>
 }
 
-const TemplateLoading = (props) => {
+const TemplateLoading = (props: any) => {
 	const [options, setOptions] = useState(props.options)
 	setTimeout(() => {
 		setOptions([

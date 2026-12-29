@@ -1,7 +1,7 @@
 import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { TextInput } from './TextInput'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof TextInput> = {
 	title: 'Inputs/TextInput',

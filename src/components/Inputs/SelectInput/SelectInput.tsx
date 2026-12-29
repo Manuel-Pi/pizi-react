@@ -27,10 +27,10 @@ export const SelectInput: React.FC<SelectInputProps> = ({
 }) => {
 
 	const [options, setOptions] = useState(props.options)
-	const selectRef = useRef(null)
+	const selectRef = useRef<HTMLSelectElement>(null)
 
 	useEffect(() => {
-		if(props.multiple && !props.itemsSize) autoHeight(selectRef)
+		if(props.multiple && !props.itemsSize) autoHeight(selectRef.current!)
 	}, [selectRef, props.itemsSize, props.options])
 
 	useEffect(() => {

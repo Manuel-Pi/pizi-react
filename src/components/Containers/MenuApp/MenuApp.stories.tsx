@@ -2,9 +2,9 @@ import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { MenuApp } from './MenuApp'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Link } from '../../Typography/Links/Link'
-import { Outlet, useParams } from 'react-router-dom'
+import { Outlet, useParams } from 'react-router'
 
 const meta: Meta<typeof MenuApp> = {
 	title: 'Containers/MenuApp',

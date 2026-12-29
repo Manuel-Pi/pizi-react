@@ -1,8 +1,8 @@
 import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 import { Link } from './Link'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter } from 'react-router'
 
 const meta: Meta<typeof Link> = {
 	title: 'Typography/Links',
@@ -13,9 +13,6 @@ const meta: Meta<typeof Link> = {
 		},
 		color: {
 		  defaultValue: defaultProps.color
-		},
-		appearance: {
-		  defaultValue: 'simple'
 		}
 	}
 }

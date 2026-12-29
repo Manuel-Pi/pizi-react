@@ -7,7 +7,7 @@ import { Button } from '../../Controls/Button/Button'
 import { MenuItem } from './MenuItem'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { PiziRoute } from './MenuApp'
-import { NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router'
 import { faBars } from '@fortawesome/free-solid-svg-icons/faBars'
 import { faUser } from '@fortawesome/free-solid-svg-icons/faUser'
 import { registerIcons } from "../../../utils/Utils"

@@ -1,7 +1,13 @@
 import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
-import { App } from './App'
-import type { Meta, StoryObj } from '@storybook/react'
+import { PiziApp } from './App'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+
+class App extends PiziApp<any, any, any> {
+	renderApp(){
+		return <p>Contenu de l'application</p>
+	}
+}
 
 const meta: Meta<typeof App> =  {
 	title: 'App',

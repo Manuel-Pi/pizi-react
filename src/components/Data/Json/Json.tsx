@@ -31,7 +31,7 @@ export const Json: React.FC<JsonProps> = ({ json, ...props }) => {
 			if(object.match(REGEX.url)) return <span key={keyPrefix} className="json-string url">
 													<a className='pizi-link' href={object}>{object}</a>
 												</span>
-			if(object.match(REGEX.phone)) return <span key={keyPrefix} className="json-string phone">
+			if(object.match(REGEX.phone_us)) return <span key={keyPrefix} className="json-string phone">
 													<a className='pizi-link' href={`phoneto:${object}`}>{object}</a>
 												</span>
 			if(object.match(REGEX.date)) return <span key={keyPrefix} className="json-string date">{object}</span>

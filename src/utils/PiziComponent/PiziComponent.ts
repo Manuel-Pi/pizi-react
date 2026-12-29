@@ -1,5 +1,5 @@
 import { filterObject } from 'pizi-utils/objects'
-import { ClassNameHelper } from 'pizi-utils/dom'
+import { ClassNameHelper } from '../Utils'
 import { FormInputProps } from './FormInput'
 
 export type Theme = 'default' | 'alt'

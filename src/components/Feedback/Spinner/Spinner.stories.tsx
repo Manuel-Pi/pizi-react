@@ -1,7 +1,7 @@
 import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { Spinner } from './Spinner'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof Spinner> =  {
 	title: 'Feedback/Spinner',

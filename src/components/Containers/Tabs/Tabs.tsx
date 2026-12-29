@@ -5,7 +5,7 @@ import { ClassNameHelper } from '../../../utils/Utils'
 import { Button } from '../../Controls/Button/Button'
 
 export interface TabProps extends Omit<ComponentProps, 'title'> {
-	title?: JSX.Element | string
+	title?: React.JSX.Element | string
 	default?: boolean
 }
 

@@ -10,8 +10,8 @@ export const ButtonGroup: React.FC<ButtonGroupProps> = (props) => {
 	return 	<div {...CleanProps(props)} className={GetComponentClassNames("pizi-button-group", props)}>
 				{
 					React.Children.map(props.children, child => {
-						if(!React.isValidElement(child) || child.type !== Button) return child
-						return React.cloneElement(child as React.ReactElement<ButtonProps>, {
+						if(!React.isValidElement<ButtonProps>(child) || child.type !== Button) return child
+						return React.cloneElement(child, {
 							color: child.props.color || props.color,
 							size: child.props.size || props.size,
 							alt: child.props.alt || props.appearance === "fill",

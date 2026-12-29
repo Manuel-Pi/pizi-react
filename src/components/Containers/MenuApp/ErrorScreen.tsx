@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import React, { useState } from "react"
-import { Navigate, redirect, useRouteError } from "react-router-dom"
+import { Navigate, redirect, useRouteError } from 'react-router'
 import './error.less'
 import { Link } from "../../Typography/Links/Link"
 import { faGhost } from '@fortawesome/free-solid-svg-icons/faGhost'

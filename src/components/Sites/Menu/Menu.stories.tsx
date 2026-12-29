@@ -1,7 +1,7 @@
 import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { Menu } from './Menu'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 
 const meta: Meta<typeof Menu> =  {

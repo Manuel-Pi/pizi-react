@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import React from "react";
 import { CleanProps, ComponentProps, GetComponentClassNames } from "../../../utils/PiziComponent/PiziComponent";
 import './menu-item.less';
-import { NavLink } from "react-router-dom";
+import { NavLink } from 'react-router';
 
 export interface MenuItemProps extends Omit<ComponentProps, 'ref'>{
     icon?: IconName

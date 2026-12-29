@@ -2,7 +2,7 @@ import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { Tab, Tabs } from './Tabs'
 import { Heading } from '../../Typography/Heading/Heading'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof Tabs> =  {
 	title: 'Containers/Tabs',
@@ -16,9 +16,6 @@ const meta: Meta<typeof Tabs> =  {
 		},
 		appearance: {
 		  defaultValue: defaultProps.appearance
-		},
-		tabsPosition: {
-			defaultValue: "top"
 		}
 	}
 }

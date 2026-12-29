@@ -1,7 +1,7 @@
 import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { Switch } from './Switch'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof Switch> =  {
 	title: 'Controls/Switch',
@@ -9,9 +9,6 @@ const meta: Meta<typeof Switch> =  {
 	argTypes: {
 		display: {
 		  defaultValue: defaultProps.display
-		},
-		color: {
-		  defaultValue: null
 		},
 		appearance: {
 		  defaultValue: defaultProps.appearance

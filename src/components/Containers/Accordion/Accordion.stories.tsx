@@ -2,7 +2,7 @@ import React from 'react'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
 import { Accordion, AccordionItem } from './Accordion'
 import { Heading } from '../../Typography/Heading/Heading'
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof Accordion> =  {
 	title: 'Containers/Accordion',

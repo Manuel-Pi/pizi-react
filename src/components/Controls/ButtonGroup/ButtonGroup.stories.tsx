@@ -2,7 +2,7 @@ import React from 'react'
 import { ButtonGroup } from './ButtonGroup'
 import { Button } from '../Button/Button'
 import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
-import { Meta, StoryObj } from '@storybook/react'
+import { Meta, StoryObj } from '@storybook/react-vite'
 
 const meta: Meta<typeof ButtonGroup> =  {
 	title: 'Controls/Button Group',

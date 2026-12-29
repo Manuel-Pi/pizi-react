@@ -1,7 +1,7 @@
 import React from 'react'
 import { CleanProps, ComponentProps, InitProps } from '../../../utils/PiziComponent/PiziComponent'
 import './link.less'
-import { Link as RouterLink, LinkProps as RouterLinkProps } from 'react-router-dom'
+import { Link as RouterLink, LinkProps as RouterLinkProps } from 'react-router'
 import { ClassNameHelper } from '../../../utils/Utils'
 
 export interface LinkProps extends ComponentProps<HTMLAnchorElement>, Omit<RouterLinkProps, 'color'>{
