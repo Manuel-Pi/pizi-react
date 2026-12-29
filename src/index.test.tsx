@@ -4,11 +4,10 @@ import { renderToString } from 'react-dom/server'
 import { MemoryRouter } from 'react-router'
 import * as pizi from './index'
 
-const { Accordion, AccordionItem, Alert, Button, ButtonGroup, CheckBox, Heading, Json, Link, List, ListInput, Menu, Modal, NumberInput, Pagination, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextInput } = pizi
+const { Accordion, AccordionItem, Alerts, Button, ButtonGroup, CheckBox, Heading, Json, Link, List, ListInput, Menu, Modal, NumberInput, Pagination, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextInput } = pizi
 
 const components: Record<string, ReactElement> = {
 	Accordion: <Accordion><AccordionItem title="visible">a</AccordionItem></Accordion>,
-	Alert: <Alert>visible</Alert>,
 	Button: <Button>visible</Button>,
 	ButtonGroup: <ButtonGroup><Button>visible</Button></ButtonGroup>,
 	CheckBox: <CheckBox label="visible"/>,
@@ -35,9 +34,17 @@ for(const [name, element] of Object.entries(components)){
 
 test('every exported component is tested, except the ones that need a router of their own', () => {
 	const exported = Object.keys(pizi).filter(name => /^[A-Z][a-z]/.test(name))
-	const others = ['AccordionItem', 'ClassNameHelper', 'GetBreakpoint', 'MenuApp', 'ModalClose', 'PiziApp', 'Tab', 'Token', 'TokenContext']
+	const others = ['AccordionItem', 'Alerts', 'ClassNameHelper', 'GetBreakpoint', 'MenuApp', 'ModalClose', 'PiziApp', 'Tab', 'Token', 'TokenContext']
 	expect(exported.sort()).toEqual([...Object.keys(components), ...others].sort())
 })
+
+test('Tabs shows its default panel on the server, and skips a conditional tab', () => {
+	const html = renderToString(<Tabs defaultValue={1}><Tab title="a">un</Tab>{false}<Tab title="b">deux</Tab></Tabs>)
+	expect(html).toContain('deux')
+	expect(html.match(/role="tab"/g)).toHaveLength(2)
+})
+
+test('Alerts waits for the browser', () => expect(renderToString(<Alerts/>)).not.toContain('role="alert'))
 
 test('Button can submit a form, and className wins over its own classes', () => {
 	const html = renderToString(<Button type="submit" className="rounded-none">ok</Button>)

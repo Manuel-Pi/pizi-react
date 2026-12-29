@@ -2,10 +2,12 @@ import type { ReactElement, ReactNode } from 'react'
 import { Dialog } from '@base-ui/react/dialog'
 import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
+import { filled } from '../../../utils/styles'
 import { Button } from '../../Controls/Button/Button'
+import { CrossIcon } from '../../CrossIcon'
 
 const appearances: Record<Appeareance, string> = {
-	fill: 'border-(--tone) bg-(--tone) text-(--on-tone)',
+	fill: filled,
 	border: 'border-(--tone) bg-surface text-foreground',
 	simple: 'border-transparent bg-surface text-foreground'
 }
@@ -44,8 +46,7 @@ export const Modal = ({ title, children, trigger, actions, color = 'main', appea
 				)}>
 				<header className="flex items-center justify-between gap-4 px-4 pt-3">
 					<Dialog.Title className={twMerge('m-0 border-0 text-3xl font-extralight', fill ? 'text-(--on-tone)' : 'text-(--tone)')}>{title}</Dialog.Title>
-					<Dialog.Close render={<Button appearance="simple" color={color} aria-label={closeLabel} className={fill ? 'text-(--on-tone) outline-(--on-tone)' : ''}
-						icon={<svg viewBox="0 0 24 24" aria-hidden className="stroke-current stroke-2"><path d="M5 5l14 14M19 5L5 19"/></svg>}/>}/>
+					<Dialog.Close render={<Button appearance="simple" color={color} aria-label={closeLabel} icon={<CrossIcon/>} className={fill ? 'text-(--on-tone) outline-(--on-tone)' : ''}/>}/>
 				</header>
 				{/* Focusable, so the keyboard can scroll it */}
 				<div tabIndex={0} className="grow overflow-auto px-4 py-3 -outline-offset-2 outline-current focus-visible:outline-2">{children}</div>

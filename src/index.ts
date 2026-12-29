@@ -7,7 +7,7 @@ import { Modal, ModalClose, type ModalProps } from "./components/Containers/Moda
 import { NumberInput, type NumberInputProps } from "./components/Inputs/NumberInput/NumberInput"
 import { Switch, type SwitchProps } from "./components/Controls/Switch/Switch"
 import { Table } from "./components/Data/Table/Table"
-import { Tabs, Tab } from "./components/Containers/Tabs/Tabs"
+import { Tabs, Tab, type TabProps, type TabsProps } from "./components/Containers/Tabs/Tabs"
 import { TextInput, type TextInputProps } from "./components/Inputs/TextInput/TextInput"
 import { Spinner } from "./components/Feedback/Spinner/Spinner"
 import { Button, type ButtonProps } from "./components/Controls/Button/Button"
@@ -19,9 +19,9 @@ import { SelectInput, type SelectInputProps } from "./components/Inputs/SelectIn
 import { List } from "./components/Typography/List/List"
 import { IAppProps, PiziApp } from "./components/Containers/App/App"
 import { get, list } from "./utils/Rest"
-import { Accordion, AccordionItem } from "./components/Containers/Accordion/Accordion"
+import { Accordion, AccordionItem, type AccordionItemProps, type AccordionProps } from "./components/Containers/Accordion/Accordion"
 import { Pagination } from "./components/Controls/Pagination/Pagination"
-import { Alert } from "./components/Feedback/Alert/Alert"
+import { Alerts, showAlert, type AlertOptions, type AlertsProps } from "./components/Feedback/Alert/Alerts"
 import { Token, TokenContext } from "./utils/Token"
 import { Json } from "./components/Data/Json/Json"
 
@@ -31,6 +31,8 @@ export {
     // Containers
     Accordion,
     AccordionItem,
+    type AccordionItemProps,
+    type AccordionProps,
     type IAppProps,
     PiziApp,
     MenuApp,
@@ -40,8 +42,10 @@ export {
     Modal,
     ModalClose,
     type ModalProps,
-    Tabs, 
+    Tabs,
     Tab,
+    type TabProps,
+    type TabsProps,
     // Controls
     Button,
     type ButtonProps,
@@ -69,7 +73,10 @@ export {
     List,
     // Feedback
     Spinner,
-    Alert,
+    Alerts,
+    showAlert,
+    type AlertOptions,
+    type AlertsProps,
     // Utils
     ClassNameHelper,
     debounce,

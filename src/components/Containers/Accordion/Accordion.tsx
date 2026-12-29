@@ -1,89 +1,38 @@
-import React, { useEffect, useRef, useState } from 'react'
-import './accordion.less'
-import { ComponentProps, GetComponentClassNames, GetProps, InitProps } from '../../../utils/PiziComponent/PiziComponent'
-import { ClassNameHelper } from '../../../utils/Utils'
-import { LegacyButton as Button } from '../../Controls/Button/LegacyButton'
-import { Heading } from '../../Typography/Heading/Heading'
+import type { ReactNode } from 'react'
+import { Accordion as Base } from '@base-ui/react/accordion'
+import { twMerge } from 'tailwind-merge'
+import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
 
-/**
- * Accordion Item
- */
-export interface AccordionItemProps extends ComponentProps<HTMLDivElement>{
-	title: string
-	default?: boolean
+export interface AccordionProps extends Omit<Base.Root.Props<string>, 'className' | 'color' | 'orientation'> {
+	children: ReactNode
+	color?: Color
+	appearance?: Appeareance
+	className?: string
 }
 
-export const AccordionItem: React.FC<AccordionItemProps> = (props) => 
-	<div className={ClassNameHelper("pizi-accordion-item pizi-container")}>
-		{props.children}
-	</div>
+export const Accordion = ({ color = 'main', appearance = 'fill', className, ...props }: AccordionProps) =>
+	<Base.Root data-tone={color} data-appearance={appearance} className={twMerge('group/accordion flex flex-col gap-2 font-light', className)} {...props}/>
 
-/**
- * Accordion
- */
-export interface AccordionProps extends ComponentProps<HTMLDivElement>{
-	singleExpension?: boolean
-	statusIcon?: boolean
+export interface AccordionItemProps {
+	title: ReactNode
+	children: ReactNode
+	/** Needed to open it from Accordion, with `defaultValue` or `value` */
+	value?: string
+	disabled?: boolean
 }
 
-export const Accordion: React.FC<AccordionProps> = ({
-	singleExpension = true,
-	statusIcon = true,
-	...props
-}) => {
-	props = InitProps(props)
-	const listRef = useRef<HTMLUListElement>(null)
-	const [openItems, setOpenItems] = useState<number[]>([])
-
-	const items = React.Children.map(props.children, (child, index) => {
-		if(!React.isValidElement(child)) throw new Error(`Cannot allow non valid react element children inside accordion!`)
-		if(child.type !== AccordionItem) throw new Error(`Cannot allow children of type ${child.type} inside accordion!`)
-		return React.cloneElement(child as React.ReactElement<AccordionItemProps>, { key:index })
-	}) || []
-
-	const toogleItem = (index: number) => {
-		let items = [...openItems]
-		if(items.includes(index)){
-			singleExpension ? items = [] : items.splice(items.indexOf(index), 1)
-		} else {
-			singleExpension ? items = [index] : items.push(index)
-		}
-
-		openItems.forEach(setItemHeight)
-		setTimeout(() => setOpenItems(items), 0)
-	}
-
-	const setItemHeight = (index: number) => {
-		const listEl = listRef?.current
-		if(!listEl) return
-		const el = ((listEl.children[index] as HTMLElement).children[1] as HTMLElement)
-		el.style.height = `${el.children[0].getBoundingClientRect().height}px`
-		el.classList.remove("open")
-	}
-
-	useEffect(() => {
-		openItems.forEach(setItemHeight)
-	}, [openItems])
-
-	return <div className={ClassNameHelper("pizi-accordion")}>
-				<ul ref={listRef}>
-				{
-					items.map((item, index) => 	<li key={index} className={ClassNameHelper(GetComponentClassNames("item", props), { open: openItems.includes(index) })}>
-													<Heading tag="h3">
-														<Button onClick={() => toogleItem(index)} {...GetProps(props)}>{item.props.title}</Button>
-														<i className={GetComponentClassNames("", {
-															...GetProps(props),
-															alt: props.appearance === "fill" 
-														})}></i>
-													</Heading>
-													<div className="item-content" onTransitionEnd={e => {
-																									e.currentTarget.style.height = ""
-																									if(openItems.includes(index))e.currentTarget.classList.add("open")
-																								}}>
-														{item}
-													</div>
-												</li>)
-				}
-				</ul>
-	        </div>
-}
+export const AccordionItem = ({ title, children, ...props }: AccordionItemProps) =>
+	<Base.Item {...props}>
+		<Base.Header className="m-0 border-0 p-0 [font-size:inherit]">
+			<Base.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-4 rounded-(--radius-pizi) border-3 border-transparent px-[0.8em] py-[0.3em] text-left leading-normal font-light tracking-[0.02em] text-(--tone) outline-offset-2 outline-(--tone) transition-[filter] group-data-[appearance=border]/accordion:border-(--tone) group-data-[appearance=fill]/accordion:bg-(--tone) group-data-[appearance=fill]/accordion:text-(--on-tone) focus-visible:outline-2 not-data-disabled:hover:brightness-115 data-disabled:cursor-not-allowed data-disabled:opacity-50">
+				{title}
+				<svg viewBox="0 0 24 24" aria-hidden className="size-[1.2em] shrink-0 stroke-current stroke-2 transition-transform duration-300 group-data-panel-open:rotate-180 motion-reduce:transition-none">
+					<path d="M4 12h16"/>
+					<path d="M12 4v16" className="origin-center transition-transform duration-300 group-data-panel-open:rotate-90 motion-reduce:transition-none"/>
+				</svg>
+			</Base.Trigger>
+		</Base.Header>
+		<Base.Panel className="h-(--accordion-panel-height) overflow-hidden text-foreground transition-[height] duration-300 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
+			<div className="px-4 py-3">{children}</div>
+		</Base.Panel>
+	</Base.Item>
