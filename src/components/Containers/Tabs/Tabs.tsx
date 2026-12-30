@@ -18,8 +18,9 @@ const tabs: Record<Appeareance, string> = {
 }
 
 const panels: Record<Appeareance, string> = {
-	fill: `rounded-b-(--radius-pizi) rounded-tr-(--radius-pizi) ${filled}`,
-	border: 'rounded-b-(--radius-pizi) rounded-tr-(--radius-pizi) border-3 border-(--tone) text-foreground',
+	// Behind the top left corner, the color of the first tab
+	fill: `relative rounded-(--radius-pizi) before:absolute before:top-0 before:left-0 before:-z-1 before:size-(--radius-pizi) before:bg-(--tone)/15 ${filled}`,
+	border: 'rounded-(--radius-pizi) border-3 border-(--tone) text-foreground',
 	simple: 'border-(--tone)/30 text-foreground'
 }
 
@@ -39,7 +40,7 @@ const sides = {
 		panel: { fill: '', border: '-mt-[3px]', simple: 'border-t' }
 	},
 	vertical: {
-		root: 'flex',
+		root: 'grid grid-cols-[auto_minmax(0,1fr)]',
 		// The bottom padding keeps the last tab above the round corner of a short panel
 		list: 'flex-col pb-6',
 		tab: {
@@ -47,7 +48,7 @@ const sides = {
 			border: `border-r-0 pr-[calc(0.8em+3px)] ${left}`,
 			simple: 'border-r-3 text-left'
 		},
-		panel: { fill: 'min-w-0 flex-1', border: '-ml-[3px] min-w-0 flex-1', simple: 'min-w-0 flex-1 border-l' }
+		panel: { fill: '', border: '-ml-[3px]', simple: 'border-l' }
 	}
 }
 
@@ -76,15 +77,15 @@ export const Tabs = ({ children, color = 'main', appearance = 'fill', orientatio
 		return { value: index, ...child.props }
 	})
 
-	return <Base.Root data-tone={color} orientation={orientation} className={twMerge('font-light', side.root, className)} {...props}>
+	return <Base.Root data-tone={color} orientation={orientation} className={twMerge('isolate font-light', side.root, className)} {...props}>
 		<Base.List activateOnFocus className={twMerge('relative z-1 flex', side.list)}>
 			{items.map(({ title, value, disabled }) => <Base.Tab key={value} value={value} disabled={disabled}
 				className={twMerge('relative shrink-0 cursor-pointer px-[0.8em] py-[0.35em] tracking-[0.02em] -outline-offset-4 outline-current focus-visible:outline-2 data-disabled:cursor-not-allowed data-disabled:opacity-50', tabs[appearance], side.tab[appearance])}>
 				{title}
 			</Base.Tab>)}
 		</Base.List>
-		{items.map(({ value, children }) => <Base.Panel key={value} value={value} 
-			className={twMerge('px-4 py-3 -outline-offset-4 outline-current focus-visible:outline-2 data-ending-style:hidden', panels[appearance], side.panel[appearance])}>
+		{items.map(({ value, children }, index) => <Base.Panel key={value} value={value} 
+			className={twMerge('px-4 py-3 -outline-offset-4 outline-current focus-visible:outline-2 data-ending-style:hidden', panels[appearance], side.panel[appearance], index === 0 && 'rounded-tl-none')}>
 			{children}
 		</Base.Panel>)}
 	</Base.Root>
