@@ -1,6 +1,7 @@
 import { useState, type ComponentProps } from 'react'
 import { Field } from '@base-ui/react/field'
 import { twMerge } from 'tailwind-merge'
+import { field } from '../../../utils/styles'
 import { FormField, type FormFieldProps } from '../FormField'
 
 export interface TextInputProps extends FormFieldProps, Omit<ComponentProps<'input'>, 'size' | keyof FormFieldProps> {
@@ -19,8 +20,8 @@ export const TextInput = ({ label, error, color, className, name, disabled, reve
 				// A revealed password is a text field: the browser must not save it in its history
 				autoComplete={revealed ? 'off' : autoComplete}
 				className={twMerge(
-					'w-full border-b-2 border-muted bg-transparent py-1 text-xl font-light text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted placeholder:italic',
-					'focus:border-(--tone) focus:shadow-[0_2px_0_var(--tone)] data-disabled:opacity-50 data-invalid:not-focus-within:border-error',
+					field,
+					'bg-transparent py-1 placeholder:text-muted placeholder:italic',
 					password && 'pr-9'
 				)}/>
 			{password && <button type="button" aria-label={revealLabel} aria-pressed={revealed} disabled={disabled} onClick={() => setRevealed(!revealed)}

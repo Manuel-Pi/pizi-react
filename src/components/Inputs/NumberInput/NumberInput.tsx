@@ -1,5 +1,5 @@
 import { NumberField } from '@base-ui/react/number-field'
-import { stepButton } from '../../../utils/styles'
+import { field, stepButton } from '../../../utils/styles'
 import { FormField, type FormFieldProps } from '../FormField'
 
 /** Set `locale` if the numbers can reach 1000: the server and the browser may not write them the same way */
@@ -12,11 +12,11 @@ export interface NumberInputProps extends FormFieldProps, Omit<NumberField.Root.
 export const NumberInput = ({ label, error, color, className, name, disabled, decreaseLabel = 'Decrease', increaseLabel = 'Increase', ...props }: NumberInputProps) =>
 	<FormField {...{ label, error, color, className, name, disabled }}>
 		<NumberField.Root {...props}>
-			<NumberField.Group className="flex items-center justify-between border-b-2 border-transparent transition-colors focus-within:border-(--tone) data-invalid:not-focus-within:border-error">
+			<NumberField.Group className={`flex items-center justify-between ${field}`}>
 				<NumberField.Decrement aria-label={decreaseLabel} className={stepButton}>
 					<svg viewBox="0 0 24 24" aria-hidden className="size-5 stroke-current stroke-3"><path d="M4 12h16"/></svg>
 				</NumberField.Decrement>
-				<NumberField.Input className="w-full min-w-0 bg-transparent text-center text-2xl font-light tracking-wide text-foreground outline-none data-disabled:opacity-50"/>
+				<NumberField.Input className="w-full min-w-0 bg-transparent py-1 text-center outline-none"/>
 				<NumberField.Increment aria-label={increaseLabel} className={stepButton}>
 					<svg viewBox="0 0 24 24" aria-hidden className="size-5 stroke-current stroke-3"><path d="M4 12h16M12 4v16"/></svg>
 				</NumberField.Increment>
