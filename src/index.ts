@@ -12,7 +12,6 @@ import { TextInput, type TextInputProps } from "./components/Inputs/TextInput/Te
 import { Spinner, type SpinnerProps } from "./components/Feedback/Spinner/Spinner"
 import { Button, type ButtonProps } from "./components/Controls/Button/Button"
 import { ButtonGroup } from "./components/Controls/ButtonGroup/ButtonGroup"
-import { Menu } from "./components/Sites/Menu/Menu"
 import { Link } from "./components/Typography/Links/Link"
 import { CheckBox, type CheckBoxProps } from "./components/Inputs/CheckBox/CheckBox"
 import { SelectInput, type SelectInputProps } from "./components/Inputs/SelectInput/SelectInput"
@@ -34,7 +33,6 @@ export {
     type AccordionItemProps,
     type AccordionProps,
     MenuApp,
-    Menu,
     type MenuAppLink,
     type MenuAppProps,
     Modal,
