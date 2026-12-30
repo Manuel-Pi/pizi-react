@@ -2,7 +2,7 @@ import "./styles/main.less"
 import { Breakpoint, ClassNameHelper, debounce, GetBreakpoint, renderApp, isBrowser, isSSR, onBreakpointChange, registerIcons, throttle, getServerState, createAppContext, IAppContextData, AppContext } from "./utils/Utils"
 import { Heading, HeadingProps } from "./components/Typography/Heading/Heading"
 import { ListInput } from "./components/Inputs/ListInput/ListInput"
-import { MenuApp, MenuAppProps, PiziRoute } from "./components/Containers/MenuApp/MenuApp"
+import { MenuApp, type MenuAppLink, type MenuAppProps } from "./components/Containers/MenuApp/MenuApp"
 import { Modal, ModalClose, type ModalProps } from "./components/Containers/Modal/Modal"
 import { NumberInput, type NumberInputProps } from "./components/Inputs/NumberInput/NumberInput"
 import { Switch, type SwitchProps } from "./components/Controls/Switch/Switch"
@@ -17,10 +17,10 @@ import { Link } from "./components/Typography/Links/Link"
 import { CheckBox, type CheckBoxProps } from "./components/Inputs/CheckBox/CheckBox"
 import { SelectInput, type SelectInputProps } from "./components/Inputs/SelectInput/SelectInput"
 import { List } from "./components/Typography/List/List"
-import { IAppProps, PiziApp } from "./components/Containers/App/App"
 import { get, list } from "./utils/Rest"
 import { Accordion, AccordionItem, type AccordionItemProps, type AccordionProps } from "./components/Containers/Accordion/Accordion"
 import { Pagination, type PaginationProps } from "./components/Controls/Pagination/Pagination"
+import { ErrorScreen, type ErrorScreenProps } from "./components/Feedback/ErrorScreen/ErrorScreen"
 import { Alerts, showAlert, type AlertOptions, type AlertsProps } from "./components/Feedback/Alert/Alerts"
 import { Token, TokenContext } from "./utils/Token"
 import { Json } from "./components/Data/Json/Json"
@@ -33,12 +33,10 @@ export {
     AccordionItem,
     type AccordionItemProps,
     type AccordionProps,
-    type IAppProps,
-    PiziApp,
     MenuApp,
     Menu,
+    type MenuAppLink,
     type MenuAppProps,
-    type PiziRoute,
     Modal,
     ModalClose,
     type ModalProps,
@@ -76,6 +74,8 @@ export {
     Link,
     List,
     // Feedback
+    ErrorScreen,
+    type ErrorScreenProps,
     Spinner,
     type SpinnerProps,
     Alerts,

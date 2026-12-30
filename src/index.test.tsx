@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
 import type { ReactElement } from 'react'
 import { renderToString } from 'react-dom/server'
-import { MemoryRouter } from 'react-router'
+import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import * as pizi from './index'
 
-const { Accordion, AccordionItem, Alerts, Button, ButtonGroup, CheckBox, Heading, Json, Link, List, ListInput, Menu, Modal, NumberInput, Pagination, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextInput } = pizi
+const { Accordion, AccordionItem, Alerts, Button, ButtonGroup, CheckBox, ErrorScreen, Heading, Json, Link, List, ListInput, Menu, MenuApp, Modal, NumberInput, Pagination, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextInput } = pizi
 
 const components: Record<string, ReactElement> = {
 	Accordion: <Accordion><AccordionItem title="visible">a</AccordionItem></Accordion>,
@@ -17,6 +17,7 @@ const components: Record<string, ReactElement> = {
 	List: <List items={['visible']}/>,
 	ListInput: <ListInput values={['visible']}/>,
 	Menu: <Menu title="visible" icon={<i/>} links={[]}/>,
+	MenuApp: <MenuApp links={[]}>visible</MenuApp>,
 	Modal: <Modal title="t" trigger={<Button>visible</Button>}>a</Modal>,
 	NumberInput: <NumberInput label="visible"/>,
 	Pagination: <Pagination page={1} pageCount={2} onPageChange={() => {}} className="visible"/>,
@@ -34,7 +35,7 @@ for(const [name, element] of Object.entries(components)){
 
 test('every exported component is tested, except the ones that need a router of their own', () => {
 	const exported = Object.keys(pizi).filter(name => /^[A-Z][a-z]/.test(name))
-	const others = ['AccordionItem', 'Alerts', 'ClassNameHelper', 'GetBreakpoint', 'MenuApp', 'ModalClose', 'PiziApp', 'Tab', 'Token', 'TokenContext']
+	const others = ['AccordionItem', 'Alerts', 'ClassNameHelper', 'ErrorScreen', 'GetBreakpoint', 'ModalClose', 'Tab', 'Token', 'TokenContext']
 	expect(exported.sort()).toEqual([...Object.keys(components), ...others].sort())
 })
 
@@ -100,6 +101,12 @@ test('Spinner draws an icon of Font Awesome or its own, and always has a name', 
 	expect(html).toContain('<path d="M')
 	expect(html).toContain('Loading')
 	expect(renderToString(<Spinner icon={<b>mine</b>}/>)).toContain('<b>mine</b>')
+})
+
+test('ErrorScreen tells a missing page from another error', () => {
+	const at = (path: string, errors = {}) => renderToString(<RouterProvider router={createMemoryRouter([{ id: 'home', path: '/', errorElement: <ErrorScreen/> }], { initialEntries: [path], hydrationData: { errors } })}/>)
+	expect(at('/missing', { home: { status: 404, statusText: 'Not Found', internal: true, data: '' } })).toContain('does not seem to exist')
+	expect(at('/', { home: new Error('bug') })).toContain('something unexpected')
 })
 
 test('Alerts waits for the browser', () => expect(renderToString(<Alerts/>)).not.toContain('role="alert'))
