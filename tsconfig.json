@@ -8,7 +8,6 @@
     "allowImportingTsExtensions": true,
     "strict": true,
     "strictPropertyInitialization": false,
-    "useUnknownInCatchVariables": false,
     "skipLibCheck": true
   },
   "include": ["src", ".storybook/*.ts", "vitest.config.ts"]
