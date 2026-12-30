@@ -10,7 +10,7 @@ import { Icon, type IconType } from '../../Icon'
 import { Button } from '../../Controls/Button/Button'
 
 const bars: Record<Appeareance, string> = {
-	fill: `shadow-md ${filled}`,
+	fill: `shadow-[0_0_6px_2px_rgb(0_0_0/0.25)] ${filled}`,
 	border: 'border-b-3 border-(--tone) bg-surface text-(--tone)',
 	simple: 'border-b border-(--tone)/30 bg-surface text-(--tone)'
 }
@@ -33,50 +33,41 @@ export interface MenuAppProps {
 	/** Shown above and below the links, in the open menu */
 	menuTop?: ReactNode
 	menuBottom?: ReactNode
-	/** Name of the cross, for screen readers */
-	closeLabel?: string
 	color?: Color
 	appearance?: Appeareance
 	className?: string
 }
 
-export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, closeLabel = 'Close', color = 'main', appearance = 'fill', className }: MenuAppProps) => {
+export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, color = 'main', appearance = 'fill', className }: MenuAppProps) => {
 	const [open, setOpen] = useState(false)
 	const { key } = useLocation()
 	// Once the new page is there, whatever the link: a link of the menu, of menuTop, or the back button
 	useEffect(() => setOpen(false), [key])
 
-	const bar = (button: ReactNode) => <div className="flex h-12 shrink-0 items-center gap-5 px-2">
-		{logo && <Link to="/" className="m-0 flex rounded-(--radius-pizi) text-inherit outline-current focus-visible:outline-2">{logo}</Link>}
-		{user && <span className="flex min-w-0 items-center gap-2 text-lg [&>svg]:size-6 [&>svg]:shrink-0"><Icon icon={faUser}/><span className="truncate">{user}</span></span>}
-		{button}
-	</div>
-	const buttonClass = 'ml-auto text-inherit outline-current [&_svg]:size-7'
-
-	return <Dialog.Root open={open} onOpenChange={setOpen}>
-		<div className={twMerge('isolate flex min-h-dvh flex-col', className)}>
-			<header data-tone={color} className={twMerge('sticky top-0 z-1 font-light', bars[appearance])}>
-				{bar(<Dialog.Trigger render={<Button appearance="simple" className={buttonClass} icon={barsIcon} aria-label="Menu"/>}/>)}
+	// Not modal: the bar stays usable, and the page is inert instead
+	return <Dialog.Root open={open} onOpenChange={setOpen} modal={false}>
+		<div className={twMerge('flex min-h-dvh flex-col', className)}>
+			<header data-tone={color} className={twMerge('sticky top-0 z-2001 flex h-12 shrink-0 items-center gap-5 px-2 font-light', bars[appearance])}>
+				{logo && <Link to="/" className="m-0 flex rounded-(--radius-pizi) text-inherit outline-current focus-visible:outline-2">{logo}</Link>}
+				{user && <span className="flex min-w-0 items-center gap-2 text-lg [&>svg]:size-6 [&>svg]:shrink-0"><Icon icon={faUser}/><span className="truncate">{user}</span></span>}
+				<Dialog.Trigger render={<Button appearance="simple" className="ml-auto text-inherit outline-current [&_svg]:size-7" icon={open ? <CrossIcon/> : barsIcon} aria-label="Menu"/>}/>
 			</header>
-			<main className="grow">{children}</main>
+			<main inert={open} className="grow">{children}</main>
 		</div>
 		<Dialog.Portal>
 			<Dialog.Popup data-tone={color} className={twMerge(
-				'fixed inset-0 z-2000 flex flex-col overflow-y-auto font-light outline-none',
-				'transition duration-200 data-ending-style:translate-x-full data-ending-style:opacity-0 data-starting-style:translate-x-full data-starting-style:opacity-0 motion-reduce:transition-none',
+				'fixed inset-x-0 top-12 bottom-0 z-2000 flex flex-col items-center justify-between overflow-y-auto overscroll-contain p-4 font-light outline-none',
+				'transition-transform duration-200 data-ending-style:translate-x-full data-starting-style:translate-x-full motion-reduce:transition-none',
 				appearance === 'fill' ? filled : 'bg-surface text-(--tone)')}>
 				<Dialog.Title className="sr-only">Menu</Dialog.Title>
-				{bar(<Dialog.Close render={<Button appearance="simple" className={buttonClass} icon={<CrossIcon/>} aria-label={closeLabel}/>}/>)}
-				<div className="flex grow flex-col items-center justify-between border-t border-current/20 p-4">
-					{menuTop}
-					<nav aria-label="Menu" className="flex w-full max-w-125 flex-wrap justify-center">
-						{links.map(({ to, title, icon }) => <NavLink key={to} to={to} className="m-0 flex h-50 w-1/2 max-w-50 flex-col items-center justify-center gap-1 rounded-(--radius-pizi) text-center text-[1.4em] text-inherit no-underline -outline-offset-4 outline-current focus-visible:outline-2 aria-[current=page]:bg-current/10 [&.pending]:animate-pulse [&>svg]:size-[2.2em] [&>svg]:transition-transform hover:[&>svg]:scale-115">
-							{icon && <Icon icon={icon}/>}
-							{title}
-						</NavLink>)}
-					</nav>
-					{menuBottom}
-				</div>
+				{menuTop}
+				<nav aria-label="Menu" className="flex w-full max-w-125 flex-wrap justify-center">
+					{links.map(({ to, title, icon }) => <NavLink key={to} to={to} className="m-0 flex h-50 w-1/2 max-w-50 flex-col items-center justify-center gap-1 rounded-(--radius-pizi) text-center text-[1.4em] text-inherit no-underline -outline-offset-4 outline-current focus-visible:outline-2 aria-[current=page]:bg-current/10 [&.pending]:animate-pulse [&>svg]:size-[2.2em] [&>svg]:transition-transform hover:[&>svg]:scale-115">
+						{icon && <Icon icon={icon}/>}
+						{title}
+					</NavLink>)}
+				</nav>
+				{menuBottom}
 			</Dialog.Popup>
 		</Dialog.Portal>
 	</Dialog.Root>
