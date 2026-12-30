@@ -15,11 +15,11 @@ const tables: Record<Appeareance, string> = {
 	simple: 'text-(--tone)'
 }
 
-// The titles stay visible on top of the rows: they need a background
+// The titles stay visible on top of the rows: they need a background, and a shadow or a line to stand out
 const heads: Record<Appeareance, string> = {
-	fill: 'bg-(--tone)',
+	fill: 'bg-(--tone) after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-2 after:bg-linear-to-b after:from-black/25 after:to-transparent',
 	border: 'border-b-3 border-(--tone) bg-surface',
-	simple: 'bg-surface'
+	simple: 'border-b border-(--tone)/30 bg-surface'
 }
 
 export interface TableColumn<Row> {
@@ -38,7 +38,7 @@ export interface TableProps<Row> {
 	columns: TableColumn<Row>[]
 	data: Row[]
 	defaultSort?: TableSort
-	/** Makes the rows clickable. The first column becomes a button for the keyboard: it cannot contain a link or a button */
+	/** Makes the rows clickable, and shows the last one clicked. The first column becomes a button for the keyboard: it cannot contain a link or a button */
 	onRowClick?: (row: Row) => void
 	striped?: boolean
 	color?: Color
@@ -48,9 +48,15 @@ export interface TableProps<Row> {
 
 export const Table = <Row extends { id: string | number }>({ columns, data, defaultSort, onRowClick, striped = true, color = 'main', appearance = 'fill', className }: TableProps<Row>) => {
 	const [sort, setSort] = useState(defaultSort)
+	const [selected, setSelected] = useState<Row['id']>()
 	const value = columns.find(({ title }) => title === sort?.title)?.value
 	const order = sort?.direction === 'descending' ? -1 : 1
 	const rows = value ? [...data].sort((a, b) => order * compare(value(a), value(b))) : data
+
+	const select = (row: Row) => {
+		setSelected(row.id)
+		onRowClick?.(row)
+	}
 
 	return <div data-tone={color} className={twMerge('isolate overflow-auto rounded-(--radius-pizi) font-light', tables[appearance], className)}>
 		<table className="w-full border-separate border-spacing-0 text-left">
@@ -71,13 +77,15 @@ export const Table = <Row extends { id: string | number }>({ columns, data, defa
 				</tr>
 			</thead>
 			<tbody>
-				{rows.map(row => <tr key={row.id} className={twMerge(striped && 'even:bg-current/10', onRowClick && 'cursor-pointer hover:bg-current/15')}
+				{rows.map(row => <tr key={row.id} className={twMerge(onRowClick && 'cursor-pointer transition-colors', row.id === selected
+						? appearance === 'fill' ? 'bg-(--on-tone) text-(--tone)' : 'bg-(--tone) text-(--on-tone)'
+						: [striped && 'even:bg-current/10', onRowClick && 'hover:bg-current/15 active:bg-current/30'])}
 					// A link, a button or a field of the row keeps its own click
-					onClick={onRowClick && (({ target, currentTarget }) => (target as Element).closest('tr, a, button, label, input, select, textarea, [tabindex]') === currentTarget && onRowClick(row))}>
+					onClick={onRowClick && (({ target, currentTarget }) => (target as Element).closest('tr, a, button, label, input, select, textarea, [tabindex]') === currentTarget && select(row))}>
 					{columns.map(({ title, value, render }, index) => {
 						const content = render ? render(row) : value?.(row)
 						return <td key={title} className="px-[0.6rem] py-[0.4rem]">
-							{onRowClick && index === 0 ? <button type="button" className="cursor-pointer text-left outline-offset-2 outline-current focus-visible:outline-2" onClick={() => onRowClick(row)}>{content}</button> : content}
+							{onRowClick && index === 0 ? <button type="button" aria-current={row.id === selected} className="cursor-pointer text-left outline-offset-2 outline-current focus-visible:outline-2" onClick={() => select(row)}>{content}</button> : content}
 						</td>
 					})}
 				</tr>)}
