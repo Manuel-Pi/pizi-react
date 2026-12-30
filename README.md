@@ -5,7 +5,7 @@ React components for [React Router](https://reactrouter.com) apps, rendered on t
 ## Install
 
 ```bash
-bun add git+ssh://git@github.com/Manuel-Pi/pizi-react.git#v2.2.0
+bun add git+ssh://git@github.com/Manuel-Pi/pizi-react.git#v2.3.0
 ```
 
 The app also needs `react` 19, `react-router` 8, `tailwindcss` 4 and Vite: the package contains TypeScript, compiled with the app.
