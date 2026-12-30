@@ -24,22 +24,13 @@ const meta: Meta<typeof Pagination> =  {
 export default meta
 type Story = StoryObj<typeof Pagination>
 
-const header = ["header 1", "header 2", "header 3", "header 4"]
-
-const createData = (lines = 100, columns = 4) => {
-	let data = [];
-	for(let i = 0; i < lines; i++){
-		const dataLine = [];
-		for(let j = 0; j < columns; j++) dataLine.push("data fake test " + i + "" + j)
-		data.push(dataLine);
-	}
-	return data
-}
+const data = Array.from({ length: 100 }, (_, id) => ({ id }))
+const columns = [1, 2, 3, 4].map(column => ({ title: `header ${column}`, value: (row: { id: number }) => `data ${row.id}-${column}` }))
 
 const Template = (props: any) => {
 	const [paginatedData, setData] = useState(props.data)
 	return 	<>
-				<Table header={header} data={paginatedData}></Table>
+				<Table columns={columns} data={paginatedData}/>
 				<div style={{height:"10px"}}></div>
 				<Pagination {...props} onChange={setData}/>
 			</>
@@ -48,6 +39,6 @@ const Template = (props: any) => {
 export const Default: Story = {
 	render: Template,
 	args: {
-		data: createData()
+		data
 	}
 }

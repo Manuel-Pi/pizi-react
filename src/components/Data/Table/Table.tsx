@@ -1,164 +1,87 @@
-import React, { ReactElement, useEffect, useState, useCallback } from 'react'
-import { ClassNameHelper } from '../../../utils/Utils'
-import { LegacyButton as Button } from '../../Controls/Button/LegacyButton'
-import { Pagination, PaginationProps } from '../../Controls/Pagination/Pagination'
-import { ComponentProps, GetComponentClassNames, InitProps, GetAltColor, CleanProps, GetAltColorFromTest, GetProps } from '../../../utils/PiziComponent/PiziComponent'
-import './table.less';
-import {faSortAmountDownAlt} from '@fortawesome/free-solid-svg-icons/faSortAmountDownAlt'
-import {faSortAmountUp} from '@fortawesome/free-solid-svg-icons/faSortAmountUp'
-import { registerIcons } from "../../../utils/Utils"
-registerIcons(faSortAmountDownAlt,faSortAmountUp)
+import { useState, type ReactNode } from 'react'
+import { twMerge } from 'tailwind-merge'
+import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
+import { filled } from '../../../utils/styles'
 
-export interface TableOrder {
-    direction?: 'up' | 'down'
-    header?: any
+type Value = string | number | null | undefined
+
+// A fixed language: the server and the browser must sort in the same order
+const collator = new Intl.Collator('en', { numeric: true })
+const compare = (a: Value, b: Value) => typeof a === 'number' && typeof b === 'number' ? a - b : collator.compare(String(a ?? ''), String(b ?? ''))
+
+const tables: Record<Appeareance, string> = {
+	fill: filled,
+	border: 'border-3 border-(--tone) text-(--tone)',
+	simple: 'text-(--tone)'
 }
 
-export interface TableProps extends ComponentProps{
-    header: string[]
-    data: any[][]
-    defaultOrder?: TableOrder
-    onSelected?: (selection?: string[]) => void
-    sort?: {[key:string]: (a: any, b:any) => number}
-    staticHeader?: boolean
-    sortIcon?: "default" | "small" 
-    dataRenderer?: (data: any) => any
-    evenColor?: boolean
-    overColor?: boolean
+// The titles stay visible on top of the rows: they need a background
+const heads: Record<Appeareance, string> = {
+	fill: 'bg-(--tone)',
+	border: 'border-b-3 border-(--tone) bg-surface',
+	simple: 'bg-surface'
 }
 
-/**
- * Primary UI component for user interaction
- */
-export const Table: React.FC<TableProps> = React.memo(({
-    header,
-    data,
-    defaultOrder = {},
-    onSelected = () => {},
-    sort = {},
-    staticHeader = false,
-    sortIcon = "default",
-    dataRenderer,
-    evenColor = true,
-    overColor = true,
-	...props
-}) => {
-    props = InitProps(props)
-    const orderedData = [...data]
-    const [order, setOrder] = useState(defaultOrder as TableOrder)
-    const [currentData, setData] = useState(orderedData)
-    const [pagination, setPagination] = useState< React.ReactElement<PaginationProps>>()
-    const [selected, setSelected] = useState<string>()
+export interface TableColumn<Row> {
+	title: string
+	/** Sorts the column, and is shown if there is no `render`. Without it, the column cannot be sorted */
+	value?: (row: Row) => Value
+	render?: (row: Row) => ReactNode
+}
 
-    orderedData.forEach((data: any, index) => data.key = index)
-   
-    const orderTable = useCallback((order: TableOrder) => {
-        if(order.direction) orderedData.sort((a, b) => {
-            let itemA = a[header.indexOf(order.header)]
-            let itemB = b[header.indexOf(order.header)]
+export interface TableSort {
+	title: string
+	direction: 'ascending' | 'descending'
+}
 
-            if(sort[order.header]) return sort[order.header](itemA, itemB)
+export interface TableProps<Row> {
+	columns: TableColumn<Row>[]
+	data: Row[]
+	defaultSort?: TableSort
+	/** Makes the rows clickable. The first column becomes a button for the keyboard: it cannot contain a link or a button */
+	onRowClick?: (row: Row) => void
+	striped?: boolean
+	color?: Color
+	appearance?: Appeareance
+	className?: string
+}
 
-            if(typeof itemA === 'string') itemA = itemA.trim().toLowerCase()
-            if(typeof itemB === 'string') itemB = itemB.trim().toLowerCase()
-            return itemA > itemB ? 1 : itemA < itemB ? -1 : 0
-        })
-        if(order.direction === "up") orderedData.reverse()
+export const Table = <Row extends { id: string | number }>({ columns, data, defaultSort, onRowClick, striped = true, color = 'main', appearance = 'fill', className }: TableProps<Row>) => {
+	const [sort, setSort] = useState(defaultSort)
+	const value = columns.find(({ title }) => title === sort?.title)?.value
+	const order = sort?.direction === 'descending' ? -1 : 1
+	const rows = value ? [...data].sort((a, b) => order * compare(value(a), value(b))) : data
 
-        if(!pagination){
-            setData(orderedData)
-        } else {
-            setPagination(React.cloneElement(pagination as React.ReactElement<any>, {
-                data: orderedData,
-                onChange: setData,
-                ...GetProps(props)
-            }))
-        }
-
-    }, [order, pagination, orderedData])
-
-    const orderIcon = () => {
-        switch(sortIcon){
-            case "small":
-                return order.direction === "down" ? "long-arrow-alt-down" : "long-arrow-alt-up"
-            case "default":
-            default:
-                return order.direction === "down" ? "sort-amount-down-alt" : "sort-amount-up"
-        }
-    }
-
-    const clickHandler = onSelected ? (line: string[]) => {
-        const selection = line.toString() !== selected ? line : undefined
-        setSelected(selection && selection.toString())
-        onSelected(selection)
-    } : (() => {})
-
-    useEffect(() => {
-        orderTable(order)
-        setPagination((() => {
-            let paginationEl: ReactElement<PaginationProps> | undefined
-            // Check Children (Pagination)
-            React.Children.forEach(props.children, child => {
-                if(!React.isValidElement(child)) throw new Error("Cannot allow non valid react element children inside table!")
-                if(child.type !== Pagination) throw new Error("Cannot allow children of type " + child.type + " inside table!")
-
-                paginationEl = React.cloneElement(child as React.ReactElement<any>, {
-                    data: orderedData,
-                    onChange: setData,
-                    ...GetProps(props)
-                })
-            }) 
-            return paginationEl
-        })())
-    }, [])
-    
-    useEffect(() => {}, [props.color, props.appearance])
-    useEffect(() => {
-       orderTable(order)
-    }, [data, order])
-    useEffect(() => {
-        if((defaultOrder.header === null && defaultOrder.direction === null) 
-        || (order.header === defaultOrder.header && order.direction === defaultOrder.direction)) return
-        setOrder(defaultOrder as TableOrder)
-    }, [defaultOrder])
-
-	return  <div className={ClassNameHelper(GetComponentClassNames('pizi-table', props), {"no-even-color": !evenColor})} {...CleanProps(props)}>
-                <div className={ClassNameHelper("pizi-table-container", {"static-header": staticHeader})}>
-                    <table> 
-                        <thead>
-                            <tr>
-                                {
-                                    header.map((item) => <th className={ClassNameHelper("pizi-head border", GetAltColorFromTest(props.appearance !== "fill", props.color))} key={item}>
-                                                            <Button {...props}
-                                                            className={ClassNameHelper("head-cell no-active", {
-                                                                                    order: order.direction && order.header === item,
-                                                                                    "small-sort": sortIcon === "small"
-                                                                                })} 
-                                                            color={props.appearance === "fill" && GetAltColor(props.color) || props.color}
-                                                            onClick={() => setOrder((order && order.direction === "down" && order.header === item) ? {direction: "up", header: item} : {direction: "down", header: item})}
-                                                            appearance="simple"
-                                                            iconRight={orderIcon()}>
-                                                                {item}
-                                                            </Button>
-                                                        </th>)
-                                }
-                            </tr>
-                        </thead>
-                        <tbody>
-                                {
-                                    currentData.map((line) => <tr onClick={(e) => clickHandler(line)}
-                                                                key={(line as any).key || line[0]?.toString()}
-                                                                className={ClassNameHelper("", {
-                                                                    "selected fill alt": selected === line.toString() && overColor
-                                                                })}>
-                                                            {
-                                                                line.map((data, index) => <td key={index}>{dataRenderer ? dataRenderer(data) : data}</td>)
-                                                            }
-                                                            </tr>)
-                                }
-                        </tbody>
-                    </table>
-                </div>
-                {pagination}
-            </div>
-})
+	return <div data-tone={color} className={twMerge('isolate overflow-auto rounded-(--radius-pizi) font-light', tables[appearance], className)}>
+		<table className="w-full border-separate border-spacing-0 text-left">
+			<thead>
+				<tr>
+					{columns.map(({ title, value }) => {
+						const direction = title === sort?.title ? sort.direction : undefined
+						return <th key={title} scope="col" aria-sort={direction} className={twMerge('sticky top-0 z-1 px-[0.6rem] py-1.5 text-lg font-light whitespace-nowrap sm:text-[1.4rem]', heads[appearance])}>
+							{value ? <button type="button" className="group flex cursor-pointer items-center gap-2 outline-offset-2 outline-current focus-visible:outline-2"
+								onClick={() => setSort({ title, direction: direction === 'ascending' ? 'descending' : 'ascending' })}>
+								{title}
+								<svg viewBox="0 0 24 24" aria-hidden className={twMerge('size-[0.8em] fill-none stroke-current stroke-2', !direction && 'opacity-0 group-hover:opacity-50', direction === 'descending' && 'rotate-180')}>
+									<path d="M12 21V4M5 11l7-7 7 7"/>
+								</svg>
+							</button> : title}
+						</th>
+					})}
+				</tr>
+			</thead>
+			<tbody>
+				{rows.map(row => <tr key={row.id} className={twMerge(striped && 'even:bg-current/10', onRowClick && 'cursor-pointer hover:bg-current/15')}
+					// A link, a button or a field of the row keeps its own click
+					onClick={onRowClick && (({ target, currentTarget }) => (target as Element).closest('tr, a, button, label, input, select, textarea, [tabindex]') === currentTarget && onRowClick(row))}>
+					{columns.map(({ title, value, render }, index) => {
+						const content = render ? render(row) : value?.(row)
+						return <td key={title} className="px-[0.6rem] py-[0.4rem]">
+							{onRowClick && index === 0 ? <button type="button" className="cursor-pointer text-left outline-offset-2 outline-current focus-visible:outline-2" onClick={() => onRowClick(row)}>{content}</button> : content}
+						</td>
+					})}
+				</tr>)}
+			</tbody>
+		</table>
+	</div>
+}

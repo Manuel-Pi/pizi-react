@@ -1,75 +1,40 @@
-import React from 'react'
-import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
-import { Table } from './Table'
-import { Pagination } from '../../Controls/Pagination/Pagination'
-import { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { showAlert, Alerts } from '../../Feedback/Alert/Alerts'
+import { Button } from '../../Controls/Button/Button'
+import { Table, type TableColumn } from './Table'
 
-const meta: Meta<typeof Table> = {
+const sizes = ['Small', 'Medium', 'Large']
+const products = ['Zucchini', 'Éclair', 'apple', 'Bread 10', 'Bread 2', 'Coffee', 'Water', 'Milk', 'Honey', 'Tea', 'Sugar', 'Rice']
+	.map((name, id) => ({ id, name, price: (id * 7) % 12 + 0.5, size: sizes[id % 3] }))
+
+type Product = typeof products[number]
+
+const columns: TableColumn<Product>[] = [
+	{ title: 'Name', value: product => product.name },
+	{ title: 'Price', value: product => product.price, render: product => `${product.price.toFixed(2)} €` },
+	{ title: 'Size', value: product => sizes.indexOf(product.size), render: product => product.size }
+]
+
+const meta: Meta<typeof Table<Product>> = {
 	title: 'Data/Table',
 	component: Table,
-	argTypes: {
-		display: {
-			defaultValue: defaultProps.display
-		},
-		color: {
-			defaultValue: defaultProps.color
-		},
-		appearance: {
-			defaultValue: defaultProps.appearance
-		}
-	}
+	args: { columns, data: products, defaultSort: { title: 'Name', direction: 'ascending' }, className: 'max-h-72' }
 }
-  
+
 export default meta
-type Story = StoryObj<typeof Table>
+type Story = StoryObj<typeof meta>
 
-const header = ["header 1", "header 2", "header 3", "header 4"]
+export const Default: Story = {}
 
-const createData = (lines = 10, columns = 4) => {
-	let data: string[][] = [];
-	for(let i = 0; i < lines; i++){
-		const dataLine: string[] = [];
-		for(let j = 0; j < columns; j++) dataLine.push("data fake test " + i + "" + j)
-		data.push(dataLine);
-	}
-	return data
-}
+export const Border: Story = { args: { appearance: 'border' } }
 
-const Template = (args: any) => <Table header={[]} data={[]} {...args} style={{maxHeight: "300px"}}></Table>
-const TemplatePagination  = (args: any) => <Table header={[]} data={[]} {...args} style={{maxHeight: "300px"}}><Pagination/></Table>
+export const Simple: Story = { args: { appearance: 'simple' } }
 
-export const Default: Story = {
-	render: Template,
+/** The whole row can be clicked, and the button keeps its own action */
+export const ClickableRows: Story = {
 	args: {
-		header,
-		data: createData(),
-		defaultOrder: {
-			direction: 'up',
-			header: header[2]
-		}
-	}
-}
-
-export const OneColumn: Story = {
-	render: Template,
-	args: {
-		header: ["Item list"],
-		data: [["Table item 1"], ["Table item 2"], ["Table item 3"], ["Table item 4"]],
-		defaultOrder: {
-			direction: 'up',
-			header: header[1]
-		}
-	}
-}
-
-export const PaginationTable: Story = {
-	render: TemplatePagination,
-	args: {
-		header,
-		data: createData(100),
-		defaultOrder: {
-			direction: 'up',
-			header: header[2]
-		}
-	}
+		onRowClick: product => showAlert(`${product.name} opened`),
+		columns: [...columns, { title: 'Actions', render: product => <Button size="small" color="secondary" onClick={() => showAlert(`${product.name} deleted`, { color: 'error' })}>Delete</Button> }]
+	},
+	render: args => <><Table {...args}/><Alerts/></>
 }

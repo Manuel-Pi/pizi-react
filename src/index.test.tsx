@@ -23,7 +23,7 @@ const components: Record<string, ReactElement> = {
 	SelectInput: <SelectInput label="a" options={[{ label: 'visible', value: 'v' }]} defaultValue="v"/>,
 	Spinner: <Spinner type="cog" label="visible"/>,
 	Switch: <Switch label="visible"/>,
-	Table: <Table header={['visible']} data={[['a']]}/>,
+	Table: <Table columns={[{ title: 'visible' }]} data={[]}/>,
 	Tabs: <Tabs><Tab title="visible">a</Tab></Tabs>,
 	TextInput: <TextInput label="visible"/>
 }
@@ -46,6 +46,24 @@ test('Tabs shows its default panel on the server, and skips a conditional tab', 
 
 test('Tabs can be on the left', () => {
 	expect(renderToString(<Tabs orientation="vertical"><Tab title="a">un</Tab></Tabs>)).toContain('aria-orientation="vertical"')
+})
+
+const cells = (html: string) => [...html.matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(match => match[1])
+
+test('Table is sorted on the server, with accents, numbers and empty values', () => {
+	const sorted = (values: (string | number | undefined)[], direction: 'ascending' | 'descending' = 'ascending') =>
+		cells(renderToString(<Table data={values.map((value, id) => ({ id, value }))} columns={[{ title: 'a', value: row => row.value }]} defaultSort={{ title: 'a', direction }}/>))
+	expect(sorted(['zoo', 'été', 'Eau', 'n10', 'n2'])).toEqual(['Eau', 'été', 'n2', 'n10', 'zoo'])
+	expect(sorted([10, -5, 2.5, undefined], 'descending')).toEqual(['10', '2.5', '-5', ''])
+})
+
+test('Table shows render, sorts with value, and keeps the order of the data by default', () => {
+	const sizes = ['S', 'M', 'L'], data = ['L', 'S', 'M'].map(id => ({ id }))
+	const columns = [{ title: 'Size', value: (row: { id: string }) => sizes.indexOf(row.id), render: (row: { id: string }) => <b>{row.id}</b> }]
+	expect(cells(renderToString(<Table data={data} columns={columns}/>))).toEqual(['<b>L</b>', '<b>S</b>', '<b>M</b>'])
+	const html = renderToString(<Table data={data} columns={columns} defaultSort={{ title: 'Size', direction: 'ascending' }}/>)
+	expect(cells(html)).toEqual(['<b>S</b>', '<b>M</b>', '<b>L</b>'])
+	expect(html).toContain('aria-sort="ascending"')
 })
 
 test('Alerts waits for the browser', () => expect(renderToString(<Alerts/>)).not.toContain('role="alert'))

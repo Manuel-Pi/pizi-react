@@ -28,28 +28,6 @@
         ::-webkit-scrollbar-track {
             background: fade(@@colorVarAlt, 15%); 
         }
-
-        .pizi-table-container{
-            &::-webkit-scrollbar-thumb {
-                background: fade(@@colorVar, 80%); 
-                background-clip: content-box;
-            }
-    
-            &::-webkit-scrollbar-track {
-                background: fade(@@colorVar, 15%); 
-            }
-    
-            &.fill{
-                &::-webkit-scrollbar-thumb {
-                    background: fade(@@colorVarAlt, 80%); 
-                    background-clip: content-box;
-                }
-        
-                &::-webkit-scrollbar-track {
-                    background: fade(@@colorVarAlt, 15%); 
-                }
-            }
-        }
     }
     [class^="pizi-"].@{color}.fill{
         background-color: @@colorVar;

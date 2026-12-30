@@ -6,7 +6,7 @@ import { MenuApp, MenuAppProps, PiziRoute } from "./components/Containers/MenuAp
 import { Modal, ModalClose, type ModalProps } from "./components/Containers/Modal/Modal"
 import { NumberInput, type NumberInputProps } from "./components/Inputs/NumberInput/NumberInput"
 import { Switch, type SwitchProps } from "./components/Controls/Switch/Switch"
-import { Table } from "./components/Data/Table/Table"
+import { Table, type TableColumn, type TableProps, type TableSort } from "./components/Data/Table/Table"
 import { Tabs, Tab, type TabProps, type TabsProps } from "./components/Containers/Tabs/Tabs"
 import { TextInput, type TextInputProps } from "./components/Inputs/TextInput/TextInput"
 import { Spinner } from "./components/Feedback/Spinner/Spinner"
@@ -54,7 +54,10 @@ export {
     Switch,
     type SwitchProps,
     // Data
-    Table, 
+    Table,
+    type TableColumn,
+    type TableProps,
+    type TableSort,
     Json,
     // Inputs
     CheckBox,
