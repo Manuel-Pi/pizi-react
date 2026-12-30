@@ -1,6 +1,6 @@
 {
   "name": "pizi-react",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Some React components",
   "type": "module",
   "exports": {
