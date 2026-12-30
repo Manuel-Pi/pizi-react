@@ -66,14 +66,19 @@ test('Table shows render, sorts with value, and keeps the order of the data by d
 	expect(html).toContain('aria-sort="ascending"')
 })
 
-test('Table splits the sorted data into pages, and leaves the order to onSortChange', () => {
+test('Table splits the sorted data into pages, or leaves the order and the pages to the database', () => {
 	const props = { data: [3, 1, 2].map(id => ({ id })), columns: [{ title: 'Id', value: (row: { id: number }) => row.id }] }
 	const sort = { title: 'Id', direction: 'ascending' as const }
 	const html = renderToString(<Table {...props} defaultSort={sort} pageSize={2}/>)
 	expect(cells(html)).toEqual(['1', '2'])
 	expect(html).toContain('1/2')
 	expect(renderToString(<Table {...props} pageSize={3}/>)).not.toContain('Pagination')
-	expect(cells(renderToString(<Table {...props} sort={sort} onSortChange={() => {}}/>))).toEqual(['3', '1', '2'])
+
+	const database = (page: number, pageCount: number) => renderToString(<Table {...props} sort={sort} onSortChange={() => {}} page={page} pageCount={pageCount} onPageChange={() => {}}/>)
+	expect(cells(database(2, 9))).toEqual(['3', '1', '2'])
+	expect(database(2, 9)).toContain('2/9')
+	expect(database(1, 1)).not.toContain('Pagination')
+	expect(database(2, 1)).toContain('aria-label="Page 1"')
 })
 
 test('Pagination goes back to a real page', () => {

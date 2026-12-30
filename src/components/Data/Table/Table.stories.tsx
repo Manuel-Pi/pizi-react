@@ -1,7 +1,8 @@
+import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { showAlert, Alerts } from '../../Feedback/Alert/Alerts'
 import { Button } from '../../Controls/Button/Button'
-import { Table, type TableColumn } from './Table'
+import { Table, type TableColumn, type TableSort } from './Table'
 
 const sizes = ['Small', 'Medium', 'Large']
 const products = ['Zucchini', 'Éclair', 'apple', 'Bread 10', 'Bread 2', 'Coffee', 'Water', 'Milk', 'Honey', 'Tea', 'Sugar', 'Rice']
@@ -31,6 +32,22 @@ export const Border: Story = { args: { appearance: 'border' } }
 export const Simple: Story = { args: { appearance: 'simple' } }
 
 export const Paginated: Story = { args: { pageSize: 5 } }
+
+const ids = Array.from({ length: 42 }, (_, index) => index + 1)
+
+/** The database sorts, and sends one page: the sort and the page are usually in the URL */
+export const WithDatabase: Story = {
+	render: ({ color, appearance, striped }) => {
+		const [page, setPage] = useState(1)
+		const [sort, setSort] = useState<TableSort>({ title: 'Id', direction: 'ascending' })
+		const database = sort.direction === 'ascending' ? ids : ids.toReversed()
+		return <Table color={color} appearance={appearance} striped={striped}
+			data={database.slice((page - 1) * 5, page * 5).map(id => ({ id }))}
+			columns={[{ title: 'Id', value: row => row.id }, { title: 'Name', render: row => `Item ${row.id}` }]}
+			sort={sort} onSortChange={sort => { setSort(sort); setPage(1) }}
+			page={page} pageCount={Math.ceil(ids.length / 5)} onPageChange={setPage}/>
+	}
+}
 
 /** The whole row can be clicked, and the button keeps its own action */
 export const ClickableRows: Story = {

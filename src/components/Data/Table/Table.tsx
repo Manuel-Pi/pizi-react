@@ -43,10 +43,16 @@ export interface TableProps<Row> {
 	defaultSort?: TableSort
 	/** The current sort, with `onSortChange` */
 	sort?: TableSort
-	/** For data already sorted, by a database for example: Table keeps its order, and only asks for another sort */
+	/** For data already sorted, by a database for example: Table keeps its order, and only asks for another sort. Go back to page 1 there */
 	onSortChange?: (sort: TableSort) => void
 	/** Splits the data into pages */
 	pageSize?: number
+	/** The current page from 1, with `onPageChange` */
+	page?: number
+	/** The number of pages, with `onPageChange` */
+	pageCount?: number
+	/** For data that is already only one page: Table shows it all, and only asks for another page. Without `onSortChange`, only this page is sorted */
+	onPageChange?: (page: number) => void
 	/** Makes the rows clickable, and shows the last one clicked. The first column becomes a button for the keyboard: it cannot contain a link or a button */
 	onRowClick?: (row: Row) => void
 	striped?: boolean
@@ -55,24 +61,28 @@ export interface TableProps<Row> {
 	className?: string
 }
 
-export const Table = <Row extends { id: string | number }>({ columns, data, defaultSort, sort: currentSort, onSortChange, pageSize = data.length, onRowClick, striped = true, color = 'main', appearance = 'fill', className }: TableProps<Row>) => {
+export const Table = <Row extends { id: string | number }>({
+	columns, data, onRowClick, striped = true, color = 'main', appearance = 'fill', className,
+	defaultSort, sort: givenSort, onSortChange,
+	pageSize = data.length, page: givenPage = 1, pageCount: givenPageCount = 1, onPageChange
+}: TableProps<Row>) => {
 	const [ownSort, setOwnSort] = useState(defaultSort)
-	const [page, setPage] = useState(1)
+	const [ownPage, setOwnPage] = useState(1)
 	const [selected, setSelected] = useState<Row['id']>()
 
-	const sort = onSortChange ? currentSort : ownSort
+	const sort = onSortChange ? givenSort : ownSort
 	const value = !onSortChange && columns.find(({ title }) => title === sort?.title)?.value
 	const order = sort?.direction === 'descending' ? -1 : 1
 	const sorted = value ? [...data].sort((a, b) => order * compare(value(a), value(b))) : data
 
-	const pageCount = Math.ceil(data.length / pageSize) || 1
-	const shownPage = Math.min(page, pageCount)
-	const rows = sorted.slice((shownPage - 1) * pageSize, shownPage * pageSize)
+	const pageCount = onPageChange ? givenPageCount : Math.ceil(data.length / pageSize) || 1
+	const page = onPageChange ? givenPage : Math.min(ownPage, pageCount)
+	const rows = onPageChange ? sorted : sorted.slice((page - 1) * pageSize, page * pageSize)
 
 	const setSort = onSortChange ?? setOwnSort
 	const changeSort = (sort: TableSort) => {
 		setSort(sort)
-		setPage(1)
+		setOwnPage(1)
 	}
 
 	const select = (row: Row) => {
@@ -113,6 +123,7 @@ export const Table = <Row extends { id: string | number }>({ columns, data, defa
 				</tr>)}
 			</tbody>
 		</table>
-		{pageCount > 1 && <Pagination page={shownPage} pageCount={pageCount} onPageChange={setPage} color={color} appearance={appearance} className={twMerge('sticky bottom-0 left-0 z-1 rounded-none', feet[appearance])}/>}
+		{/* page > 1: a way back from a page that no longer exists */}
+		{(pageCount > 1 || page > 1) && <Pagination page={page} pageCount={pageCount} onPageChange={onPageChange ?? setOwnPage} color={color} appearance={appearance} className={twMerge('sticky bottom-0 left-0 z-1 rounded-none', feet[appearance])}/>}
 	</div>
 }
