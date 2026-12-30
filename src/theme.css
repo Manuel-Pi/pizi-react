@@ -17,6 +17,24 @@
 	--radius-pizi: 0.8em;
 }
 
+/* Animations to use anywhere, with a class: animate-tada, animate-breathe */
+@theme {
+	--animate-tada: tada 1.4s;
+	--animate-breathe: breathe 1s ease-in-out infinite;
+}
+
+/* No animation for the people who asked their system for less of them */
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes tada {
+		5%, 10% { scale: 0.9; rotate: -3deg; }
+		15%, 25%, 40%, 50% { scale: 1.6; rotate: 3deg; }
+		20%, 30%, 45% { scale: 1.6; rotate: -3deg; }
+	}
+	@keyframes breathe {
+		50% { scale: 1.05; }
+	}
+}
+
 /* A component with a color writes data-tone, then only uses --tone and --on-tone, the text color on top of it */
 @layer components {
 	[data-tone] { --on-tone: var(--color-secondary); }
