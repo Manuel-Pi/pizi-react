@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
 import { boxes, filled } from '../../../utils/styles'
@@ -79,6 +79,10 @@ export const Table = <Row extends { id: string | number }>({
 	const page = onPageChange ? givenPage : Math.min(ownPage, pageCount)
 	const rows = onPageChange ? sorted : sorted.slice((page - 1) * pageSize, page * pageSize)
 
+	// Once the new rows are there: with onPageChange, they can come later than the click
+	const scroller = useRef<HTMLDivElement>(null)
+	useLayoutEffect(() => { scroller.current?.scrollTo({ top: 0 }) }, [page, sort?.title, sort?.direction])
+
 	const setSort = onSortChange ?? setOwnSort
 	const changeSort = (sort: TableSort) => {
 		setSort(sort)
@@ -90,7 +94,7 @@ export const Table = <Row extends { id: string | number }>({
 		onRowClick?.(row)
 	}
 
-	return <div data-tone={color} className={twMerge('isolate overflow-auto rounded-(--radius-pizi)', boxes[appearance], appearance !== 'fill' && 'text-foreground', className)}>
+	return <div ref={scroller} data-tone={color} className={twMerge('isolate overflow-auto rounded-(--radius-pizi)', boxes[appearance], appearance !== 'fill' && 'text-foreground', className)}>
 		<table className="w-full border-separate border-spacing-0 text-left">
 			<thead>
 				<tr>

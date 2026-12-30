@@ -75,3 +75,19 @@ export const Keyboard: Story = {
 		await expect(args.onRowClick).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'Coffee' }))
 	}
 }
+
+/** Goes back to the top when the page or the sort changes, and the button keeps the focus */
+export const BackToTop: Story = {
+	args: { pageSize: 5, className: 'max-h-48' },
+	play: async ({ canvas, userEvent }) => {
+		const scroller = canvas.getByRole('table').parentElement as HTMLElement
+		for(const name of ['Page 2', 'Price']) {
+			const button = canvas.getByRole('button', { name })
+			scroller.scrollTop = 50
+			await expect(scroller.scrollTop).toBe(50)
+			await userEvent.click(button)
+			await expect(scroller.scrollTop).toBe(0)
+			await expect(button).toHaveFocus()
+		}
+	}
+}
