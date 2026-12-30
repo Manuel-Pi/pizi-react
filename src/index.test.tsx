@@ -31,7 +31,7 @@ for(const [name, element] of Object.entries(components)){
 
 test('every exported component is tested, except the ones that need a router of their own', () => {
 	const exported = Object.keys(pizi).filter(name => /^[A-Z][a-z]/.test(name))
-	const others = ['AccordionItem', 'Alerts', 'ErrorScreen', 'ModalClose', 'Tab']
+	const others = ['AccordionItem', 'Alerts', 'ErrorScreen', 'Icon', 'ModalClose', 'Tab']
 	expect(exported.sort()).toEqual([...Object.keys(components), ...others].sort())
 })
 

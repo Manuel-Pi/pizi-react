@@ -17,6 +17,7 @@ import { Pagination, type PaginationProps } from "./components/Controls/Paginati
 import { ErrorScreen, type ErrorScreenProps } from "./components/Feedback/ErrorScreen/ErrorScreen"
 import { Alerts, showAlert, type AlertOptions, type AlertsProps } from "./components/Feedback/Alert/Alerts"
 import { Json, type JsonProps } from "./components/Data/Json/Json"
+import { Icon, type IconProps, type IconType } from "./components/Icon"
 
 export {
     // Containers
@@ -49,6 +50,9 @@ export {
     type TableSort,
     Json,
     type JsonProps,
+    Icon,
+    type IconProps,
+    type IconType,
     // Inputs
     CheckBox,
     type CheckBoxProps,
