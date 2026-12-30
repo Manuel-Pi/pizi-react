@@ -32,6 +32,8 @@ export const Default: Story = {}
 
 export const LineAtTheBottom: Story = { args: { line: 'bottom' } }
 
+export const AlignRight: Story = { args: { align: 'right', children: [<Button key="cancel">Cancel</Button>, <Button key="confirm" appearance="fill">Confirm</Button>] } }
+
 /** Without a color, the buttons stand out on the bar */
 export const Fill: Story = {
 	args: { appearance: 'fill' },

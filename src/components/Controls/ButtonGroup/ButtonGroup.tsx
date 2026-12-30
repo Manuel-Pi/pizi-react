@@ -11,6 +11,8 @@ export interface ButtonGroupProps extends Omit<Toolbar.Root.Props, 'className' |
 	appearance?: Appeareance
 	/** Side of the line of a `simple` bar */
 	line?: 'top' | 'bottom'
+	/** Side of the Buttons. To move only some of them to the right, put `className="ml-auto"` on the first one */
+	align?: 'left' | 'right'
 	className?: string
 }
 
@@ -26,8 +28,9 @@ const toToolbar = (child: ReactNode, appearance: Appeareance): ReactNode => {
 }
 
 /** Bar of actions, above or below a table for example. The arrow keys move between its Buttons */
-export const ButtonGroup = ({ children, color = 'main', appearance = 'simple', line = 'top', className, ...props }: ButtonGroupProps) =>
+export const ButtonGroup = ({ children, color = 'main', appearance = 'simple', line = 'top', align = 'left', className, ...props }: ButtonGroupProps) =>
 	<Toolbar.Root data-tone={color} className={twMerge('flex flex-wrap items-center gap-1.5 rounded-(--radius-pizi) p-1', boxes[appearance],
-		appearance === 'simple' && `rounded-none border-(--tone)/30 ${line === 'top' ? 'border-t' : 'border-b'}`, className)} {...props}>
+		appearance === 'simple' && `rounded-none border-(--tone)/30 ${line === 'top' ? 'border-t' : 'border-b'}`,
+		align === 'right' && 'justify-end', className)} {...props}>
 		{Children.map(children, child => toToolbar(child, appearance))}
 	</Toolbar.Root>
