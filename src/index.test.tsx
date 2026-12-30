@@ -4,26 +4,33 @@ import { renderToString } from 'react-dom/server'
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import * as pizi from './index'
 
-const { Accordion, AccordionItem, Alerts, Button, ButtonGroup, CheckBox, ErrorScreen, Json, List, ListInput, ListItem, MenuApp, Modal, NumberInput, Pagination, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextInput } = pizi
+const { Accordion, AccordionItem, Alerts, Avatar, Badge, Button, ButtonGroup, CheckBox, ErrorScreen, Json, List, ListInput, ListItem, Menu, MenuApp, MenuItem, Modal, NumberInput, Pagination, Progress, RadioInput, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextArea, TextInput, Tooltip } = pizi
 
 const components: Record<string, ReactElement> = {
 	Accordion: <Accordion><AccordionItem title="visible">a</AccordionItem></Accordion>,
+	Avatar: <Avatar name="visible"/>,
+	Badge: <Badge>visible</Badge>,
 	Button: <Button>visible</Button>,
 	ButtonGroup: <ButtonGroup><Button>visible</Button></ButtonGroup>,
 	CheckBox: <CheckBox label="visible"/>,
 	Json: <Json json={{ visible: 1 }}/>,
 	List: <List><ListItem>visible</ListItem></List>,
 	ListInput: <ListInput label="a" options={[{ label: 'visible' }]}/>,
+	Menu: <Menu trigger={<Button>visible</Button>}><MenuItem>a</MenuItem></Menu>,
 	MenuApp: <MenuApp links={[]}>visible</MenuApp>,
 	Modal: <Modal title="t" trigger={<Button>visible</Button>}>a</Modal>,
 	NumberInput: <NumberInput label="visible"/>,
 	Pagination: <Pagination page={1} pageCount={2} onPageChange={() => {}} className="visible"/>,
+	Progress: <Progress label="visible"/>,
+	RadioInput: <RadioInput label="a" options={[{ label: 'visible' }]}/>,
 	SelectInput: <SelectInput label="a" options={[{ label: 'visible', value: 'v' }]} defaultValue="v"/>,
 	Spinner: <Spinner label="visible"/>,
 	Switch: <Switch label="visible"/>,
 	Table: <Table columns={[{ title: 'visible' }]} data={[]}/>,
 	Tabs: <Tabs><Tab title="visible">a</Tab></Tabs>,
-	TextInput: <TextInput label="visible"/>
+	TextArea: <TextArea label="visible"/>,
+	TextInput: <TextInput label="visible"/>,
+	Tooltip: <Tooltip text="a"><Button>visible</Button></Tooltip>
 }
 
 for(const [name, element] of Object.entries(components)){
@@ -32,7 +39,7 @@ for(const [name, element] of Object.entries(components)){
 
 test('every exported component is tested, except the ones that need a router of their own', () => {
 	const exported = Object.keys(pizi).filter(name => /^[A-Z][a-z]/.test(name))
-	const others = ['AccordionItem', 'Alerts', 'ErrorScreen', 'Icon', 'ListItem', 'ModalClose', 'Tab']
+	const others = ['AccordionItem', 'Alerts', 'ErrorScreen', 'Icon', 'ListItem', 'MenuItem', 'ModalClose', 'Tab']
 	expect(exported.sort()).toEqual([...Object.keys(components), ...others].sort())
 })
 
@@ -166,4 +173,16 @@ test('ListItem takes the icon of its List, unless it has its own, and a nested L
 	const html = renderToString(<List icon="→"><ListItem>a</ListItem><ListItem icon="!">b<List><ListItem>c</ListItem></List></ListItem></List>)
 	expect(html.match(/→|!/g)).toEqual(['→', '!'])
 	expect(renderToString(<List numbered><ListItem>a</ListItem></List>)).toStartWith('<ol')
+})
+
+test('Avatar shows the first and last initials, under the picture', () => {
+	const initials = (name: string) => renderToString(<Avatar name={name}/>).replace(/<[^>]*>/g, '')
+	expect(['Ada King Lovelace', 'Ada', ' ada  lovelace ', ''].map(initials)).toEqual(['AL', 'A', 'al', ''])
+	expect(renderToString(<Avatar name="Ada" src="/ada.png"/>)).toMatch(/>A<.*background-image:url\(&quot;\/ada.png&quot;\)/)
+})
+
+test('Progress gives its value to screen readers, unless it is not known', () => {
+	expect(renderToString(<Progress label="a" value={1} max={4}/>)).toContain('aria-valuenow="1"')
+	expect(renderToString(<Progress label="a" value={0}/>)).toContain('aria-valuenow="0"')
+	expect(renderToString(<Progress label="a"/>)).not.toContain('aria-valuenow')
 })

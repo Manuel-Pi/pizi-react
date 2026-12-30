@@ -19,10 +19,11 @@
 	--radius-pizi: 0.8em;
 }
 
-/* Animations to use anywhere, with a class: animate-tada, animate-breathe */
+/* Animations to use anywhere, with a class: animate-tada, animate-breathe, animate-slide */
 @theme {
 	--animate-tada: tada 1.4s;
 	--animate-breathe: breathe 1s ease-in-out infinite;
+	--animate-slide: slide 1.5s ease-in-out infinite;
 }
 
 /* No animation for the people who asked their system for less of them */
@@ -34,6 +35,10 @@
 	}
 	@keyframes breathe {
 		50% { scale: 1.05; }
+	}
+	@keyframes slide {
+		from { translate: -100%; }
+		to { translate: 300%; }
 	}
 }
 

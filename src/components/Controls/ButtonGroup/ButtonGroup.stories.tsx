@@ -1,11 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, waitFor } from 'storybook/test'
+import { expect, screen, waitFor } from 'storybook/test'
 import { faInfo } from '@fortawesome/free-solid-svg-icons/faInfo'
 import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus'
 import { faPlus } from '@fortawesome/free-solid-svg-icons/faPlus'
 import { Modal, ModalClose } from '../../Containers/Modal/Modal'
 import { Table } from '../../Data/Table/Table'
 import { Button } from '../Button/Button'
+import { Menu, MenuItem } from '../Menu/Menu'
+import { Tooltip } from '../Tooltip/Tooltip'
 import { ButtonGroup } from './ButtonGroup'
 
 const meta: Meta<typeof ButtonGroup> = {
@@ -56,6 +58,28 @@ export const WithTable: Story = {
 		<ButtonGroup {...args}/>
 		<Table color={args.color} appearance={args.appearance} data={['Apple', 'Pear', 'Plum'].map(id => ({ id }))} columns={[{ title: 'Name', value: row => row.id }]}/>
 	</div>
+}
+
+/** The arrows also reach the buttons of a Tooltip, a Menu or a Modal */
+export const WithPopups: Story = {
+	args: {
+		children: [
+			<Tooltip key="add" text="Add"><Button icon={faPlus} aria-label="Add"/></Tooltip>,
+			<Menu key="more" trigger={<Button>More</Button>}><MenuItem>Copy</MenuItem></Menu>,
+			<Modal key="info" title="Information" trigger={<Button icon={faInfo} aria-label="Information"/>}>Some text</Modal>
+		]
+	},
+	play: async ({ canvas, userEvent }) => {
+		const hasFocus = (name: string) => waitFor(() => expect(canvas.getByRole('button', { name })).toHaveFocus())
+		await userEvent.tab()
+		await hasFocus('Add')
+		await userEvent.keyboard('{ArrowRight}')
+		await hasFocus('More')
+		await userEvent.keyboard('{ArrowRight}')
+		await hasFocus('Information')
+		await userEvent.keyboard('{Enter}')
+		await waitFor(() => expect(screen.getByRole('dialog', { name: 'Information' })).toBeVisible())
+	}
 }
 
 /** The arrows skip a disabled button, and loop */

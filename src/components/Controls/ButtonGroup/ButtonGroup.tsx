@@ -1,9 +1,10 @@
-import { Children, cloneElement, isValidElement } from 'react'
+import { Children, cloneElement, isValidElement, type ReactNode } from 'react'
 import { Toolbar } from '@base-ui/react/toolbar'
 import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
 import { boxes } from '../../../utils/styles'
 import { Button, type ButtonProps } from '../Button/Button'
+import { Tooltip } from '../Tooltip/Tooltip'
 
 export interface ButtonGroupProps extends Omit<Toolbar.Root.Props, 'className' | 'color' | 'orientation'> {
 	color?: Color
@@ -11,12 +12,19 @@ export interface ButtonGroupProps extends Omit<Toolbar.Root.Props, 'className' |
 	className?: string
 }
 
+/** Puts a Button in the bar, even inside a Tooltip or as the trigger of a Menu or a Modal */
+const toToolbar = (child: ReactNode, appearance: Appeareance): ReactNode => {
+	if(!isValidElement<ButtonProps & { trigger?: ReactNode }>(child)) return child
+	const { type, props } = child
+	if(type === Button) return <Toolbar.Button disabled={props.disabled} focusableWhenDisabled={false}
+		// Without a background in a simple bar, or with only an icon
+		render={cloneElement(child, { appearance: props.appearance ?? (appearance === 'simple' || !props.children ? 'simple' : 'fill') })}/>
+	if(type === Tooltip) return cloneElement(child, {}, toToolbar(props.children, appearance))
+	return props.trigger ? cloneElement(child, { trigger: toToolbar(props.trigger, appearance) }) : child
+}
+
 /** Bar of actions, above or below a table for example. The arrow keys move between its Buttons */
 export const ButtonGroup = ({ children, color = 'main', appearance = 'simple', className, ...props }: ButtonGroupProps) =>
 	<Toolbar.Root data-tone={color} className={twMerge('flex flex-wrap items-center gap-1.5 rounded-(--radius-pizi) p-1', boxes[appearance], className)} {...props}>
-		{Children.map(children, child => isValidElement<ButtonProps>(child) && child.type === Button
-			? <Toolbar.Button disabled={child.props.disabled} focusableWhenDisabled={false}
-				// Without a background in a simple bar, or with only an icon
-				render={cloneElement(child, { appearance: child.props.appearance ?? (appearance === 'simple' || !child.props.children ? 'simple' : 'fill') })}/>
-			: child)}
+		{Children.map(children, child => toToolbar(child, appearance))}
 	</Toolbar.Root>

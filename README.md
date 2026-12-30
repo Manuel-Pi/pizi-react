@@ -70,10 +70,10 @@ export default () => <MenuApp links={[{ to: '/', title: 'Home' }]}><Outlet/></Me
 | | |
 |---|---|
 | Containers | `Accordion` and `AccordionItem`, `MenuApp`, `Modal` and `ModalClose`, `Tabs` and `Tab` |
-| Controls | `Button`, `ButtonGroup`, `Pagination`, `Switch` |
-| Data | `Icon`, `Json`, `List` and `ListItem`, `Table` |
-| Feedback | `Alerts` and `showAlert`, `ErrorScreen`, `Spinner` |
-| Inputs | `CheckBox`, `ListInput`, `NumberInput`, `SelectInput`, `TextInput` |
+| Controls | `Button`, `ButtonGroup`, `Menu` and `MenuItem`, `Pagination`, `Switch`, `Tooltip` |
+| Data | `Avatar`, `Badge`, `Icon`, `Json`, `List` and `ListItem`, `Table` |
+| Feedback | `Alerts` and `showAlert`, `ErrorScreen`, `Progress`, `Spinner` |
+| Inputs | `CheckBox`, `ListInput`, `NumberInput`, `RadioInput`, `SelectInput` (`searchable` for a long list), `TextArea`, `TextInput` |
 
 Most of them share these props:
 
@@ -160,7 +160,7 @@ They are also Tailwind classes: `text-main`, `bg-surface`, `rounded-pizi`...
 
 The theme also styles plain HTML: headings, paragraphs, links and lists. A Tailwind class or your own CSS wins over it.
 
-Two animations can go on anything: `animate-tada` (once) and `animate-breathe` (forever). They do not move for the people who asked their system for less motion.
+Three animations can go on anything: `animate-tada` (once), `animate-breathe` and `animate-slide` (forever). They do not move for the people who asked their system for less motion.
 
 ## Development
 
