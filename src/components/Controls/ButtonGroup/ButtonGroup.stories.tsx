@@ -30,6 +30,8 @@ type Story = StoryObj<typeof ButtonGroup>
 
 export const Default: Story = {}
 
+export const LineAtTheBottom: Story = { args: { line: 'bottom' } }
+
 /** Without a color, the buttons stand out on the bar */
 export const Fill: Story = {
 	args: { appearance: 'fill' },
