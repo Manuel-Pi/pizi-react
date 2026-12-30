@@ -5,7 +5,6 @@ import { isBrowser } from 'pizi-utils/dom'
 
 export { type Breakpoint, getClassName as ClassNameHelper, getBreakpoint as GetBreakpoint, autoHeight, isBrowser, onBreakpointChange } from 'pizi-utils/dom'
 export { debounce, throttle } from 'pizi-utils/functions'
-export { REGEX } from 'pizi-utils/regex'
 
 declare global {
     var SSR: boolean

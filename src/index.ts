@@ -22,7 +22,7 @@ import { Pagination, type PaginationProps } from "./components/Controls/Paginati
 import { ErrorScreen, type ErrorScreenProps } from "./components/Feedback/ErrorScreen/ErrorScreen"
 import { Alerts, showAlert, type AlertOptions, type AlertsProps } from "./components/Feedback/Alert/Alerts"
 import { Token, TokenContext } from "./utils/Token"
-import { Json } from "./components/Data/Json/Json"
+import { Json, type JsonProps } from "./components/Data/Json/Json"
 
 const REST = { get, list }
 
@@ -56,6 +56,7 @@ export {
     type TableProps,
     type TableSort,
     Json,
+    type JsonProps,
     // Inputs
     CheckBox,
     type CheckBoxProps,

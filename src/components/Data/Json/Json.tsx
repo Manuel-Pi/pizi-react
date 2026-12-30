@@ -1,56 +1,36 @@
-import React from 'react';
-import './json.less'
-import { ComponentProps } from '../../../utils/PiziComponent/PiziComponent'
-import { ClassNameHelper, REGEX } from '../../../utils/Utils'
+import { REGEX } from 'pizi-utils/regex'
+import { twMerge } from 'tailwind-merge'
+import type { Color } from '../../../utils/PiziComponent/PiziComponent'
 
-export interface JsonProps extends ComponentProps<HTMLDivElement>{
-	json: any
+const Value = ({ value }: { value: unknown }) => {
+	if(typeof value === 'number') return <span className="text-(--tone)">{value}</span>
+	if(typeof value === 'boolean') return <span className={value ? 'text-success' : 'text-error'}>{String(value)}</span>
+	if(typeof value !== 'string' || !value) return <span className="text-muted">{value === '' ? '""' : String(value)}</span>
+
+	const href = REGEX.url.test(value) ? value : REGEX.email.test(value) && `mailto:${value}`
+	return href ? <a href={href} className="m-0 min-w-0 wrap-anywhere">{value}</a> : <span className="min-w-0 wrap-anywhere">{value}</span>
 }
 
-/**
- * Json UI component
- */
-export const Json: React.FC<JsonProps> = ({ json, ...props }) => {
+const Entry = ({ name, value }: { name?: string, value: unknown }) => {
+	// A loader can also send dates
+	if(value instanceof Date) value = value.toJSON()
 
-	function renderJsonObject(object: any, keyPrefix = ""){
-        if(!object && object !==0 && object !== false) return <></>
-        if(Array.isArray(object)){
-            return  <div className="json-array animate__animated animate__fadeIn">
-                        {
-                            object.map((item, index) => renderJsonObject(item, index.toString()))
-                        }
-                    </div>
-        } else if(typeof object === "number"){
-            return <span key={keyPrefix} className="json-number">{object.toString()}</span>
-        } else if(typeof object === "boolean"){
-            return <span key={keyPrefix} className={ClassNameHelper("json-boolean", {false: !object})}>{object.toString()}</span>
-        } else if(typeof object === "string"){
-			if(object.match(REGEX.email)) return <span key={keyPrefix} className="json-string email">
-													<a className='pizi-link' href={`mailto:${object}`}>{object}</a>
-												</span>
-			if(object.match(REGEX.url)) return <span key={keyPrefix} className="json-string url">
-													<a className='pizi-link' href={object}>{object}</a>
-												</span>
-			if(object.match(REGEX.phone_us)) return <span key={keyPrefix} className="json-string phone">
-													<a className='pizi-link' href={`phoneto:${object}`}>{object}</a>
-												</span>
-			if(object.match(REGEX.date)) return <span key={keyPrefix} className="json-string date">{object}</span>
-			if(object.match(REGEX.uuid)) return <span key={keyPrefix} className="json-string uuid">{object}</span>
-			if(object.match(REGEX.id)) return <span key={keyPrefix} className="json-string id">{object}</span>
-            return <span key={keyPrefix} className="json-string">{object}</span>
-        } else if(typeof object === "object"){
-            return  <div className="json-object" key={keyPrefix}>
-                        {
-                            Object.keys(object).map((key) =>   <div key={keyPrefix + key} className={"json-object-value" + typeof object[key]}>
-                                                                    <span className="json-object-key">{key}:</span>
-                                                                    {renderJsonObject(object[key], keyPrefix + key)}
-                                                                </div>)
-                        }
-                    </div>
-        }
-    }
+	const key = name !== undefined && <span className="shrink-0 text-muted">{name}:</span>
+	if(!value || typeof value !== 'object') return <div className="flex gap-2">{key}<Value value={value}/></div>
 
-	return 	<div className={ClassNameHelper("pizi-json")}>
-				{renderJsonObject(json)}
-	        </div>
+	const entries = Object.entries(value)
+	return <details open>
+		<summary className="w-fit cursor-pointer rounded-sm text-muted outline-(--tone) focus-visible:outline-2">{key} {Array.isArray(value) ? `[${entries.length}]` : `{${entries.length}}`}</summary>
+		<div className="ml-1 border-l border-foreground/20 pl-3">{entries.map(([name, value]) => <Entry key={name} name={name} value={value}/>)}</div>
+	</details>
 }
+
+export interface JsonProps {
+	json: unknown
+	color?: Color
+	className?: string
+}
+
+/** Shows any data, as a tree that can be folded */
+export const Json = ({ json, color = 'main', className }: JsonProps) =>
+	<div data-tone={color} className={twMerge('text-sm font-light text-foreground', className)}><Entry value={json}/></div>

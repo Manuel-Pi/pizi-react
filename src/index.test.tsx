@@ -135,6 +135,13 @@ test('ListInput starts on its value, in the form too', () => {
 	expect(checked({ defaultValue: 'tue', value: 'mon' })?.[0]).toContain('value="mon"')
 })
 
+test('Json shows the empty values and the dates, and only links to the web and to emails', () => {
+	const html = renderToString(<Json json={{ nothing: null, empty: '', off: false, zero: 0, at: new Date(0), list: [], site: 'https://a.com/b', mail: 'a@b.com', trap: 'javascript:alert(1)' }}/>)
+	for(const text of ['>null<', '>&quot;&quot;<', '>false<', '>0<', '1970-01-01T00:00:00.000Z', '[0]']) expect(html).toContain(text)
+	expect([...html.matchAll(/href="([^"]+)"/g)].map(match => match[1])).toEqual(['https://a.com/b', 'mailto:a@b.com'])
+	expect(renderToString(<Json json="alone"/>)).toContain('alone')
+})
+
 test('Alerts waits for the browser', () => expect(renderToString(<Alerts/>)).not.toContain('role="alert'))
 
 test('Button can submit a form, and className wins over its own classes', () => {
