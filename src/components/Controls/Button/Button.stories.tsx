@@ -22,7 +22,7 @@ export const IconAndText: Story = { args: { icon: faCheck, children: 'Test Butto
 export const All: Story = {
 	render: () => <div className="flex flex-col gap-4 p-4">
 		{(['fill', 'border', 'simple'] as const).map(appearance => <div key={appearance} className="flex flex-wrap items-center gap-3">
-			{(['main', 'teritary', 'blue', 'success', 'warn', 'error'] as const).map(color => <Button key={color} color={color} appearance={appearance}>{color}</Button>)}
+			{(['main', 'tertiary', 'blue', 'success', 'warn', 'error'] as const).map(color => <Button key={color} color={color} appearance={appearance}>{color}</Button>)}
 		</div>)}
 		<div className="flex flex-wrap items-center gap-3">
 			{(['small', 'medium', 'large'] as const).map(size => <Button key={size} size={size}>{size}</Button>)}

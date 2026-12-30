@@ -4,7 +4,7 @@
 @theme static {
 	--color-main: peru;
 	--color-secondary: #111;
-	--color-teritary: #888;
+	--color-tertiary: #888;
 	--color-blue: #85c1e9;
 	--color-success: #2ecc71;
 	--color-warn: #f1c40f;
@@ -65,7 +65,7 @@
 	[data-tone] { --on-tone: var(--color-secondary); }
 	[data-tone="main"] { --tone: var(--color-main); }
 	[data-tone="secondary"] { --tone: var(--color-secondary); --on-tone: var(--color-main); }
-	[data-tone="teritary"] { --tone: var(--color-teritary); }
+	[data-tone="tertiary"] { --tone: var(--color-tertiary); }
 	[data-tone="blue"] { --tone: var(--color-blue); }
 	[data-tone="success"] { --tone: var(--color-success); }
 	[data-tone="warn"] { --tone: var(--color-warn); }

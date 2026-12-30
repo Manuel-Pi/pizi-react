@@ -32,6 +32,6 @@ export const ErrorScreen = ({
 		<h1 className="m-0 text-(--tone)">{title}</h1>
 		<p className="m-0 text-[1.4em]">{notFound ? notFoundMessage : errorMessage}</p>
 		<span className="size-24 animate-breathe text-(--tone) [&>svg]:size-full [&>svg]:animate-tada"><Icon icon={notFound ? faGhost : faBug}/></span>
-		<Link to="/" className="mt-4 rounded-(--radius-pizi) border-3 border-teritary px-[0.8em] py-[0.35em] text-foreground no-underline outline-offset-2 outline-(--tone) hover:brightness-115 focus-visible:outline-2">{homeLabel}</Link>
+		<Link to="/" className="mt-4 rounded-(--radius-pizi) border-3 border-tertiary px-[0.8em] py-[0.35em] text-foreground no-underline outline-offset-2 outline-(--tone) hover:brightness-115 focus-visible:outline-2">{homeLabel}</Link>
 	</div>
 }

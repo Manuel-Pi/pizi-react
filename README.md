@@ -77,7 +77,7 @@ export default () => <MenuApp links={[{ to: '/', title: 'Home' }]}><Outlet/></Me
 
 Most of them share these props:
 
-- `color`: `main`, `secondary`, `teritary`, `blue`, `success`, `warn` or `error`
+- `color`: `main`, `secondary`, `tertiary`, `blue`, `success`, `warn` or `error`
 - `appearance`: `fill`, `border` or `simple`
 - `icon`: an icon of [Font Awesome](https://fontawesome.com/search?ic=free&s=solid), or any element
 - `className`: Tailwind classes, which win over the ones of the component
@@ -147,7 +147,7 @@ Change any variable after the import:
 |---|---|---|
 | `--color-main` | `peru` | the components, by default |
 | `--color-secondary` | `#111` | the text on a colored background |
-| `--color-teritary` | `#888` | the borders |
+| `--color-tertiary` | `#888` | the borders |
 | `--color-blue`, `--color-success`, `--color-warn`, `--color-error` | | the other values of `color` |
 | `--color-surface` | `#111` | the background of the page |
 | `--color-foreground` | `#ddd` | the text |
