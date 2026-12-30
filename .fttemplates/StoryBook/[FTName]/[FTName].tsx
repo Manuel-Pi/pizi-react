@@ -1,18 +1,12 @@
-import React from 'react';
-import './[FTName | lowercase].less'
-import { ComponentProps, GetComponentClassNames } from '../../../utils/PiziComponent/PiziComponent'
-import { ClassNameHelper } from '../../../utils/Utils'
+import type { ReactNode } from 'react'
+import { twMerge } from 'tailwind-merge'
+import type { Color } from '../../../utils/PiziComponent/PiziComponent'
 
-export interface [FTName]Props extends ComponentProps{
+export interface [FTName]Props {
+	children: ReactNode
+	color?: Color
+	className?: string
 }
 
-/**
- * [FTName] UI component
- */
-export const [FTName]: React.FC<[FTName]Props & React.HTMLAttributes<HTMLDivElement>> = ({
-	...props
-}) => {
-	return 	<div className={ClassNameHelper(GetComponentClassNames("pizi-[FTName | lowercase]", {...props}))}>
-
-	        </div>
-}
+export const [FTName] = ({ children, color = 'main', className }: [FTName]Props) =>
+	<div data-tone={color} className={twMerge('text-(--tone)', className)}>{children}</div>
