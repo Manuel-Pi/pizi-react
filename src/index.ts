@@ -102,7 +102,7 @@ export {
     type AppContext
 }
 
-// Icons for Spinner. An app only loads the ones it imports
+// Icons, for Spinner for example. An app only loads the ones it imports
 export { faSpinner } from "@fortawesome/free-solid-svg-icons/faSpinner"
 export { faCircleNotch } from "@fortawesome/free-solid-svg-icons/faCircleNotch"
 export { faSync } from "@fortawesome/free-solid-svg-icons/faSync"

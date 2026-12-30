@@ -88,6 +88,13 @@ test('Pagination goes back to a real page', () => {
 	expect(pages(1, 0)).toEqual([1, 1, 1, 1])
 })
 
+test('Button draws an icon, with or without a text', () => {
+	const alone = renderToString(<Button icon={pizi.faCog} aria-label="Settings"/>), both = renderToString(<Button icon={pizi.faCog}>Settings</Button>)
+	expect(alone).toContain('rounded-full')
+	expect(both).toMatch(/<svg.*<\/svg>Settings/)
+	expect(both).not.toContain('rounded-full')
+})
+
 test('Spinner draws an icon of Font Awesome or its own, and always has a name', () => {
 	const html = renderToString(<Spinner icon={pizi.faCog}/>)
 	expect(html).toContain('<path d="M')

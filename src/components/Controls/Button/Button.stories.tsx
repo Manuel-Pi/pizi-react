@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faCheck } from '@fortawesome/free-solid-svg-icons/faCheck'
 import { Button } from './Button'
 
 const meta: Meta<typeof Button> = {
@@ -15,9 +15,9 @@ export const Default: Story = {}
 
 export const Disabled: Story = { args: { disabled: true } }
 
-export const Icon: Story = { render: () => <Button icon={<FontAwesomeIcon icon="check"/>} aria-label="Valider"/> }
+export const Icon: Story = { render: () => <Button icon={faCheck} aria-label="Valider"/> }
 
-export const IconAndText: Story = { args: { children: <><FontAwesomeIcon icon="check"/> Test Button</> } }
+export const IconAndText: Story = { args: { icon: faCheck, children: 'Test Button' } }
 
 export const All: Story = {
 	render: () => <div className="flex flex-col gap-4 p-4">

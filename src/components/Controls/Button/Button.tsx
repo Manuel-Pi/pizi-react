@@ -1,8 +1,9 @@
-import type { ComponentProps, ReactElement, ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { Button as Base } from '@base-ui/react/button'
 import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color, Size } from '../../../utils/PiziComponent/PiziComponent'
 import { sizes } from '../../../utils/styles'
+import { Icon, type IconType } from '../../Icon'
 
 const appearances: Record<Appeareance, string> = {
 	fill: 'border-(--tone) bg-(--tone) text-(--on-tone)',
@@ -16,9 +17,9 @@ export type ButtonProps = Omit<ComponentProps<typeof Base>, 'className' | 'color
 	size?: Size
 	className?: string
 } & (
-	| { children: ReactNode, icon?: never }
+	| { children: ReactNode, icon?: IconType }
 	/** Round button with only an icon: it needs a name for screen readers */
-	| { icon: ReactElement, 'aria-label': string, children?: never }
+	| { icon: IconType, 'aria-label': string, children?: never }
 )
 
 export const Button = ({ color = 'main', appearance = 'fill', size = 'medium', icon, className, children, ...props }: ButtonProps) =>
@@ -29,9 +30,10 @@ export const Button = ({ color = 'main', appearance = 'fill', size = 'medium', i
 			'data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-[1em]',
 			appearances[appearance],
 			sizes[size],
-			icon && 'rounded-full p-[0.3em] [&_svg]:size-[1.2em]',
+			!children && 'rounded-full p-[0.3em] [&_svg]:size-[1.2em]',
 			className
 		)}
 		{...props}>
-		{icon ?? children}
+		{icon && <Icon icon={icon}/>}
+		{children}
 	</Base>
