@@ -30,6 +30,8 @@ export const Border: Story = { args: { appearance: 'border' } }
 
 export const Simple: Story = { args: { appearance: 'simple' } }
 
+export const Paginated: Story = { args: { pageSize: 5 } }
+
 /** The whole row can be clicked, and the button keeps its own action */
 export const ClickableRows: Story = {
 	args: {

@@ -19,7 +19,7 @@ const components: Record<string, ReactElement> = {
 	Menu: <Menu title="visible" icon={<i/>} links={[]}/>,
 	Modal: <Modal title="t" trigger={<Button>visible</Button>}>a</Modal>,
 	NumberInput: <NumberInput label="visible"/>,
-	Pagination: <Pagination className="visible"/>,
+	Pagination: <Pagination page={1} pageCount={2} onPageChange={() => {}} className="visible"/>,
 	SelectInput: <SelectInput label="a" options={[{ label: 'visible', value: 'v' }]} defaultValue="v"/>,
 	Spinner: <Spinner type="cog" label="visible"/>,
 	Switch: <Switch label="visible"/>,
@@ -64,6 +64,23 @@ test('Table shows render, sorts with value, and keeps the order of the data by d
 	const html = renderToString(<Table data={data} columns={columns} defaultSort={{ title: 'Size', direction: 'ascending' }}/>)
 	expect(cells(html)).toEqual(['<b>S</b>', '<b>M</b>', '<b>L</b>'])
 	expect(html).toContain('aria-sort="ascending"')
+})
+
+test('Table splits the sorted data into pages, and leaves the order to onSortChange', () => {
+	const props = { data: [3, 1, 2].map(id => ({ id })), columns: [{ title: 'Id', value: (row: { id: number }) => row.id }] }
+	const sort = { title: 'Id', direction: 'ascending' as const }
+	const html = renderToString(<Table {...props} defaultSort={sort} pageSize={2}/>)
+	expect(cells(html)).toEqual(['1', '2'])
+	expect(html).toContain('1/2')
+	expect(renderToString(<Table {...props} pageSize={3}/>)).not.toContain('Pagination')
+	expect(cells(renderToString(<Table {...props} sort={sort} onSortChange={() => {}}/>))).toEqual(['3', '1', '2'])
+})
+
+test('Pagination goes back to a real page', () => {
+	const pages = (page: number, pageCount: number) => [...renderToString(<Pagination page={page} pageCount={pageCount} onPageChange={() => {}}/>).matchAll(/aria-label="Page (\d+)"/g)].map(match => +match[1])
+	expect(pages(2, 5)).toEqual([1, 1, 3, 5])
+	expect(pages(99, 5)).toEqual([1, 5, 5, 5])
+	expect(pages(1, 0)).toEqual([1, 1, 1, 1])
 })
 
 test('Alerts waits for the browser', () => expect(renderToString(<Alerts/>)).not.toContain('role="alert'))

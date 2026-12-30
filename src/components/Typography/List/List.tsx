@@ -1,9 +1,11 @@
 import React, { createElement } from 'react';
 import './list.less'
 import { ComponentProps, GetComponentClassNames, InitProps } from '../../../utils/PiziComponent/PiziComponent'
-import { ClassNameHelper } from '../../../utils/Utils'
+import { ClassNameHelper, registerIcons } from '../../../utils/Utils'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { IconName, IconPrefix } from '@fortawesome/free-solid-svg-icons';
+import { faAngleRight } from '@fortawesome/free-solid-svg-icons/faAngleRight'
+registerIcons(faAngleRight)
 
 export interface ListProps extends ComponentProps<HTMLUListElement>{
 	type?: 'ul' | 'ol'

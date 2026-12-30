@@ -20,7 +20,7 @@ import { List } from "./components/Typography/List/List"
 import { IAppProps, PiziApp } from "./components/Containers/App/App"
 import { get, list } from "./utils/Rest"
 import { Accordion, AccordionItem, type AccordionItemProps, type AccordionProps } from "./components/Containers/Accordion/Accordion"
-import { Pagination } from "./components/Controls/Pagination/Pagination"
+import { Pagination, type PaginationProps } from "./components/Controls/Pagination/Pagination"
 import { Alerts, showAlert, type AlertOptions, type AlertsProps } from "./components/Feedback/Alert/Alerts"
 import { Token, TokenContext } from "./utils/Token"
 import { Json } from "./components/Data/Json/Json"
@@ -51,6 +51,7 @@ export {
     type ButtonProps,
     ButtonGroup,
     Pagination,
+    type PaginationProps,
     Switch,
     type SwitchProps,
     // Data
