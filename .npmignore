@@ -1,5 +1,0 @@
-tsconfig.json
-.storybook
-.fttemplates
-*.stories.tsx
-*.test.tsx

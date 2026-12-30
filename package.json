@@ -8,13 +8,10 @@
     "./theme.css": "./src/theme.css"
   },
   "scripts": {
-    "typecheck": "tsc",
-    "test": "bun test",
-    "test-storybook": "vitest run",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "update": "rm -rf ../${npm_config_project}/node_modules/pizi-react/src ../${npm_config_project}/node_modules/.vite && cp -R ./src ../${npm_config_project}/node_modules/pizi-react/src",
-    "clear_modules": "rm -f ./package-lock.json && rm -rf ./node_modules"
+    "test-storybook": "vitest run",
+    "copy": "cd ../$PROJECT/node_modules && rm -rf pizi-react/src .vite && cp -R \"$OLDPWD/src\" pizi-react/"
   },
   "repository": {
     "type": "git",
@@ -53,7 +50,6 @@
     "react-router": "^8.5.5",
     "storybook": "^11.1.2",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }

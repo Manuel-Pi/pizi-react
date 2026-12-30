@@ -5,7 +5,7 @@ React components for [React Router](https://reactrouter.com) apps, rendered on t
 ## Install
 
 ```bash
-npm install git+ssh://git@github.com/Manuel-Pi/pizi-react.git#v2.0.0
+bun add git+ssh://git@github.com/Manuel-Pi/pizi-react.git#v2.0.0
 ```
 
 The app also needs `react` 19, `react-router` 8, `tailwindcss` 4 and Vite: the package contains TypeScript, compiled with the app.
@@ -65,7 +65,7 @@ export default () => <MenuApp links={[{ to: '/', title: 'Home' }]}><Outlet/></Me
 
 ## Components
 
-`npm run storybook` shows them all, with their props and their code.
+`bun storybook` shows them all, with their props and their code.
 
 | | |
 |---|---|
@@ -164,10 +164,12 @@ Two animations can go on anything: `animate-tada` (once) and `animate-breathe` (
 
 ## Development
 
+With [Bun](https://bun.sh) 1.5 or later:
+
 | Command | |
 |---|---|
-| `npm run storybook` | shows the components, on port 6006 |
-| `npm run typecheck` | checks the types |
-| `npm test` | renders each component on the server, with [Bun](https://bun.sh) |
-| `npm run test-storybook` | opens each story in Chrome, and checks its accessibility |
-| `npm run update --project=my-app` | copies `src` into `../my-app`, to try a change there before a release. Restart its dev server after |
+| `bun storybook` | shows the components, on port 6006 |
+| `bun check` | checks the types |
+| `bun test` | renders each component on the server |
+| `bun test-storybook` | opens each story in Chrome, and checks its accessibility |
+| `PROJECT=my-app bun copy` | copies `src` into `../my-app`, to try a change there before a release. Restart its dev server after |
