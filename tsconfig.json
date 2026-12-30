@@ -11,5 +11,5 @@
     "useUnknownInCatchVariables": false,
     "skipLibCheck": true
   },
-  "include": ["src", ".storybook/*.ts"]
+  "include": ["src", ".storybook/*.ts", "vitest.config.ts"]
 }

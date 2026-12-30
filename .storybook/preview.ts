@@ -9,6 +9,8 @@ library.add(fas, fab, far)
 
 export const parameters = {
 	layout: "fullscreen",
+	// An accessibility problem fails the test of the story
+	a11y: { test: 'error' },
 	backgrounds: {
 		options: {
 			dark: { name: 'dark', value: '#111' },

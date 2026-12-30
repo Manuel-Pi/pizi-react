@@ -6,6 +6,7 @@ import { Meta, StoryObj } from '@storybook/react-vite'
 const meta: Meta<typeof ListInput> = {
 	title: 'Inputs/ListInput',
 	component: ListInput,
+	parameters: { a11y: { test: 'todo' } },
 	argTypes: {
 		display: {
 		  defaultValue: defaultProps.display

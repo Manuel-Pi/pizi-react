@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, fn } from 'storybook/test'
 import { showAlert, Alerts } from '../../Feedback/Alert/Alerts'
 import { Button } from '../../Controls/Button/Button'
 import { Table, type TableColumn, type TableSort } from './Table'
@@ -56,4 +57,21 @@ export const ClickableRows: Story = {
 		columns: [...columns, { title: 'Actions', render: product => <Button size="small" onClick={() => showAlert(`${product.name} deleted`, { color: 'error' })}>Delete</Button> }]
 	},
 	render: args => <><Table {...args}/><Alerts/></>
+}
+
+/** Sorts, changes the page and opens a row without a mouse */
+export const Keyboard: Story = {
+	args: { pageSize: 5, onRowClick: fn() },
+	play: async ({ args, canvas, userEvent }) => {
+		const press = (name: string) => {
+			canvas.getByRole('button', { name }).focus()
+			return userEvent.keyboard('{Enter}')
+		}
+		await press('Price')
+		await expect(canvas.getByRole('columnheader', { name: 'Price' })).toHaveAttribute('aria-sort', 'ascending')
+		await press('Page 3')
+		await expect(canvas.getByText('3/3')).toBeVisible()
+		await press('Coffee')
+		await expect(args.onRowClick).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'Coffee' }))
+	}
 }

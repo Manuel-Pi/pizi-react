@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, screen, waitFor } from 'storybook/test'
 import { Button } from '../../Controls/Button/Button'
 import { Modal, ModalClose } from './Modal'
 
@@ -39,3 +40,21 @@ export const Fill: Story = {
 export const LongContent: Story = { args: { children: Array.from({ length: 12 }, (_, key) => <div key={key}>{paragraph}</div>) } }
 
 export const FullScreen: Story = { args: { fullScreen: true } }
+
+/** The focus goes in the modal, stays there, then comes back to the button */
+export const Keyboard: Story = {
+	args: { defaultOpen: false },
+	play: async ({ canvas, userEvent }) => {
+		const trigger = canvas.getByRole('button', { name: 'Open modal' })
+		await userEvent.tab()
+		await userEvent.keyboard('{Enter}')
+		const modal = await screen.findByRole('dialog', { name: 'Modal Title' })
+		for(let i = 0; i < 4; i++) {
+			await waitFor(() => expect(modal).toContainElement(document.activeElement as HTMLElement))
+			await userEvent.tab()
+		}
+		await userEvent.keyboard('{Escape}')
+		await waitFor(() => expect(trigger).toHaveFocus())
+		await waitFor(() => expect(modal).not.toBeInTheDocument())
+	}
+}

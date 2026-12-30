@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { expect, waitFor } from 'storybook/test'
 import { faInfo } from '@fortawesome/free-solid-svg-icons/faInfo'
 import { faMinus } from '@fortawesome/free-solid-svg-icons/faMinus'
 import { faPlus } from '@fortawesome/free-solid-svg-icons/faPlus'
@@ -25,7 +26,13 @@ const meta: Meta<typeof ButtonGroup> = {
 export default meta
 type Story = StoryObj<typeof ButtonGroup>
 
-export const Default: Story = {}
+/** Without a color, the buttons stand out on the bar */
+export const Default: Story = {
+	play: async ({ canvas }) => {
+		const background = (element: Element) => getComputedStyle(element).backgroundColor
+		await expect(background(canvas.getByRole('button', { name: 'Confirm' }))).not.toBe(background(canvas.getByRole('toolbar')))
+	}
+}
 
 export const Border: Story = { args: { appearance: 'border' } }
 
@@ -48,4 +55,21 @@ export const WithTable: Story = {
 		<ButtonGroup {...args}/>
 		<Table color={args.color} appearance={args.appearance} data={['Apple', 'Pear', 'Plum'].map(id => ({ id }))} columns={[{ title: 'Name', value: row => row.id }]}/>
 	</div>
+}
+
+/** The arrows skip a disabled button, and loop */
+export const Keyboard: Story = {
+	play: async ({ canvas, userEvent }) => {
+		const hasFocus = (name: string) => waitFor(() => expect(canvas.getByRole('button', { name })).toHaveFocus())
+		await userEvent.tab()
+		await hasFocus('Add')
+		await userEvent.keyboard('{ArrowRight}')
+		await hasFocus('Information')
+		await userEvent.keyboard('{ArrowLeft}')
+		await hasFocus('Add')
+		await userEvent.keyboard('{ArrowLeft}')
+		await hasFocus('Confirm')
+		await userEvent.tab()
+		await expect(canvas.getByRole('toolbar')).not.toContainElement(document.activeElement as HTMLElement)
+	}
 }
