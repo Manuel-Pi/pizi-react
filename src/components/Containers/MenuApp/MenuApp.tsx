@@ -11,7 +11,7 @@ import { Button } from '../../Controls/Button/Button'
 
 const bars: Record<Appeareance, string> = {
 	fill: `shadow-[0_0_6px_2px_rgb(0_0_0/0.25)] ${filled}`,
-	border: 'border-b-3 border-(--tone) bg-surface text-(--tone)',
+	border: 'border-b border-(--tone) bg-surface text-(--tone)',
 	simple: 'border-b border-(--tone)/30 bg-surface text-(--tone)'
 }
 

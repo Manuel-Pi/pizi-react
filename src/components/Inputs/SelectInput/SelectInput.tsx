@@ -22,7 +22,7 @@ export const SelectInput = <Multiple extends boolean | undefined = false>({ labe
 			<Select.Portal>
 				<Select.Positioner sideOffset={4} alignItemWithTrigger={false} className="z-3000 outline-none">
 					{/* Rendered at the end of the page, out of the field: it needs its own color */}
-					<Select.Popup data-tone={color} className="max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-auto rounded-(--radius-pizi) border-2 border-tertiary bg-surface p-1 text-xl text-foreground shadow-2xl outline-none transition duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
+					<Select.Popup data-tone={color} className="max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-auto rounded-(--radius-pizi) border border-tertiary bg-surface p-1 text-xl text-foreground shadow-2xl outline-none transition duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
 						{items.map(({ label, value }) => <Select.Item key={value} value={value}
 							className="mb-0.5 cursor-pointer rounded-[0.4em] px-[0.4em] outline-none last:mb-0 data-highlighted:bg-foreground/15 data-selected:bg-(--tone) data-selected:text-(--on-tone) data-selected:data-highlighted:brightness-120">
 							<Select.ItemText>{label}</Select.ItemText>

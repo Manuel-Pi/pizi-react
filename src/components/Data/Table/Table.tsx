@@ -15,13 +15,13 @@ const shadow = 'after:pointer-events-none after:absolute after:inset-x-0 after:h
 // The titles and the pages stay visible on top of the rows: they need a background, and a shadow or a line to stand out
 const heads: Record<Appeareance, string> = {
 	fill: `bg-(--tone) after:top-full after:bg-linear-to-b ${shadow}`,
-	border: 'border-b-3 border-(--tone) bg-surface text-(--tone)',
+	border: 'border-b border-(--tone) bg-surface text-(--tone)',
 	simple: 'border-b border-(--tone)/30 bg-surface text-(--tone)'
 }
 
 const feet: Record<Appeareance, string> = {
 	fill: `after:bottom-full after:bg-linear-to-t ${shadow}`,
-	border: 'border-0 border-t-3 bg-surface',
+	border: 'border-0 border-t bg-surface',
 	simple: 'border-t border-(--tone)/30 bg-surface'
 }
 
