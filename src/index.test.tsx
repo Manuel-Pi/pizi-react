@@ -108,6 +108,12 @@ test('ButtonGroup is a toolbar, and its icons have no background', () => {
 	expect(html).toContain('<i>c</i>')
 })
 
+test('The buttons of a simple ButtonGroup are simple, unless they have an appearance', () => {
+	const button = (props = {}) => renderToString(<ButtonGroup appearance="simple"><Button {...props}>a</Button></ButtonGroup>)
+	expect(button()).toContain('bg-transparent')
+	expect(button({ appearance: 'fill' })).not.toContain('bg-transparent')
+})
+
 test('Spinner draws an icon of Font Awesome or its own, and always has a name', () => {
 	const html = renderToString(<Spinner icon={pizi.faCog}/>)
 	expect(html).toContain('<path d="M')

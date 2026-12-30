@@ -17,7 +17,7 @@ const meta: Meta<typeof ButtonGroup> = {
 			<Button key="add" icon={faPlus} aria-label="Add"/>,
 			<Button key="remove" icon={faMinus} aria-label="Remove" disabled/>,
 			<Button key="info" icon={faInfo} aria-label="Information"/>,
-			<Button key="cancel" appearance="border" className="ml-auto">Cancel</Button>,
+			<Button key="cancel" appearance="simple" className="ml-auto">Cancel</Button>,
 			<Button key="confirm">Confirm</Button>
 		]
 	}

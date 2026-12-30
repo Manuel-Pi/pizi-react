@@ -16,7 +16,7 @@ export const ButtonGroup = ({ children, color = 'main', appearance = 'fill', cla
 	<Toolbar.Root data-tone={color} className={twMerge('flex flex-wrap items-center gap-1.5 rounded-(--radius-pizi) p-1', boxes[appearance], className)} {...props}>
 		{Children.map(children, child => isValidElement<ButtonProps>(child) && child.type === Button
 			? <Toolbar.Button disabled={child.props.disabled} focusableWhenDisabled={false}
-				// Only an icon: without a background
-				render={child.props.children ? child : cloneElement(child, { appearance: child.props.appearance ?? 'simple' })}/>
+				// Without a background in a simple bar, or with only an icon
+				render={cloneElement(child, { appearance: child.props.appearance ?? (appearance === 'simple' || !child.props.children ? 'simple' : 'fill') })}/>
 			: child)}
 	</Toolbar.Root>
