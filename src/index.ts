@@ -1,6 +1,5 @@
 import "./styles/main.less"
 import { Breakpoint, ClassNameHelper, debounce, GetBreakpoint, renderApp, isBrowser, isSSR, onBreakpointChange, registerIcons, throttle, getServerState, createAppContext, IAppContextData, AppContext } from "./utils/Utils"
-import { Heading, HeadingProps } from "./components/Typography/Heading/Heading"
 import { ListInput, type ListInputProps } from "./components/Inputs/ListInput/ListInput"
 import { MenuApp, type MenuAppLink, type MenuAppProps } from "./components/Containers/MenuApp/MenuApp"
 import { Modal, ModalClose, type ModalProps } from "./components/Containers/Modal/Modal"
@@ -12,10 +11,8 @@ import { TextInput, type TextInputProps } from "./components/Inputs/TextInput/Te
 import { Spinner, type SpinnerProps } from "./components/Feedback/Spinner/Spinner"
 import { Button, type ButtonProps } from "./components/Controls/Button/Button"
 import { ButtonGroup } from "./components/Controls/ButtonGroup/ButtonGroup"
-import { Link } from "./components/Typography/Links/Link"
 import { CheckBox, type CheckBoxProps } from "./components/Inputs/CheckBox/CheckBox"
 import { SelectInput, type SelectInputProps } from "./components/Inputs/SelectInput/SelectInput"
-import { List } from "./components/Typography/List/List"
 import { get, list } from "./utils/Rest"
 import { Accordion, AccordionItem, type AccordionItemProps, type AccordionProps } from "./components/Containers/Accordion/Accordion"
 import { Pagination, type PaginationProps } from "./components/Controls/Pagination/Pagination"
@@ -68,11 +65,6 @@ export {
     type SelectInputProps,
     TextInput,
     type TextInputProps,
-    // Typography
-    Heading, 
-    type HeadingProps,
-    Link,
-    List,
     // Feedback
     ErrorScreen,
     type ErrorScreenProps,

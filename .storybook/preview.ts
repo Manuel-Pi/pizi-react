@@ -1,11 +1,5 @@
 import "./preview.css"
 import "../src/styles/main.less"
-import { fas } from '@fortawesome/free-solid-svg-icons'
-import { fab } from '@fortawesome/free-brands-svg-icons'
-import { far } from '@fortawesome/free-regular-svg-icons'
-import { library } from '@fortawesome/fontawesome-svg-core'
-
-library.add(fas, fab, far)
 
 export const parameters = {
 	layout: "fullscreen",
