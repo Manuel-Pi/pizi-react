@@ -24,11 +24,13 @@ export const Default: Story = {}
 export const Confirm: Story = {
 	args: {
 		actions: <>
-			<ModalClose render={<Button appearance="border">Cancel</Button>}/>
+			<ModalClose render={<Button appearance="simple">Cancel</Button>}/>
 			<ModalClose render={<Button>Ok</Button>}/>
 		</>
 	}
 }
+
+export const Border: Story = { args: { appearance: 'border' } }
 
 export const Fill: Story = {
 	args: {

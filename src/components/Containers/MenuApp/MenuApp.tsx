@@ -38,7 +38,7 @@ export interface MenuAppProps {
 	className?: string
 }
 
-export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, color = 'main', appearance = 'fill', className }: MenuAppProps) => {
+export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, color = 'main', appearance = 'simple', className }: MenuAppProps) => {
 	const [open, setOpen] = useState(false)
 	const { key } = useLocation()
 	// Once the new page is there, whatever the link: a link of the menu, of menuTop, or the back button

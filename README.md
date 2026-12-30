@@ -78,7 +78,7 @@ export default () => <MenuApp links={[{ to: '/', title: 'Home' }]}><Outlet/></Me
 Most of them share these props:
 
 - `color`: `main`, `secondary`, `tertiary`, `blue`, `success`, `warn` or `error`
-- `appearance`: `fill`, `border` or `simple`
+- `appearance`: `simple`, `border` or `fill`. By default, `fill` for `Button` and `simple` for the others
 - `icon`: an icon of [Font Awesome](https://fontawesome.com/search?ic=free&s=solid), or any element
 - `className`: Tailwind classes, which win over the ones of the component
 

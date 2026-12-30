@@ -10,7 +10,7 @@ export interface AccordionProps extends Omit<Base.Root.Props<string>, 'className
 	className?: string
 }
 
-export const Accordion = ({ color = 'main', appearance = 'fill', className, ...props }: AccordionProps) =>
+export const Accordion = ({ color = 'main', appearance = 'simple', className, ...props }: AccordionProps) =>
 	<Base.Root data-tone={color} data-appearance={appearance} className={twMerge('group/accordion flex flex-col gap-2 font-light', className)} {...props}/>
 
 export interface AccordionItemProps {

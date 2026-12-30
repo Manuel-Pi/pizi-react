@@ -20,13 +20,13 @@ export const Default: Story = {}
 
 export const Border: Story = { args: { appearance: 'border' } }
 
-export const Simple: Story = { args: { appearance: 'simple' } }
+export const Fill: Story = { args: { appearance: 'fill' } }
 
 export const Left: Story = { args: { orientation: 'vertical' } }
 
 export const LeftBorder: Story = { args: { orientation: 'vertical', appearance: 'border' } }
 
-export const LeftSimple: Story = { args: { orientation: 'vertical', appearance: 'simple' } }
+export const LeftFill: Story = { args: { orientation: 'vertical', appearance: 'fill' } }
 
 /** The arrows open the tabs */
 export const Keyboard: Story = {

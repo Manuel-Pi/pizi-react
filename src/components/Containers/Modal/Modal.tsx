@@ -29,7 +29,7 @@ export interface ModalProps extends Pick<Dialog.Root.Props, 'open' | 'defaultOpe
 
 export const ModalClose = Dialog.Close
 
-export const Modal = ({ title, children, trigger, actions, color = 'main', appearance = 'border', fullScreen, closeLabel = 'Close', className, ...props }: ModalProps) =>
+export const Modal = ({ title, children, trigger, actions, color = 'main', appearance = 'simple', fullScreen, closeLabel = 'Close', className, ...props }: ModalProps) =>
 	<Dialog.Root {...props}>
 		{trigger && <Dialog.Trigger render={trigger}/>}
 		<Dialog.Portal>

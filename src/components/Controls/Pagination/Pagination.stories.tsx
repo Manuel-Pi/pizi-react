@@ -19,4 +19,4 @@ export const Default: Story = {}
 
 export const Border: Story = { args: { appearance: 'border' } }
 
-export const Simple: Story = { args: { appearance: 'simple' } }
+export const Fill: Story = { args: { appearance: 'fill' } }

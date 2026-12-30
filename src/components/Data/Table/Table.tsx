@@ -62,7 +62,7 @@ export interface TableProps<Row> {
 }
 
 export const Table = <Row extends { id: string | number }>({
-	columns, data, onRowClick, striped = true, color = 'main', appearance = 'fill', className,
+	columns, data, onRowClick, striped = true, color = 'main', appearance = 'simple', className,
 	defaultSort, sort: givenSort, onSortChange,
 	pageSize = data.length, page: givenPage = 1, pageCount: givenPageCount = 1, onPageChange
 }: TableProps<Row>) => {

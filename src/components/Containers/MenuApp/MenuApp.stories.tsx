@@ -36,6 +36,6 @@ export const Default: Story = {}
 
 export const Border: Story = { args: { appearance: 'border' } }
 
-export const Simple: Story = { args: { appearance: 'simple' } }
+export const Fill: Story = { args: { appearance: 'fill' } }
 
 export const TopAndBottom: Story = { args: { menuTop: <p>Shown above the links</p>, menuBottom: <p>Shown below the links</p> } }

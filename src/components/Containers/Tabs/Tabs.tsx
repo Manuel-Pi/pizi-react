@@ -70,7 +70,7 @@ export interface TabsProps extends Pick<Base.Root.Props, 'value' | 'defaultValue
 	className?: string
 }
 
-export const Tabs = ({ children, color = 'main', appearance = 'fill', orientation = 'horizontal', className, ...props }: TabsProps) => {
+export const Tabs = ({ children, color = 'main', appearance = 'simple', orientation = 'horizontal', className, ...props }: TabsProps) => {
 	const side = sides[orientation]
 	const items = Children.toArray(children).map((child, index) => {
 		if(!isValidElement<TabProps>(child) || child.type !== Tab) throw new Error('Tabs only accepts Tab children')

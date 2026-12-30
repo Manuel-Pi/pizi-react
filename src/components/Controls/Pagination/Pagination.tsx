@@ -13,7 +13,7 @@ export interface PaginationProps {
 	className?: string
 }
 
-export const Pagination = ({ page, pageCount, onPageChange, color = 'main', appearance = 'fill', className }: PaginationProps) => {
+export const Pagination = ({ page, pageCount, onPageChange, color = 'main', appearance = 'simple', className }: PaginationProps) => {
 	const last = Math.max(pageCount, 1)
 	const steps = [
 		{ target: 1, path: 'M11 5l-7 7 7 7M19 5l-7 7 7 7' },

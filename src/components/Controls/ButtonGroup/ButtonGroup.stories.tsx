@@ -26,8 +26,11 @@ const meta: Meta<typeof ButtonGroup> = {
 export default meta
 type Story = StoryObj<typeof ButtonGroup>
 
+export const Default: Story = {}
+
 /** Without a color, the buttons stand out on the bar */
-export const Default: Story = {
+export const Fill: Story = {
+	args: { appearance: 'fill' },
 	play: async ({ canvas }) => {
 		const background = (element: Element) => getComputedStyle(element).backgroundColor
 		await expect(background(canvas.getByRole('button', { name: 'Confirm' }))).not.toBe(background(canvas.getByRole('toolbar')))
@@ -35,8 +38,6 @@ export const Default: Story = {
 }
 
 export const Border: Story = { args: { appearance: 'border' } }
-
-export const Simple: Story = { args: { appearance: 'simple' } }
 
 /** The button of a modal takes the color of the bar too, and an explicit color wins */
 export const WithTable: Story = {
