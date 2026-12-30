@@ -4,12 +4,16 @@ import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
 import { filled } from '../../../utils/styles'
 
+/** Two pseudo-elements round the corners between the current tab and its panel. --corner: their colors, from the center of the curve */
+const corners = `before:absolute before:bg-[radial-gradient(circle_at_0_0,var(--corner))] not-data-active:before:hidden first:before:hidden
+	after:absolute not-data-active:after:hidden`
+
 const tabs: Record<Appeareance, string> = {
-	// The two pseudo-elements round the corners between the current tab and its panel
 	fill: `bg-(--tone)/15 text-(--tone) data-active:bg-(--tone) data-active:text-(--on-tone)
-		before:absolute before:size-3 before:bg-[radial-gradient(circle_at_0_0,transparent_0.75rem,var(--tone)_0.78rem)] not-data-active:before:hidden first:before:hidden
-		after:absolute after:size-3 not-data-active:after:hidden`,
-	border: 'border-3 border-transparent text-(--tone) not-data-active:opacity-85 data-active:border-(--tone)',
+		${corners} before:size-3 after:size-3 [--corner:transparent_12px,var(--tone)_12.5px]`,
+	// The corners also cover the 3px borders that they replace
+	border: `border-3 border-transparent text-(--tone) not-data-active:opacity-85 data-active:z-1 data-active:border-(--tone) data-active:bg-surface
+		${corners} before:size-[15px] after:size-[15px] [--corner:transparent_11.75px,var(--tone)_12.25px,var(--tone)_14.75px,var(--color-surface)_15.25px]`,
 	simple: 'border-transparent text-(--tone) not-data-active:opacity-85 data-active:border-(--tone)'
 }
 
@@ -19,14 +23,17 @@ const panels: Record<Appeareance, string> = {
 	simple: 'border-(--tone)/30 text-foreground'
 }
 
-/** What depends on the side of the tabs: on top, or on the left */
+const top = 'rounded-t-(--radius-pizi) before:right-full before:bottom-0 after:bottom-0 after:left-full after:bg-[radial-gradient(circle_at_100%_0,var(--corner))]'
+const left = 'rounded-l-(--radius-pizi) text-left before:right-0 before:bottom-full after:top-full after:right-0 after:bg-[radial-gradient(circle_at_0_100%,var(--corner))]'
+
+/** What depends on the side of the tabs. With borders, the current tab covers the 3px border of the panel */
 const sides = {
 	horizontal: {
 		root: '',
 		list: 'overflow-x-auto',
 		tab: {
-			fill: 'mr-px rounded-t-(--radius-pizi) before:bottom-0 before:-left-3 after:-right-3 after:bottom-0 after:bg-[radial-gradient(circle_at_100%_0,transparent_0.75rem,var(--tone)_0.78rem)]',
-			border: 'rounded-t-(--radius-pizi) border-b-(--tone) data-active:border-b-surface',
+			fill: `mr-px ${top}`,
+			border: `border-b-0 pb-[calc(0.35em+3px)] ${top}`,
 			simple: 'border-b-3'
 		},
 		panel: { fill: '', border: '-mt-[3px]', simple: 'border-t' }
@@ -36,8 +43,8 @@ const sides = {
 		// The bottom padding keeps the last tab above the round corner of a short panel
 		list: 'flex-col pb-6',
 		tab: {
-			fill: 'mb-px rounded-l-(--radius-pizi) text-left before:-top-3 before:right-0 after:right-0 after:-bottom-3 after:bg-[radial-gradient(circle_at_0_100%,transparent_0.75rem,var(--tone)_0.78rem)]',
-			border: 'rounded-l-(--radius-pizi) border-r-(--tone) text-left data-active:border-r-surface',
+			fill: `mb-px ${left}`,
+			border: `border-r-0 pr-[calc(0.8em+3px)] ${left}`,
 			simple: 'border-r-3 text-left'
 		},
 		panel: { fill: 'min-w-0 flex-1', border: '-ml-[3px] min-w-0 flex-1', simple: 'min-w-0 flex-1 border-l' }
