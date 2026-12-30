@@ -1,6 +1,5 @@
 import { filterObject } from 'pizi-utils/objects'
 import { ClassNameHelper } from '../Utils'
-import { FormInputProps } from './FormInput'
 
 export type Theme = 'default' | 'alt'
 export type Appeareance = 'fill' | 'border' | 'simple'
@@ -23,7 +22,7 @@ export const defaultProps: any = {
 	color: 'main'
 }
 
-export const GetComponentClassNames = (classname: string = "", props: ComponentProps | FormInputProps, ...args: (string | {[key: string]: any} | undefined)[]) => {
+export const GetComponentClassNames = (classname: string = "", props: ComponentProps, ...args: (string | {[key: string]: any} | undefined)[]) => {
 	props = { ...defaultProps, ...props }
 	if(props.alt) props.color = GetAltColor(props.color)
 	return ClassNameHelper(classname, props.className, props.appearance, props.size, props.color, {

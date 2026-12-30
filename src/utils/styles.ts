@@ -14,3 +14,6 @@ export const sizes: Record<Size, string> = {
 	medium: 'text-base',
 	large: 'text-2xl'
 }
+
+/** Buttons around a value, to go to the previous or the next one */
+export const stepButton = 'cursor-pointer rounded-full p-1 text-muted outline-(--tone) hover:text-(--tone) focus-visible:outline-2 data-disabled:cursor-not-allowed data-disabled:opacity-40'

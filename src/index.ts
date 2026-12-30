@@ -1,7 +1,7 @@
 import "./styles/main.less"
 import { Breakpoint, ClassNameHelper, debounce, GetBreakpoint, renderApp, isBrowser, isSSR, onBreakpointChange, registerIcons, throttle, getServerState, createAppContext, IAppContextData, AppContext } from "./utils/Utils"
 import { Heading, HeadingProps } from "./components/Typography/Heading/Heading"
-import { ListInput } from "./components/Inputs/ListInput/ListInput"
+import { ListInput, type ListInputProps } from "./components/Inputs/ListInput/ListInput"
 import { MenuApp, type MenuAppLink, type MenuAppProps } from "./components/Containers/MenuApp/MenuApp"
 import { Modal, ModalClose, type ModalProps } from "./components/Containers/Modal/Modal"
 import { NumberInput, type NumberInputProps } from "./components/Inputs/NumberInput/NumberInput"
@@ -60,6 +60,7 @@ export {
     CheckBox,
     type CheckBoxProps,
     ListInput,
+    type ListInputProps,
     NumberInput,
     type NumberInputProps,
     SelectInput,

@@ -1,126 +1,61 @@
-import React, { useState, useRef, useEffect} from 'react'
-import './list-input.less'
-import { ClassNameHelper } from '../../../utils/Utils'
-import { FormInput, FormInputProps } from '../../../utils/PiziComponent/FormInput'
-import { LegacyButton as Button } from '../../Controls/Button/LegacyButton'
-import { faChevronLeft } from '@fortawesome/free-solid-svg-icons/faChevronLeft'
-import { faChevronRight } from '@fortawesome/free-solid-svg-icons/faChevronRight'
-import { faChevronUp } from '@fortawesome/free-solid-svg-icons/faChevronUp'
-import { faChevronDown } from '@fortawesome/free-solid-svg-icons/faChevronDown'
-import { registerIcons } from "../../../utils/Utils"
-registerIcons(faChevronLeft, faChevronRight, faChevronUp, faChevronDown)
+import { useState } from 'react'
+import { Button } from '@base-ui/react/button'
+import { Radio } from '@base-ui/react/radio'
+import { RadioGroup } from '@base-ui/react/radio-group'
+import { stepButton } from '../../../utils/styles'
+import { FormField, type FormFieldProps } from '../FormField'
 
-export interface ListInputProps extends FormInputProps<HTMLDivElement>{
+export interface ListInputProps extends FormFieldProps {
+	/** Same as SelectInput: without a value, the label is the value */
+	options: { label: string, value?: string }[]
+	value?: string
+	/** By default, the first option */
 	defaultValue?: string
-	values: string[] | ValueObject[]
-	type?: 'horizontal' | 'vertical'
-	onChange?: (valeu:string) => void
+	onValueChange?: (value: string) => void
+	orientation?: 'horizontal' | 'vertical'
+	readOnly?: boolean
+	/** Names of the two buttons, for screen readers */
+	previousLabel?: string
+	nextLabel?: string
 }
 
-interface ValueObject{
-	value: string
-	label: string
-}
+/** Slides from one value to another. For a long list, SelectInput is faster */
+export const ListInput = ({
+	label, error, color, className, name, disabled, options, value: givenValue, defaultValue, onValueChange,
+	orientation = 'horizontal', readOnly, previousLabel = 'Previous', nextLabel = 'Next'
+}: ListInputProps) => {
+	const items = options.map(({ label, value = label }) => ({ label, value }))
+	const [ownValue, setOwnValue] = useState(defaultValue ?? items[0]?.value)
+	const value = givenValue ?? ownValue
+	const index = items.findIndex(item => item.value === value)
+	const vertical = orientation === 'vertical'
 
-/**
- * ListInput UI component
- */
-export const ListInput: React.FC<ListInputProps> = ({
-	values,
-	type = 'horizontal',
-	onChange = () => null,
-	...props
-}) => {
-
-	const valueIsValueObject = (values[0] as ValueObject)?.value !== undefined
-	const valueList: ValueObject[] = valueIsValueObject ? values as ValueObject[] : (values as string[]).map(value => {
-		return {value, label: value}
-	})
-
-	const getIndex = (value?: string) => valueList.reduce((acc, item, index) => acc = item.value === value ? index : acc, 0)
-	const[value, setValue] = useState(getIndex(props.defaultValue))
-	const[left, setLeft] = useState(0)
-	const ulRef = useRef(null)
-
-	function next(){
-        const val = value + 1 > (valueList.length - 1) ? valueList.length - 1 : value + 1
-        setValue(val)
-    }
-
-    function previous(){
-        const val = value - 1 < 0 ? 0 : value - 1
-        setValue(val)
+	const change = (value: string) => {
+		setOwnValue(value)
+		onValueChange?.(value)
 	}
 
-	let component = null
+	// Only for the mouse: the arrow keys already move between the values
+	const step = (target: number, name: string, path: string) =>
+		<Button tabIndex={-1} aria-label={name} disabled={disabled || readOnly || !items[target]} focusableWhenDisabled onClick={() => change(items[target].value)} className={stepButton}>
+			<svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-none stroke-current stroke-3"><path d={path}/></svg>
+		</Button>
+	const previous = step(index - 1, previousLabel, vertical ? 'M4 16l8-8 8 8' : 'M16 4l-8 8 8 8')
+	const next = step(index + 1, nextLabel, vertical ? 'M4 8l8 8 8-8' : 'M8 4l8 8-8 8')
 
-	useEffect(() => {
-		setLeft(-(ulRef.current && (ulRef.current as HTMLElement).children[0] ? (ulRef.current as HTMLElement).children[0].getBoundingClientRect().width * value: 0))
-		onChange(valueList[value]?.value)
-	},[value])
-
-	useEffect(() => {
-		let isMounted = true
-		setTimeout(() => {
-			if(!isMounted) return
-			setLeft(-(ulRef.current && (ulRef.current as HTMLElement).children[0] ? (ulRef.current as HTMLElement).children[0].getBoundingClientRect().width * value: 0))
-		}, 600)
-		return () => {isMounted = false}
-	},[])
-
-/*
-	const resizeObserver = new ResizeObserver((entries) => {
-		const { width } = entries[0].contentRect
-		setLeft(-(ulRef.current ? width * value: 0))
-		console.log('Size changed ' + width)
-	})
-
-	useEffect(() => {
-		const li = (ulRef.current as HTMLElement).children[0]
-		if(li) resizeObserver.observe(li)
-	},[])
-*/
-
-	switch(type){
-
-		case 'horizontal':
-			component = 	<>
-								<Button icon="chevron-left" size={props.size} onClick={() => previous()} disabled={props.readOnly || value <= 0} appearance="simple"/>
-								<span>
-									<ul className="values" style={{left: left + "px"}} ref={ulRef}>
-										{valueList.map((val) => <li key={val.label}>{val.label}</li>)}
-									</ul>
-									<select value={valueList[value]?.value} onChange={() => null}>
-										{valueList.map(val => <option key={val.label} value={val.value}>{val.label}</option>)}
-									</select>
-								</span>
-								<Button icon="chevron-right" size={props.size} onClick={() => next()} disabled={props.readOnly || value >= (values.length - 1)} appearance="simple"/>
-							</>
-			break
-
-		case 'vertical':
-			component = 	<>
-								<div className="pizi-list-input__vertical">
-									<ul style={{top: (ulRef.current ? -(ulRef.current as HTMLElement).children[0].getBoundingClientRect().height * value: 0)  + "px"}} ref={ulRef}>
-										{valueList.map(val => <li>{val.label}</li>)}
-									</ul>
-									<select value={valueList[value]?.value}>
-										{valueList.map(val => <option value={val.value}>{val.label}</option>)}
-									</select>
-								</div>
-								<div className="pizi-list-input__vertical__buttons">
-									<Button icon="chevron-up" size={props.size} onClick={() => previous()} disabled={props.readOnly || value <= 0} appearance="simple"/>
-									<Button icon="chevron-down" size={props.size} onClick={() => next()} disabled={props.readOnly || value >= (values.length - 1)} appearance="simple"/>
-								</div>
-							</>
-			break
-	}
-
-	return 	<FormInput inputName="pizi-list-input" 
-				className={ClassNameHelper({
-					[type]: !!type
-				})}
-				{...props}>
-				{component}
-			</FormInput>
+	return <FormField {...{ label, error, color, className, name, disabled }} layout="button">
+		<RadioGroup value={value} onValueChange={change} readOnly={readOnly}
+			className="flex items-center justify-between border-b-2 border-transparent transition-colors focus-within:border-(--tone) data-invalid:border-error">
+			{!vertical && previous}
+			<div className="h-9 min-w-0 grow overflow-clip">
+				<div className={`flex size-full transition-[translate] duration-200 motion-reduce:transition-none ${vertical ? 'flex-col' : ''}`} style={{ translate: vertical ? `0 ${-100 * index}%` : `${-100 * index}%` }}>
+					{items.map(({ label, value }) => <Radio.Root key={value} value={value} aria-label={label}
+						className="size-full shrink-0 truncate text-center text-2xl font-light tracking-wide text-foreground outline-none data-disabled:opacity-50">
+						{label}
+					</Radio.Root>)}
+				</div>
+			</div>
+			{vertical ? <div className="flex flex-col">{previous}{next}</div> : next}
+		</RadioGroup>
+	</FormField>
 }

@@ -15,7 +15,7 @@ const components: Record<string, ReactElement> = {
 	Json: <Json json={{ visible: 1 }}/>,
 	Link: <Link to="/">visible</Link>,
 	List: <List items={['visible']}/>,
-	ListInput: <ListInput values={['visible']}/>,
+	ListInput: <ListInput label="a" options={[{ label: 'visible' }]}/>,
 	MenuApp: <MenuApp links={[]}>visible</MenuApp>,
 	Modal: <Modal title="t" trigger={<Button>visible</Button>}>a</Modal>,
 	NumberInput: <NumberInput label="visible"/>,
@@ -125,6 +125,14 @@ test('ErrorScreen tells a missing page from another error', () => {
 	const at = (path: string, errors = {}) => renderToString(<RouterProvider router={createMemoryRouter([{ id: 'home', path: '/', errorElement: <ErrorScreen/> }], { initialEntries: [path], hydrationData: { errors } })}/>)
 	expect(at('/missing', { home: { status: 404, statusText: 'Not Found', internal: true, data: '' } })).toContain('does not seem to exist')
 	expect(at('/', { home: new Error('bug') })).toContain('something unexpected')
+})
+
+test('ListInput starts on its value, in the form too', () => {
+	const checked = (props = {}) => renderToString(<ListInput label="a" name="day" options={[{ label: 'Monday', value: 'mon' }, { label: 'Tuesday', value: 'tue' }]} {...props}/>).match(/<input[^>]*checked=""[^>]*>/g)
+	expect(checked()).toHaveLength(1)
+	expect(checked()?.[0]).toMatch(/name="day".*value="mon"|value="mon".*name="day"/)
+	expect(checked({ defaultValue: 'tue' })?.[0]).toContain('value="tue"')
+	expect(checked({ defaultValue: 'tue', value: 'mon' })?.[0]).toContain('value="mon"')
 })
 
 test('Alerts waits for the browser', () => expect(renderToString(<Alerts/>)).not.toContain('role="alert'))
