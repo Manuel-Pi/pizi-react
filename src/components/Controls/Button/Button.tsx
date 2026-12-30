@@ -12,6 +12,7 @@ const appearances: Record<Appeareance, string> = {
 }
 
 export type ButtonProps = Omit<ComponentProps<typeof Base>, 'className' | 'color' | 'children'> & {
+	/** By default, the one that stands out on its container */
 	color?: Color
 	appearance?: Appeareance
 	size?: Size
@@ -22,8 +23,8 @@ export type ButtonProps = Omit<ComponentProps<typeof Base>, 'className' | 'color
 	| { icon: IconType, 'aria-label': string, children?: never }
 )
 
-export const Button = ({ color = 'main', appearance = 'fill', size = 'medium', icon, className, children, ...props }: ButtonProps) =>
-	<Base data-tone={color} 
+export const Button = ({ color, appearance = 'fill', size = 'medium', icon, className, children, ...props }: ButtonProps) =>
+	<Base data-tone={color ?? 'auto'}
 		className={twMerge(
 			'inline-flex cursor-pointer items-center justify-center gap-[0.4em] rounded-(--radius-pizi) border-3 px-[0.6em] py-[0.3em] leading-normal font-light tracking-[0.02em]',
 			'outline-offset-2 outline-(--tone) transition-[filter] focus-visible:outline-2 not-data-disabled:hover:brightness-115 not-data-disabled:active:brightness-60',

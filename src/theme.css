@@ -27,4 +27,8 @@
 	[data-tone="success"] { --tone: var(--color-success); }
 	[data-tone="warn"] { --tone: var(--color-warn); }
 	[data-tone="error"] { --tone: var(--color-error); }
+
+	/* A Button without a color takes the one of its container, --inner-tone: `filled` swaps it to stay visible */
+	[data-tone]:not([data-tone="auto"]) { --inner-tone: var(--tone); --on-inner-tone: var(--on-tone); }
+	[data-tone="auto"] { --tone: var(--inner-tone, var(--color-main)); --on-tone: var(--on-inner-tone, var(--color-secondary)); }
 }

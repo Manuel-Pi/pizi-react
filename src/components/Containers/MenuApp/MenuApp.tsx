@@ -50,7 +50,7 @@ export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, colo
 			<header data-tone={color} className={twMerge('sticky top-0 z-2001 flex h-12 shrink-0 items-center gap-5 px-2 font-light', bars[appearance])}>
 				{logo && <Link to="/" className="m-0 flex rounded-(--radius-pizi) text-inherit outline-current focus-visible:outline-2">{logo}</Link>}
 				{user && <span className="flex min-w-0 items-center gap-2 text-lg [&>svg]:size-6 [&>svg]:shrink-0"><Icon icon={faUser}/><span className="truncate">{user}</span></span>}
-				<Dialog.Trigger render={<Button appearance="simple" className="ml-auto text-inherit outline-current [&_svg]:size-7" icon={open ? <CrossIcon/> : barsIcon} aria-label="Menu"/>}/>
+				<Dialog.Trigger render={<Button appearance="simple" className="ml-auto [&_svg]:size-7" icon={open ? <CrossIcon/> : barsIcon} aria-label="Menu"/>}/>
 			</header>
 			<main inert={open} className="grow">{children}</main>
 		</div>

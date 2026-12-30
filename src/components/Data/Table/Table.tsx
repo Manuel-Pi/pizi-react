@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
-import { boxes } from '../../../utils/styles'
+import { boxes, filled } from '../../../utils/styles'
 import { Pagination } from '../../Controls/Pagination/Pagination'
 
 type Value = string | number | null | undefined
@@ -110,7 +110,7 @@ export const Table = <Row extends { id: string | number }>({
 			</thead>
 			<tbody>
 				{rows.map(row => <tr key={row.id} className={twMerge(onRowClick && 'cursor-pointer transition-colors', row.id === selected
-						? appearance === 'fill' ? 'bg-(--on-tone) text-(--tone)' : 'bg-(--tone) text-(--on-tone)'
+						? appearance === 'fill' ? 'bg-(--on-tone) text-(--tone) [--inner-tone:var(--tone)] [--on-inner-tone:var(--on-tone)]' : filled
 						: [striped && 'even:bg-current/10', onRowClick && 'hover:bg-current/15 active:bg-current/30'])}
 					// A link, a button or a field of the row keeps its own click
 					onClick={onRowClick && (({ target, currentTarget }) => (target as Element).closest('tr, a, button, label, input, select, textarea, [tabindex]') === currentTarget && select(row))}>

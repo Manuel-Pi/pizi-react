@@ -20,7 +20,7 @@ export const Pagination = ({ page, pageCount, onPageChange, color = 'main', appe
 		{ target: Math.max(Math.min(page - 1, last), 1), path: 'M15 5l-7 7 7 7' },
 		{ target: Math.min(page + 1, last), path: 'M9 5l7 7-7 7' },
 		{ target: last, path: 'M5 5l7 7-7 7M13 5l7 7-7 7' }
-	].map(({ target, path }) => <Button key={path} appearance="simple" className="text-inherit outline-current" aria-label={`Page ${target}`}
+	].map(({ target, path }) => <Button key={path} appearance="simple" aria-label={`Page ${target}`}
 		// Keeps the focus on the button when it reaches the first or the last page
 		disabled={target === page} focusableWhenDisabled onClick={() => onPageChange(target)}
 		icon={<svg viewBox="0 0 24 24" aria-hidden className="fill-none stroke-current stroke-2"><path d={path}/></svg>}/>)

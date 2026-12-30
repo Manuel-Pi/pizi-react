@@ -32,7 +32,7 @@ const List = ({ closeLabel }: { closeLabel: string }) => Toast.useToastManager<{
 		className="mt-2 h-(--toast-height) overflow-hidden rounded-(--radius-pizi) shadow-lg transition-all duration-300 [translate:var(--toast-swipe-movement-x)_var(--toast-swipe-movement-y)] data-ending-style:mt-0 data-ending-style:h-0 data-ending-style:opacity-0 data-limited:hidden data-starting-style:translate-y-4 data-starting-style:opacity-0 motion-reduce:transition-none">
 		<Toast.Content className={`flex items-start justify-between gap-2 py-2 pr-2 pl-4 font-light ${filled}`}>
 			<Toast.Title render={<div/>} className="min-w-0 py-1 wrap-anywhere"/>
-			<Toast.Close render={<Button appearance="simple" icon={<CrossIcon/>} aria-label={closeLabel} className="shrink-0 text-(--on-tone) outline-(--on-tone)"/>}/>
+			<Toast.Close render={<Button appearance="simple" icon={<CrossIcon/>} aria-label={closeLabel} className="shrink-0"/>}/>
 		</Toast.Content>
 	</Toast.Root>)
 

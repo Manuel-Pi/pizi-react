@@ -1,24 +1,22 @@
-import React from 'react'
-import { LegacyButton as Button, type LegacyButtonProps as ButtonProps } from '../Button/LegacyButton'
-import { CleanProps, ComponentProps, GetComponentClassNames, InitProps } from '../../../utils/PiziComponent/PiziComponent'
-import './button-group.less'
+import { Children, cloneElement, isValidElement } from 'react'
+import { Toolbar } from '@base-ui/react/toolbar'
+import { twMerge } from 'tailwind-merge'
+import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
+import { boxes } from '../../../utils/styles'
+import { Button, type ButtonProps } from '../Button/Button'
 
-export interface ButtonGroupProps extends ComponentProps<HTMLDivElement>{}
-
-export const ButtonGroup: React.FC<ButtonGroupProps> = (props) => {
-	props = InitProps(props)
-	return 	<div {...CleanProps(props)} className={GetComponentClassNames("pizi-button-group", props)}>
-				{
-					React.Children.map(props.children, child => {
-						if(!React.isValidElement<ButtonProps>(child) || child.type !== Button) return child
-						return React.cloneElement(child, {
-							color: child.props.color || props.color,
-							size: child.props.size || props.size,
-							alt: child.props.alt || props.appearance === "fill",
-							appearance: child.props.appearance || (child.props.icon && 'simple')
-						})
-					})
-				}
-			</div>
+export interface ButtonGroupProps extends Omit<Toolbar.Root.Props, 'className' | 'color' | 'orientation'> {
+	color?: Color
+	appearance?: Appeareance
+	className?: string
 }
 
+/** Bar of actions, above or below a table for example. The arrow keys move between its Buttons */
+export const ButtonGroup = ({ children, color = 'main', appearance = 'fill', className, ...props }: ButtonGroupProps) =>
+	<Toolbar.Root data-tone={color} className={twMerge('flex flex-wrap items-center gap-1.5 rounded-(--radius-pizi) p-1', boxes[appearance], className)} {...props}>
+		{Children.map(children, child => isValidElement<ButtonProps>(child) && child.type === Button
+			? <Toolbar.Button disabled={child.props.disabled} focusableWhenDisabled={false}
+				// Only an icon: without a background
+				render={child.props.children ? child : cloneElement(child, { appearance: child.props.appearance ?? 'simple' })}/>
+			: child)}
+	</Toolbar.Root>

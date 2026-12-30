@@ -32,7 +32,7 @@ export const Confirm: Story = {
 export const Fill: Story = {
 	args: {
 		appearance: 'fill',
-		actions: <ModalClose render={<Button color="secondary">Ok</Button>}/>
+		actions: <ModalClose render={<Button>Ok</Button>}/>
 	}
 }
 

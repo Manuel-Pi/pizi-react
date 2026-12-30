@@ -1,7 +1,7 @@
 import type { Appeareance, Size } from './PiziComponent/PiziComponent'
 
-/** Filled container. Titles are in the main color by default: here they follow the text, or they would not be visible */
-export const filled = 'border-(--tone) bg-(--tone) text-(--on-tone) [&_:is(h1,h2,h3,h4,h5,h6)]:text-inherit'
+/** Filled container. Its Buttons take the opposite color, and its titles the one of the text, or they would not be visible */
+export const filled = 'border-(--tone) bg-(--tone) text-(--on-tone) [--inner-tone:var(--on-tone)] [--on-inner-tone:var(--tone)] [&_:is(h1,h2,h3,h4,h5,h6)]:text-inherit'
 
 export const boxes: Record<Appeareance, string> = {
 	fill: filled,

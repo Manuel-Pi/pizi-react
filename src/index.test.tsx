@@ -95,6 +95,19 @@ test('Button draws an icon, with or without a text', () => {
 	expect(both).not.toContain('rounded-full')
 })
 
+test('Button follows its container, unless it has a color', () => {
+	expect(renderToString(<Button>a</Button>)).toContain('data-tone="auto"')
+	expect(renderToString(<Button color="blue">a</Button>)).toContain('data-tone="blue"')
+})
+
+test('ButtonGroup is a toolbar, and its icons have no background', () => {
+	const html = renderToString(<ButtonGroup aria-label="Actions"><Button icon={pizi.faCog} aria-label="Settings"/><Button disabled>b</Button>{false}<i>c</i></ButtonGroup>)
+	expect(html).toContain('role="toolbar"')
+	expect(html.match(/<button[^>]*Settings[^>]*>/)?.[0]).toContain('bg-transparent')
+	expect(html.match(/<button[^>]* disabled/g)).toHaveLength(1)
+	expect(html).toContain('<i>c</i>')
+})
+
 test('Spinner draws an icon of Font Awesome or its own, and always has a name', () => {
 	const html = renderToString(<Spinner icon={pizi.faCog}/>)
 	expect(html).toContain('<path d="M')

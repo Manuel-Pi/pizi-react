@@ -29,10 +29,8 @@ export interface ModalProps extends Pick<Dialog.Root.Props, 'open' | 'defaultOpe
 
 export const ModalClose = Dialog.Close
 
-export const Modal = ({ title, children, trigger, actions, color = 'main', appearance = 'border', fullScreen, closeLabel = 'Close', className, ...props }: ModalProps) => {
-	const fill = appearance === 'fill'
-
-	return <Dialog.Root {...props}>
+export const Modal = ({ title, children, trigger, actions, color = 'main', appearance = 'border', fullScreen, closeLabel = 'Close', className, ...props }: ModalProps) =>
+	<Dialog.Root {...props}>
 		{trigger && <Dialog.Trigger render={trigger}/>}
 		<Dialog.Portal>
 			<Dialog.Backdrop className="fixed inset-0 z-3000 bg-black/60 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0"/>
@@ -45,8 +43,8 @@ export const Modal = ({ title, children, trigger, actions, color = 'main', appea
 					className
 				)}>
 				<header className="flex items-center justify-between gap-4 px-4 pt-3">
-					<Dialog.Title className={twMerge('m-0 border-0 text-3xl font-extralight', fill ? 'text-(--on-tone)' : 'text-(--tone)')}>{title}</Dialog.Title>
-					<Dialog.Close render={<Button appearance="simple" color={color} aria-label={closeLabel} icon={<CrossIcon/>} className={fill ? 'text-(--on-tone) outline-(--on-tone)' : ''}/>}/>
+					<Dialog.Title className="m-0 border-0 text-3xl font-extralight text-(--inner-tone)">{title}</Dialog.Title>
+					<Dialog.Close render={<Button appearance="simple" aria-label={closeLabel} icon={<CrossIcon/>}/>}/>
 				</header>
 				{/* Focusable, so the keyboard can scroll it */}
 				<div tabIndex={0} className="grow overflow-auto px-4 py-3 -outline-offset-2 outline-current focus-visible:outline-2">{children}</div>
@@ -54,4 +52,3 @@ export const Modal = ({ title, children, trigger, actions, color = 'main', appea
 			</Dialog.Popup>
 		</Dialog.Portal>
 	</Dialog.Root>
-}
