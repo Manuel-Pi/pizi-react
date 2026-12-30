@@ -1,89 +1,29 @@
-import { ListInput, type ListInputProps } from "./components/Inputs/ListInput/ListInput"
-import { MenuApp, type MenuAppLink, type MenuAppProps } from "./components/Containers/MenuApp/MenuApp"
-import { Modal, ModalClose, type ModalProps } from "./components/Containers/Modal/Modal"
-import { NumberInput, type NumberInputProps } from "./components/Inputs/NumberInput/NumberInput"
-import { Switch, type SwitchProps } from "./components/Controls/Switch/Switch"
-import { Table, type TableColumn, type TableProps, type TableSort } from "./components/Data/Table/Table"
-import { Tabs, Tab, type TabProps, type TabsProps } from "./components/Containers/Tabs/Tabs"
-import { TextInput, type TextInputProps } from "./components/Inputs/TextInput/TextInput"
-import { Spinner, type SpinnerProps } from "./components/Feedback/Spinner/Spinner"
-import { Button, type ButtonProps } from "./components/Controls/Button/Button"
-import { ButtonGroup } from "./components/Controls/ButtonGroup/ButtonGroup"
-import { CheckBox, type CheckBoxProps } from "./components/Inputs/CheckBox/CheckBox"
-import { SelectInput, type SelectInputProps } from "./components/Inputs/SelectInput/SelectInput"
-import { Accordion, AccordionItem, type AccordionItemProps, type AccordionProps } from "./components/Containers/Accordion/Accordion"
-import { Pagination, type PaginationProps } from "./components/Controls/Pagination/Pagination"
-import { ErrorScreen, type ErrorScreenProps } from "./components/Feedback/ErrorScreen/ErrorScreen"
-import { Alerts, showAlert, type AlertOptions, type AlertsProps } from "./components/Feedback/Alert/Alerts"
-import { Json, type JsonProps } from "./components/Data/Json/Json"
-import { List, ListItem, type ListItemProps, type ListProps } from "./components/Data/List/List"
-import { Icon, type IconProps, type IconType } from "./components/Icon"
-
-export {
-    // Containers
-    Accordion,
-    AccordionItem,
-    type AccordionItemProps,
-    type AccordionProps,
-    MenuApp,
-    type MenuAppLink,
-    type MenuAppProps,
-    Modal,
-    ModalClose,
-    type ModalProps,
-    Tabs,
-    Tab,
-    type TabProps,
-    type TabsProps,
-    // Controls
-    Button,
-    type ButtonProps,
-    ButtonGroup,
-    Pagination,
-    type PaginationProps,
-    Switch,
-    type SwitchProps,
-    // Data
-    Table,
-    type TableColumn,
-    type TableProps,
-    type TableSort,
-    Json,
-    type JsonProps,
-    List,
-    ListItem,
-    type ListItemProps,
-    type ListProps,
-    Icon,
-    type IconProps,
-    type IconType,
-    // Inputs
-    CheckBox,
-    type CheckBoxProps,
-    ListInput,
-    type ListInputProps,
-    NumberInput,
-    type NumberInputProps,
-    SelectInput,
-    type SelectInputProps,
-    TextInput,
-    type TextInputProps,
-    // Feedback
-    ErrorScreen,
-    type ErrorScreenProps,
-    Spinner,
-    type SpinnerProps,
-    Alerts,
-    showAlert,
-    type AlertOptions,
-    type AlertsProps
-}
+export * from './components/Containers/Accordion/Accordion'
+export * from './components/Containers/MenuApp/MenuApp'
+export * from './components/Containers/Modal/Modal'
+export * from './components/Containers/Tabs/Tabs'
+export * from './components/Controls/Button/Button'
+export * from './components/Controls/ButtonGroup/ButtonGroup'
+export * from './components/Controls/Pagination/Pagination'
+export * from './components/Controls/Switch/Switch'
+export * from './components/Data/Json/Json'
+export * from './components/Data/List/List'
+export * from './components/Data/Table/Table'
+export * from './components/Feedback/Alert/Alerts'
+export * from './components/Feedback/ErrorScreen/ErrorScreen'
+export * from './components/Feedback/Spinner/Spinner'
+export * from './components/Icon'
+export * from './components/Inputs/CheckBox/CheckBox'
+export * from './components/Inputs/ListInput/ListInput'
+export * from './components/Inputs/NumberInput/NumberInput'
+export * from './components/Inputs/SelectInput/SelectInput'
+export * from './components/Inputs/TextInput/TextInput'
 
 // Icons, for Spinner for example. An app only loads the ones it imports
-export { faSpinner } from "@fortawesome/free-solid-svg-icons/faSpinner"
-export { faCircleNotch } from "@fortawesome/free-solid-svg-icons/faCircleNotch"
-export { faSync } from "@fortawesome/free-solid-svg-icons/faSync"
-export { faSyncAlt } from "@fortawesome/free-solid-svg-icons/faSyncAlt"
-export { faCog } from "@fortawesome/free-solid-svg-icons/faCog"
-export { faFan } from "@fortawesome/free-solid-svg-icons/faFan"
-export { faCompactDisc } from "@fortawesome/free-solid-svg-icons/faCompactDisc"
+export { faSpinner } from '@fortawesome/free-solid-svg-icons/faSpinner'
+export { faCircleNotch } from '@fortawesome/free-solid-svg-icons/faCircleNotch'
+export { faSync } from '@fortawesome/free-solid-svg-icons/faSync'
+export { faSyncAlt } from '@fortawesome/free-solid-svg-icons/faSyncAlt'
+export { faCog } from '@fortawesome/free-solid-svg-icons/faCog'
+export { faFan } from '@fortawesome/free-solid-svg-icons/faFan'
+export { faCompactDisc } from '@fortawesome/free-solid-svg-icons/faCompactDisc'
