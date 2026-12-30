@@ -46,7 +46,7 @@ export const WithDatabase: Story = {
 			data={database.slice((page - 1) * 5, page * 5).map(id => ({ id }))}
 			columns={[{ title: 'Id', value: row => row.id }, { title: 'Name', render: row => `Item ${row.id}` }]}
 			sort={sort} onSortChange={sort => { setSort(sort); setPage(1) }}
-			page={page} pageCount={Math.ceil(ids.length / 5)} onPageChange={setPage}/>
+			pageSize={5} page={page} pageCount={Math.ceil(ids.length / 5)} onPageChange={setPage}/>
 	}
 }
 
@@ -73,6 +73,29 @@ export const Keyboard: Story = {
 		await expect(canvas.getByText('3/3')).toBeVisible()
 		await press('Coffee')
 		await expect(args.onRowClick).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ name: 'Coffee' }))
+	}
+}
+
+/** With `pageSize`, one row, the last page or a long text do not change the height, and the pages stay in place */
+export const SameHeight: Story = {
+	args: { pageSize: 5 },
+	render: args => <div className="grid gap-4 sm:grid-cols-3">
+		<Table {...args}/>
+		<Table {...args} data={products.slice(0, 1)} onPageChange={() => {}}/>
+		<Table {...args} data={products.slice(0, 5).map(product => ({ ...product, name: `${product.name} with a long name on several lines` }))}/>
+	</div>,
+	play: async ({ canvas, userEvent }) => {
+		const tables = canvas.getAllByRole('table').map(table => table.parentElement as HTMLElement)
+		const height = tables[0].offsetHeight
+		// A full page fits: nothing to scroll
+		await expect(tables[0].scrollHeight).toBe(tables[0].clientHeight)
+
+		const pages = canvas.getByRole('navigation')
+		const { top } = pages.getBoundingClientRect()
+		await userEvent.click(canvas.getByRole('button', { name: 'Page 3' }))
+		await expect(canvas.getByText('3/3')).toBeVisible()
+		await expect(pages.getBoundingClientRect().top).toBe(top)
+		await expect(tables.map(table => table.offsetHeight)).toEqual([height, height, height])
 	}
 }
 

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
 import { boxes, filled } from '../../../utils/styles'
@@ -25,6 +25,9 @@ const feet: Record<Appeareance, string> = {
 	simple: 'border-t border-(--tone)/30 bg-surface'
 }
 
+// box-content: the borders come on top of it. A row is one line of text and its padding
+const height = 'box-content h-[calc(var(--head)+var(--rows)*(1lh+0.8rem)+var(--foot))] [--foot:2.5rem] [--head:2.5625rem] sm:[--head:3rem]'
+
 export interface TableColumn<Row> {
 	title: string
 	/** Sorts the column, and is shown if there is no `render`. Without it, the column cannot be sorted */
@@ -45,7 +48,7 @@ export interface TableProps<Row> {
 	sort?: TableSort
 	/** For data already sorted, by a database for example: Table keeps its order, and only asks for another sort. Go back to page 1 there */
 	onSortChange?: (sort: TableSort) => void
-	/** Splits the data into pages */
+	/** Splits the data into pages, unless there is `onPageChange`. Also sets the height, always the one of a full page: higher rows scroll */
 	pageSize?: number
 	/** The current page from 1, with `onPageChange` */
 	page?: number
@@ -64,7 +67,7 @@ export interface TableProps<Row> {
 export const Table = <Row extends { id: string | number }>({
 	columns, data, onRowClick, striped = true, color = 'main', appearance = 'simple', className,
 	defaultSort, sort: givenSort, onSortChange,
-	pageSize = data.length, page: givenPage = 1, pageCount: givenPageCount = 1, onPageChange
+	pageSize, page: givenPage = 1, pageCount: givenPageCount = 1, onPageChange
 }: TableProps<Row>) => {
 	const [ownSort, setOwnSort] = useState(defaultSort)
 	const [ownPage, setOwnPage] = useState(1)
@@ -75,9 +78,9 @@ export const Table = <Row extends { id: string | number }>({
 	const order = sort?.direction === 'descending' ? -1 : 1
 	const sorted = value ? [...data].sort((a, b) => order * compare(value(a), value(b))) : data
 
-	const pageCount = onPageChange ? givenPageCount : Math.ceil(data.length / pageSize) || 1
+	const pageCount = onPageChange ? givenPageCount : Math.ceil(data.length / (pageSize ?? data.length)) || 1
 	const page = onPageChange ? givenPage : Math.min(ownPage, pageCount)
-	const rows = onPageChange ? sorted : sorted.slice((page - 1) * pageSize, page * pageSize)
+	const rows = pageSize && !onPageChange ? sorted.slice((page - 1) * pageSize, page * pageSize) : sorted
 
 	// Once the new rows are there: with onPageChange, they can come later than the click
 	const scroller = useRef<HTMLDivElement>(null)
@@ -94,13 +97,14 @@ export const Table = <Row extends { id: string | number }>({
 		onRowClick?.(row)
 	}
 
-	return <div ref={scroller} data-tone={color} className={twMerge('isolate overflow-auto rounded-(--radius-pizi)', boxes[appearance], appearance !== 'fill' && 'text-foreground', className)}>
+	return <div ref={scroller} data-tone={color} style={{ '--rows': pageSize } as CSSProperties}
+		className={twMerge('isolate flex flex-col overflow-auto rounded-(--radius-pizi)', boxes[appearance], appearance !== 'fill' && 'text-foreground', pageSize && height, className)}>
 		<table className="w-full border-separate border-spacing-0 text-left">
 			<thead>
 				<tr>
 					{columns.map(({ title, value }) => {
 						const direction = title === sort?.title ? sort.direction : undefined
-						return <th key={title} scope="col" aria-sort={direction} className={twMerge('sticky top-0 z-1 px-[0.6rem] py-1.5 text-lg font-light whitespace-nowrap sm:text-[1.4rem]', heads[appearance])}>
+						return <th key={title} scope="col" aria-sort={direction} className={twMerge('sticky top-0 z-1 h-(--head) px-[0.6rem] py-1.5 text-lg font-light whitespace-nowrap sm:text-[1.4rem]', heads[appearance])}>
 							{value ? <button type="button" className="group flex cursor-pointer items-center gap-2 outline-offset-2 outline-current focus-visible:outline-2"
 								onClick={() => changeSort({ title, direction: direction === 'ascending' ? 'descending' : 'ascending' })}>
 								{title}
@@ -128,6 +132,6 @@ export const Table = <Row extends { id: string | number }>({
 			</tbody>
 		</table>
 		{/* page > 1: a way back from a page that no longer exists */}
-		{(pageCount > 1 || page > 1) && <Pagination page={page} pageCount={pageCount} onPageChange={onPageChange ?? setOwnPage} color={color} appearance={appearance} className={twMerge('sticky bottom-0 left-0 z-1 rounded-none', feet[appearance])}/>}
+		{(pageCount > 1 || page > 1) && <Pagination page={page} pageCount={pageCount} onPageChange={onPageChange ?? setOwnPage} color={color} appearance={appearance} className={twMerge('sticky bottom-0 left-0 z-1 mt-auto h-(--foot) shrink-0 rounded-none', feet[appearance])}/>}
 	</div>
 }
