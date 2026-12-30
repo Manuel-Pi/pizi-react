@@ -12,7 +12,7 @@ export const SelectInput = <Multiple extends boolean | undefined = false>({ labe
 
 	return <FormField {...{ label, error, color, className, name, disabled }} layout="button">
 		<Select.Root {...props} items={items}>
-			<Select.Trigger className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-(--radius-pizi) border-3 border-teritary bg-transparent px-[0.5em] py-[0.2em] text-xl font-light text-foreground outline-none transition-colors focus-visible:border-(--tone) data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:border-error data-popup-open:border-(--tone)">
+			<Select.Trigger className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-(--radius-pizi) border-3 border-teritary bg-transparent px-[0.5em] py-[0.2em] text-xl font-light text-foreground outline-none transition-colors focus-visible:border-(--tone) data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:not-focus-within:border-error data-popup-open:border-(--tone)">
 				<Select.Value placeholder={placeholder} className="truncate data-placeholder:text-muted data-placeholder:italic"/>
 				<Select.Icon className="shrink-0 text-(--tone) transition-transform data-popup-open:rotate-180 motion-reduce:transition-none">
 					<svg viewBox="0 0 24 24" aria-hidden className="size-5 fill-none stroke-current stroke-3"><path d="M4 8l8 8 8-8"/></svg>

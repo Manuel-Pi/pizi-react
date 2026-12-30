@@ -45,7 +45,7 @@ export const ListInput = ({
 
 	return <FormField {...{ label, error, color, className, name, disabled }} layout="button">
 		<RadioGroup value={value} onValueChange={change} readOnly={readOnly}
-			className="flex items-center justify-between border-b-2 border-transparent transition-colors focus-within:border-(--tone) data-invalid:border-error">
+			className="flex items-center justify-between border-b-2 border-transparent transition-colors focus-within:border-(--tone) data-invalid:not-focus-within:border-error">
 			{!vertical && previous}
 			<div className="h-9 min-w-0 grow overflow-clip">
 				<div className={`flex size-full transition-[translate] duration-200 motion-reduce:transition-none ${vertical ? 'flex-col' : ''}`} style={{ translate: vertical ? `0 ${-100 * index}%` : `${-100 * index}%` }}>

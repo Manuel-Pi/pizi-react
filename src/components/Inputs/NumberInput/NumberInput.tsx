@@ -12,7 +12,7 @@ export interface NumberInputProps extends FormFieldProps, Omit<NumberField.Root.
 export const NumberInput = ({ label, error, color, className, name, disabled, decreaseLabel = 'Decrease', increaseLabel = 'Increase', ...props }: NumberInputProps) =>
 	<FormField {...{ label, error, color, className, name, disabled }}>
 		<NumberField.Root {...props}>
-			<NumberField.Group className="flex items-center justify-between border-b-2 border-transparent transition-colors focus-within:border-(--tone) data-invalid:border-error">
+			<NumberField.Group className="flex items-center justify-between border-b-2 border-transparent transition-colors focus-within:border-(--tone) data-invalid:not-focus-within:border-error">
 				<NumberField.Decrement aria-label={decreaseLabel} className={stepButton}>
 					<svg viewBox="0 0 24 24" aria-hidden className="size-5 stroke-current stroke-3"><path d="M4 12h16"/></svg>
 				</NumberField.Decrement>

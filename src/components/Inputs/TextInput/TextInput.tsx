@@ -20,7 +20,7 @@ export const TextInput = ({ label, error, color, className, name, disabled, reve
 				autoComplete={revealed ? 'off' : autoComplete}
 				className={twMerge(
 					'w-full border-b-2 border-muted bg-transparent py-1 text-xl font-light text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-muted placeholder:italic',
-					'focus:border-(--tone) focus:shadow-[0_2px_0_var(--tone)] data-disabled:opacity-50 data-invalid:border-error',
+					'focus:border-(--tone) focus:shadow-[0_2px_0_var(--tone)] data-disabled:opacity-50 data-invalid:not-focus-within:border-error',
 					password && 'pr-9'
 				)}/>
 			{password && <button type="button" aria-label={revealLabel} aria-pressed={revealed} disabled={disabled} onClick={() => setRevealed(!revealed)}
