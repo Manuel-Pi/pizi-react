@@ -25,7 +25,7 @@ const panels: Record<Appeareance, string> = {
 }
 
 const top = 'rounded-t-(--radius-pizi) before:right-full before:bottom-0 after:bottom-0 after:left-full after:bg-[radial-gradient(circle_at_100%_0,var(--corner))]'
-const left = 'rounded-l-(--radius-pizi) py-[0.7em] text-left before:right-0 before:bottom-full after:top-full after:right-0 after:bg-[radial-gradient(circle_at_0_100%,var(--corner))]'
+const left = 'rounded-l-(--radius-pizi) py-[0.95em] text-left before:right-0 before:bottom-full after:top-full after:right-0 after:bg-[radial-gradient(circle_at_0_100%,var(--corner))]'
 
 /** What depends on the side of the tabs. With borders, the current tab covers the 3px border of the panel */
 const sides = {
