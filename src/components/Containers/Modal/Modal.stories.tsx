@@ -33,6 +33,7 @@ export const Confirm: Story = {
 export const Fill: Story = {
 	args: {
 		appearance: 'fill',
+		children: <><h3>Heading</h3><p>A text with <a href="#top">a link</a>.</p></>,
 		actions: <ModalClose render={<Button>Ok</Button>}/>
 	}
 }

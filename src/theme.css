@@ -13,6 +13,8 @@
 	--color-surface: #111;
 	--color-foreground: #ddd;
 	--color-muted: #999;
+	--color-heading: var(--color-main);
+	--color-link: var(--color-foreground);
 
 	--radius-pizi: 0.8em;
 }

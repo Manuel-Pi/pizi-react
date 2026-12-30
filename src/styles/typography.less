@@ -3,7 +3,7 @@
  **********************************************/
 h1, h2, h3, h4, h5, h6{
     font-weight: @font-weight;
-    color: @color-main;
+    color: var(--color-heading);
     margin-bottom: 0.4em;
     line-height: @line-height;
     text-overflow: ellipsis;
@@ -65,10 +65,10 @@ p{
         text-underline-offset: 0.3em;
         text-decoration-thickness: 1px;
         .size();
-        color: @color-white;
+        color: var(--color-link);
 
         &:hover{
-            color: @color-main;
+            color: var(--inner-tone, var(--color-main));
         }
 
         &.teritary{

@@ -1,7 +1,7 @@
 import type { Appeareance, Size } from './PiziComponent/PiziComponent'
 
-/** Filled container. Its Buttons take the opposite color, and its titles the one of the text, or they would not be visible */
-export const filled = 'border-(--tone) bg-(--tone) text-(--on-tone) [--inner-tone:var(--on-tone)] [--on-inner-tone:var(--tone)] [&_:is(h1,h2,h3,h4,h5,h6)]:text-inherit'
+/** Filled container. Its Buttons take the opposite color, its titles and links the one of the text, or they would not be visible */
+export const filled = 'border-(--tone) bg-(--tone) text-(--on-tone) [--inner-tone:var(--on-tone)] [--on-inner-tone:var(--tone)] [--color-heading:currentColor] [--color-link:currentColor]'
 
 export const boxes: Record<Appeareance, string> = {
 	fill: filled,
