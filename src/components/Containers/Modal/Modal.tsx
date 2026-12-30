@@ -33,7 +33,8 @@ export const Modal = ({ title, children, trigger, actions, color = 'main', appea
 	<Dialog.Root {...props}>
 		{trigger && <Dialog.Trigger render={trigger}/>}
 		<Dialog.Portal>
-			<Dialog.Backdrop className="fixed inset-0 z-3000 bg-black/60 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0"/>
+			{/* forceRender: also in another modal, or in the page of MenuApp */}
+			<Dialog.Backdrop forceRender className="fixed inset-0 z-3000 bg-black/60 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0"/>
 			<Dialog.Popup data-tone={color}
 				className={twMerge(
 					'fixed inset-0 z-3000 m-auto flex h-fit max-h-[85dvh] w-fit max-w-[min(92vw,40rem)] flex-col rounded-(--radius-pizi) border shadow-2xl outline-none',

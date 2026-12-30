@@ -47,6 +47,19 @@ export const LongContent: Story = { args: { children: Array.from({ length: 12 },
 
 export const FullScreen: Story = { args: { fullScreen: true } }
 
+/** A modal opened from another one, which gets darker too */
+export const Nested: Story = {
+	args: {
+		title: 'Edit the invoice',
+		children: <Modal title="Delete the invoice?" trigger={<Button color="error" appearance="border">Delete</Button>}>It cannot be recovered.</Modal>
+	},
+	play: async ({ userEvent }) => {
+		await userEvent.click(await screen.findByRole('button', { name: 'Delete' }))
+		await screen.findByRole('dialog', { name: 'Delete the invoice?' })
+		await expect(document.querySelectorAll('.bg-black\\/60')).toHaveLength(2)
+	}
+}
+
 /** The focus goes in the modal, stays there, then comes back to the button */
 export const Keyboard: Story = {
 	args: { defaultOpen: false },
