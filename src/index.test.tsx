@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server'
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import * as pizi from './index'
 
-const { Accordion, AccordionItem, Alerts, Button, ButtonGroup, CheckBox, ErrorScreen, Json, ListInput, MenuApp, Modal, NumberInput, Pagination, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextInput } = pizi
+const { Accordion, AccordionItem, Alerts, Button, ButtonGroup, CheckBox, ErrorScreen, Json, List, ListInput, ListItem, MenuApp, Modal, NumberInput, Pagination, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextInput } = pizi
 
 const components: Record<string, ReactElement> = {
 	Accordion: <Accordion><AccordionItem title="visible">a</AccordionItem></Accordion>,
@@ -12,6 +12,7 @@ const components: Record<string, ReactElement> = {
 	ButtonGroup: <ButtonGroup><Button>visible</Button></ButtonGroup>,
 	CheckBox: <CheckBox label="visible"/>,
 	Json: <Json json={{ visible: 1 }}/>,
+	List: <List><ListItem>visible</ListItem></List>,
 	ListInput: <ListInput label="a" options={[{ label: 'visible' }]}/>,
 	MenuApp: <MenuApp links={[]}>visible</MenuApp>,
 	Modal: <Modal title="t" trigger={<Button>visible</Button>}>a</Modal>,
@@ -31,7 +32,7 @@ for(const [name, element] of Object.entries(components)){
 
 test('every exported component is tested, except the ones that need a router of their own', () => {
 	const exported = Object.keys(pizi).filter(name => /^[A-Z][a-z]/.test(name))
-	const others = ['AccordionItem', 'Alerts', 'ErrorScreen', 'Icon', 'ModalClose', 'Tab']
+	const others = ['AccordionItem', 'Alerts', 'ErrorScreen', 'Icon', 'ListItem', 'ModalClose', 'Tab']
 	expect(exported.sort()).toEqual([...Object.keys(components), ...others].sort())
 })
 
@@ -159,4 +160,10 @@ test.each([
 	expect(html).toContain('aria-invalid="true"')
 	expect(html).toContain('Déjà pris')
 	expect(html.match(/<label[^>]* for="([^"]+)"/)?.[1]).toBe(html.match(/<input[^>]* id="([^"]+)"/)?.[1]!)
+})
+
+test('ListItem takes the icon of its List, unless it has its own, and a nested List starts again', () => {
+	const html = renderToString(<List icon="→"><ListItem>a</ListItem><ListItem icon="!">b<List><ListItem>c</ListItem></List></ListItem></List>)
+	expect(html.match(/→|!/g)).toEqual(['→', '!'])
+	expect(renderToString(<List numbered><ListItem>a</ListItem></List>)).toStartWith('<ol')
 })
