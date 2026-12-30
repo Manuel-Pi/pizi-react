@@ -28,7 +28,7 @@ export const ErrorScreen = ({
 	const error = useRouteError()
 	const notFound = isRouteErrorResponse(error) && error.status === 404
 
-	return <div data-tone={color} className={twMerge('flex flex-col items-center gap-6 px-4 py-10 text-center font-light', className)}>
+	return <div data-tone={color} className={twMerge('flex flex-col items-center gap-6 px-4 py-10 text-center', className)}>
 		<h1 className="m-0 text-(--tone)">{title}</h1>
 		<p className="m-0 text-[1.4em]">{notFound ? notFoundMessage : errorMessage}</p>
 		<span className="size-24 animate-breathe text-(--tone) [&>svg]:size-full [&>svg]:animate-tada"><Icon icon={notFound ? faGhost : faBug}/></span>

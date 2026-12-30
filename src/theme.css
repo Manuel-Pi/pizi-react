@@ -4,7 +4,7 @@
 @theme static {
 	--color-main: peru;
 	--color-secondary: #111;
-	--color-tertiary: #888;
+	--color-tertiary: #999;
 	--color-blue: #85c1e9;
 	--color-success: #2ecc71;
 	--color-warn: #f1c40f;
@@ -12,7 +12,7 @@
 
 	--color-surface: #111;
 	--color-foreground: #ddd;
-	--color-muted: #999;
+	--color-muted: var(--color-tertiary);
 	--color-heading: var(--color-main);
 	--color-link: var(--color-foreground);
 
@@ -39,7 +39,7 @@
 
 /* Plain HTML. Not in the base layer of Tailwind, so the order of the two imports does not matter */
 @layer components {
-	html { color-scheme: dark; background: var(--color-surface); color: var(--color-foreground); font-weight: 100; }
+	html { color-scheme: dark; background: var(--color-surface); color: var(--color-foreground); font-weight: 300; }
 	* { scrollbar-color: color-mix(in srgb, currentColor 40%, transparent) transparent; }
 
 	h1, h2, h3, h4, h5, h6 { margin-bottom: 0.4em; color: var(--color-heading); font-weight: 200; }
@@ -49,7 +49,7 @@
 	h4 { font-size: clamp(1.4rem, 5vw, 1.6rem); }
 	h5 { font-size: clamp(1.2rem, 4vw, 1.4rem); }
 
-	p { margin-bottom: 1rem; padding: 0.4rem; }
+	p { margin-bottom: 1rem; }
 
 	a { color: var(--color-link); text-decoration: underline 1px; text-underline-offset: 0.3em; }
 	a:hover { color: var(--inner-tone, var(--color-main)); }

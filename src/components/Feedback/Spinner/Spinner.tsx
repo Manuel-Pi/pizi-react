@@ -16,7 +16,7 @@ export interface SpinnerProps {
 }
 
 export const Spinner = ({ label, icon = circle, color = 'main', size = 'medium', className }: SpinnerProps) =>
-	<div role="status" data-tone={color} className={twMerge('flex flex-col items-center justify-center gap-1 font-light text-(--tone)', sizes[size], className)}>
+	<div role="status" data-tone={color} className={twMerge('flex flex-col items-center justify-center gap-1 text-(--tone)', sizes[size], className)}>
 		<span aria-hidden className="size-[1.4em] animate-spin motion-reduce:animate-pulse [&>svg]:size-full"><Icon icon={icon}/></span>
 		{label ?? <span className="sr-only">Loading</span>}
 	</div>

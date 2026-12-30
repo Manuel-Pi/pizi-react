@@ -77,7 +77,7 @@ export const Tabs = ({ children, color = 'main', appearance = 'simple', orientat
 		return { value: index, ...child.props }
 	})
 
-	return <Base.Root data-tone={color} orientation={orientation} className={twMerge('isolate font-light', side.root, className)} {...props}>
+	return <Base.Root data-tone={color} orientation={orientation} className={twMerge('isolate', side.root, className)} {...props}>
 		<Base.List activateOnFocus className={twMerge('relative z-1 flex', side.list)}>
 			{items.map(({ title, value, disabled }) => <Base.Tab key={value} value={value} disabled={disabled}
 				className={twMerge('relative shrink-0 cursor-pointer px-[0.8em] py-[0.35em] tracking-[0.02em] -outline-offset-4 outline-current focus-visible:outline-2 data-disabled:cursor-not-allowed data-disabled:opacity-50', tabs[appearance], side.tab[appearance])}>

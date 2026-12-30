@@ -26,7 +26,7 @@ export type ButtonProps = Omit<ComponentProps<typeof Base>, 'className' | 'color
 export const Button = ({ color, appearance = 'fill', size = 'medium', icon, className, children, ...props }: ButtonProps) =>
 	<Base data-tone={color ?? 'auto'}
 		className={twMerge(
-			'inline-flex cursor-pointer items-center justify-center gap-[0.4em] rounded-(--radius-pizi) border-3 px-[0.6em] py-[0.3em] leading-normal font-light tracking-[0.02em]',
+			'inline-flex cursor-pointer items-center justify-center gap-[0.4em] rounded-(--radius-pizi) border-3 px-[0.6em] py-[0.3em] leading-normal tracking-[0.02em]',
 			'outline-offset-2 outline-(--tone) transition-[filter] focus-visible:outline-2 not-data-disabled:hover:brightness-115 not-data-disabled:active:brightness-60',
 			'data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-[1em]',
 			appearances[appearance],

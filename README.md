@@ -147,11 +147,11 @@ Change any variable after the import:
 |---|---|---|
 | `--color-main` | `peru` | the components, by default |
 | `--color-secondary` | `#111` | the text on a colored background |
-| `--color-tertiary` | `#888` | the borders |
+| `--color-tertiary` | `#999` | the borders |
 | `--color-blue`, `--color-success`, `--color-warn`, `--color-error` | | the other values of `color` |
 | `--color-surface` | `#111` | the background of the page |
 | `--color-foreground` | `#ddd` | the text |
-| `--color-muted` | `#999` | the less important text |
+| `--color-muted` | `--color-tertiary` | the less important text |
 | `--color-heading` | `--color-main` | `h1` to `h6` |
 | `--color-link` | `--color-foreground` | the links |
 | `--radius-pizi` | `0.8em` | the rounded corners |

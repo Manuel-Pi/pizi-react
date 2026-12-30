@@ -47,7 +47,7 @@ export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, colo
 	// Not modal: the bar stays usable, and the page is inert instead
 	return <Dialog.Root open={open} onOpenChange={setOpen} modal={false}>
 		<div className={twMerge('flex min-h-dvh flex-col', className)}>
-			<header data-tone={color} className={twMerge('sticky top-0 z-2001 flex h-12 shrink-0 items-center gap-5 px-2 font-light', bars[appearance])}>
+			<header data-tone={color} className={twMerge('sticky top-0 z-2001 flex h-12 shrink-0 items-center gap-5 px-2', bars[appearance])}>
 				{logo && <Link to="/" className="flex rounded-(--radius-pizi) text-inherit outline-current focus-visible:outline-2">{logo}</Link>}
 				{user && <span className="flex min-w-0 items-center gap-2 text-lg [&>svg]:size-6 [&>svg]:shrink-0"><Icon icon={faUser}/><span className="truncate">{user}</span></span>}
 				<Dialog.Trigger render={<Button appearance="simple" className="ml-auto [&_svg]:size-7" icon={open ? <CrossIcon/> : barsIcon} aria-label="Menu"/>}/>
@@ -56,7 +56,7 @@ export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, colo
 		</div>
 		<Dialog.Portal>
 			<Dialog.Popup data-tone={color} className={twMerge(
-				'fixed inset-x-0 top-12 bottom-0 z-2000 flex flex-col items-center justify-between overflow-y-auto overscroll-contain p-4 font-light outline-none',
+				'fixed inset-x-0 top-12 bottom-0 z-2000 flex flex-col items-center justify-between overflow-y-auto overscroll-contain p-4 outline-none',
 				'transition-transform duration-200 data-ending-style:translate-x-full data-starting-style:translate-x-full motion-reduce:transition-none',
 				appearance === 'fill' ? filled : 'bg-surface text-(--tone)')}>
 				<Dialog.Title className="sr-only">Menu</Dialog.Title>

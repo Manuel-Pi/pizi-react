@@ -33,4 +33,4 @@ export interface JsonProps {
 
 /** Shows any data, as a tree that can be folded */
 export const Json = ({ json, color = 'main', className }: JsonProps) =>
-	<div data-tone={color} className={twMerge('text-sm font-light text-foreground', className)}><Entry value={json}/></div>
+	<div data-tone={color} className={twMerge('text-sm text-foreground', className)}><Entry value={json}/></div>

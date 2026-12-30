@@ -15,8 +15,8 @@ const shadow = 'after:pointer-events-none after:absolute after:inset-x-0 after:h
 // The titles and the pages stay visible on top of the rows: they need a background, and a shadow or a line to stand out
 const heads: Record<Appeareance, string> = {
 	fill: `bg-(--tone) after:top-full after:bg-linear-to-b ${shadow}`,
-	border: 'border-b-3 border-(--tone) bg-surface',
-	simple: 'border-b border-(--tone)/30 bg-surface'
+	border: 'border-b-3 border-(--tone) bg-surface text-(--tone)',
+	simple: 'border-b border-(--tone)/30 bg-surface text-(--tone)'
 }
 
 const feet: Record<Appeareance, string> = {
@@ -90,7 +90,7 @@ export const Table = <Row extends { id: string | number }>({
 		onRowClick?.(row)
 	}
 
-	return <div data-tone={color} className={twMerge('isolate overflow-auto rounded-(--radius-pizi) font-light', boxes[appearance], className)}>
+	return <div data-tone={color} className={twMerge('isolate overflow-auto rounded-(--radius-pizi)', boxes[appearance], appearance !== 'fill' && 'text-foreground', className)}>
 		<table className="w-full border-separate border-spacing-0 text-left">
 			<thead>
 				<tr>

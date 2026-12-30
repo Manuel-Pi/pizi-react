@@ -27,7 +27,7 @@ export const Pagination = ({ page, pageCount, onPageChange, color = 'main', appe
 
 	return <nav data-tone={color} aria-label="Pagination" className={twMerge('flex items-center justify-center gap-2 rounded-(--radius-pizi) p-1', boxes[appearance], className)}>
 		{steps.slice(0, 2)}
-		<span aria-live="polite" className="min-w-20 text-center text-xl font-bold tracking-widest">{`${page}/${last}`}</span>
+		<span aria-live="polite" className="min-w-20 text-center text-xl">{`${page}/${last}`}</span>
 		{steps.slice(2)}
 	</nav>
 }
