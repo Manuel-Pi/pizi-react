@@ -61,8 +61,9 @@ export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, colo
 				appearance === 'fill' ? filled : 'bg-surface text-(--tone)')}>
 				<Dialog.Title className="sr-only">Menu</Dialog.Title>
 				{menuTop}
-				<nav aria-label="Menu" className="flex w-full max-w-125 flex-wrap justify-center">
-					{links.map(({ to, title, icon }) => <NavLink key={to} to={to} className="flex h-50 w-1/2 max-w-50 flex-col items-center justify-center gap-1 rounded-(--radius-pizi) text-center text-[1.4em] text-inherit no-underline -outline-offset-4 outline-current focus-visible:outline-2 aria-[current=page]:bg-current/10 [&.pending]:animate-pulse [&>svg]:size-[2.2em] [&>svg]:transition-transform hover:[&>svg]:scale-115">
+				{/* The links get smaller, then scroll: menuTop and menuBottom stay visible */}
+				<nav aria-label="Menu" className="grid min-h-28 w-full max-w-100 auto-rows-[minmax(7rem,12.5rem)] grid-cols-2 overflow-y-auto">
+					{links.map(({ to, title, icon }) => <NavLink key={to} to={to} className="flex flex-col last:odd:col-span-2 last:odd:w-1/2 last:odd:justify-self-center items-center justify-center gap-1 rounded-(--radius-pizi) text-center text-[1.4em] text-inherit no-underline -outline-offset-4 outline-current focus-visible:outline-2 aria-[current=page]:bg-current/10 [&.pending]:animate-pulse [&>svg]:size-[2.2em] [&>svg]:transition-transform hover:[&>svg]:scale-115">
 						{icon && <Icon icon={icon}/>}
 						{title}
 					</NavLink>)}

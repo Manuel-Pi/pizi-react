@@ -4,6 +4,8 @@ import { faHeadphones } from '@fortawesome/free-solid-svg-icons/faHeadphones'
 import { faHouse } from '@fortawesome/free-solid-svg-icons/faHouse'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MemoryRouter, useLocation } from 'react-router'
+import { expect, screen, waitFor } from 'storybook/test'
+import { Button } from '../../Controls/Button/Button'
 import { MenuApp } from './MenuApp'
 
 const Page = () => <div className="p-4">
@@ -39,3 +41,17 @@ export const Border: Story = { args: { appearance: 'border' } }
 export const Fill: Story = { args: { appearance: 'fill' } }
 
 export const TopAndBottom: Story = { args: { menuTop: <p>Shown above the links</p>, menuBottom: <p>Shown below the links</p> } }
+
+/** On a phone, the button at the bottom stays visible */
+export const Phone: Story = {
+	globals: { viewport: { value: 'mobile1' } },
+	args: {
+		links: ['Account', 'Apps', 'Users', 'Sessions', 'Settings'].map((title, index) => ({ to: `/${index}`, title, icon: faHouse })),
+		menuBottom: <Button appearance="border">Log out</Button>
+	},
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole('button', { name: 'Menu' }))
+		const button = await screen.findByRole('button', { name: 'Log out' })
+		await waitFor(() => expect(button.getBoundingClientRect().bottom).toBeLessThan(innerHeight))
+	}
+}
