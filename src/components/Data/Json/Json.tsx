@@ -8,7 +8,7 @@ const Value = ({ value }: { value: unknown }) => {
 	if(typeof value !== 'string' || !value) return <span className="text-muted">{value === '' ? '""' : String(value)}</span>
 
 	const href = REGEX.url.test(value) ? value : REGEX.email.test(value) && `mailto:${value}`
-	return href ? <a href={href} className="m-0 min-w-0 wrap-anywhere">{value}</a> : <span className="min-w-0 wrap-anywhere">{value}</span>
+	return href ? <a href={href} className="min-w-0 wrap-anywhere">{value}</a> : <span className="min-w-0 wrap-anywhere">{value}</span>
 }
 
 const Entry = ({ name, value }: { name?: string, value: unknown }) => {

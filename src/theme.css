@@ -37,6 +37,28 @@
 	}
 }
 
+/* Plain HTML. Not in the base layer of Tailwind, so the order of the two imports does not matter */
+@layer components {
+	html { color-scheme: dark; background: var(--color-surface); color: var(--color-foreground); font-weight: 100; }
+	* { scrollbar-color: color-mix(in srgb, currentColor 40%, transparent) transparent; }
+
+	h1, h2, h3, h4, h5, h6 { margin-bottom: 0.4em; color: var(--color-heading); font-weight: 200; }
+	h1 { font-size: clamp(2.6rem, 8vw, 3rem); }
+	h2 { font-size: clamp(2.2rem, 7vw, 2.4rem); }
+	h3 { font-size: clamp(1.8rem, 6vw, 2rem); }
+	h4 { font-size: clamp(1.4rem, 5vw, 1.6rem); }
+	h5 { font-size: clamp(1.2rem, 4vw, 1.4rem); }
+
+	p { margin-bottom: 1rem; padding: 0.4rem; }
+
+	a { color: var(--color-link); text-decoration: underline 1px; text-underline-offset: 0.3em; }
+	a:hover { color: var(--inner-tone, var(--color-main)); }
+
+	ul, ol { margin-bottom: 1rem; padding-left: 2rem; }
+	ul { list-style: disc; }
+	ol { list-style: decimal; }
+}
+
 /* A component with a color writes data-tone, then only uses --tone and --on-tone, the text color on top of it */
 @layer components {
 	[data-tone] { --on-tone: var(--color-secondary); }

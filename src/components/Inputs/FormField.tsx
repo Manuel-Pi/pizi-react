@@ -23,7 +23,7 @@ interface Props extends FormFieldProps {
 export const FormField = ({ label, error, color = 'main', className, layout = 'above', children, ...props }: Props) =>
 	<Field.Root data-tone={color} invalid={error ? true : undefined} validationMode="onBlur" className={twMerge('flex max-w-72 flex-col gap-1', className)} {...props}>
 		{layout === 'beside' ?
-			<Field.Label className="m-0 flex w-fit cursor-pointer items-center gap-2 font-light text-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50">{children}{label}</Field.Label>
+			<Field.Label className="flex w-fit cursor-pointer items-center gap-2 font-light text-foreground data-disabled:cursor-not-allowed data-disabled:opacity-50">{children}{label}</Field.Label>
 			: <>
 				<Field.Label className="text-sm text-muted" {...layout === 'button' && { nativeLabel: false, render: <div/> }}>{label}</Field.Label>
 				{children}

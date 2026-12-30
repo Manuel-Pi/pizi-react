@@ -1,5 +1,4 @@
 import "./preview.css"
-import "../src/styles/main.less"
 
 export const parameters = {
 	layout: "fullscreen",

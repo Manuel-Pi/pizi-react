@@ -43,7 +43,7 @@ export const Modal = ({ title, children, trigger, actions, color = 'main', appea
 					className
 				)}>
 				<header className="flex items-center justify-between gap-4 px-4 pt-3">
-					<Dialog.Title className="m-0 border-0 text-3xl font-extralight text-(--inner-tone)">{title}</Dialog.Title>
+					<Dialog.Title className="m-0 text-3xl text-(--inner-tone)">{title}</Dialog.Title>
 					<Dialog.Close render={<Button appearance="simple" aria-label={closeLabel} icon={<CrossIcon/>}/>}/>
 				</header>
 				{/* Focusable, so the keyboard can scroll it */}

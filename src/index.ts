@@ -1,4 +1,3 @@
-import "./styles/main.less"
 import { ListInput, type ListInputProps } from "./components/Inputs/ListInput/ListInput"
 import { MenuApp, type MenuAppLink, type MenuAppProps } from "./components/Containers/MenuApp/MenuApp"
 import { Modal, ModalClose, type ModalProps } from "./components/Containers/Modal/Modal"

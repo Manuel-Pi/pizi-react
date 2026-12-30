@@ -48,7 +48,7 @@ export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, colo
 	return <Dialog.Root open={open} onOpenChange={setOpen} modal={false}>
 		<div className={twMerge('flex min-h-dvh flex-col', className)}>
 			<header data-tone={color} className={twMerge('sticky top-0 z-2001 flex h-12 shrink-0 items-center gap-5 px-2 font-light', bars[appearance])}>
-				{logo && <Link to="/" className="m-0 flex rounded-(--radius-pizi) text-inherit outline-current focus-visible:outline-2">{logo}</Link>}
+				{logo && <Link to="/" className="flex rounded-(--radius-pizi) text-inherit outline-current focus-visible:outline-2">{logo}</Link>}
 				{user && <span className="flex min-w-0 items-center gap-2 text-lg [&>svg]:size-6 [&>svg]:shrink-0"><Icon icon={faUser}/><span className="truncate">{user}</span></span>}
 				<Dialog.Trigger render={<Button appearance="simple" className="ml-auto [&_svg]:size-7" icon={open ? <CrossIcon/> : barsIcon} aria-label="Menu"/>}/>
 			</header>
@@ -62,7 +62,7 @@ export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, colo
 				<Dialog.Title className="sr-only">Menu</Dialog.Title>
 				{menuTop}
 				<nav aria-label="Menu" className="flex w-full max-w-125 flex-wrap justify-center">
-					{links.map(({ to, title, icon }) => <NavLink key={to} to={to} className="m-0 flex h-50 w-1/2 max-w-50 flex-col items-center justify-center gap-1 rounded-(--radius-pizi) text-center text-[1.4em] text-inherit no-underline -outline-offset-4 outline-current focus-visible:outline-2 aria-[current=page]:bg-current/10 [&.pending]:animate-pulse [&>svg]:size-[2.2em] [&>svg]:transition-transform hover:[&>svg]:scale-115">
+					{links.map(({ to, title, icon }) => <NavLink key={to} to={to} className="flex h-50 w-1/2 max-w-50 flex-col items-center justify-center gap-1 rounded-(--radius-pizi) text-center text-[1.4em] text-inherit no-underline -outline-offset-4 outline-current focus-visible:outline-2 aria-[current=page]:bg-current/10 [&.pending]:animate-pulse [&>svg]:size-[2.2em] [&>svg]:transition-transform hover:[&>svg]:scale-115">
 						{icon && <Icon icon={icon}/>}
 						{title}
 					</NavLink>)}
