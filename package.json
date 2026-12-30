@@ -13,7 +13,7 @@
     "test-storybook": "vitest run",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "update": "rm -rf ../${npm_config_project}/node_modules/pizi-react/src && cp -R ./src ../${npm_config_project}/node_modules/pizi-react/src",
+    "update": "rm -rf ../${npm_config_project}/node_modules/pizi-react/src ../${npm_config_project}/node_modules/.vite && cp -R ./src ../${npm_config_project}/node_modules/pizi-react/src",
     "clear_modules": "rm -f ./package-lock.json && rm -rf ./node_modules"
   },
   "repository": {
