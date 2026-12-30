@@ -1,30 +1,22 @@
-import React from 'react'
-import { defaultProps } from '../../../utils/PiziComponent/PiziComponent'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { faCircleNotch, faCog, faCompactDisc, faFan, faSpinner, faSync, faSyncAlt } from '../../../index'
 import { Spinner } from './Spinner'
-import { Meta, StoryObj } from '@storybook/react-vite'
 
-const meta: Meta<typeof Spinner> =  {
+const meta: Meta<typeof Spinner> = {
 	title: 'Feedback/Spinner',
-	component: Spinner,
-	argTypes: {
-		display: {
-		  defaultValue: defaultProps.display
-		},
-		color: {
-		  defaultValue: defaultProps.color
-		}
-	}
+	component: Spinner
 }
-  
+
 export default meta
 type Story = StoryObj<typeof Spinner>
 
-const Template = (args: any) => <>
-	<Spinner type="spinner" {...args}></Spinner>
-</>
+export const Default: Story = {}
 
+export const WithLabel: Story = { args: { label: 'Loading…' } }
 
-export const Default: Story = {
-	render: Template,
-	args: {}
+/** Ready to import from pizi-react. Any other icon of Font Awesome works too */
+export const Icons: Story = {
+	render: args => <div className="flex flex-wrap gap-8 p-4">
+		{Object.entries({ faSpinner, faCircleNotch, faSync, faSyncAlt, faCog, faFan, faCompactDisc }).map(([name, icon]) => <Spinner key={name} {...args} icon={icon} label={name}/>)}
+	</div>
 }

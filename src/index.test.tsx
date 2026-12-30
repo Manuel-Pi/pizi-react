@@ -21,7 +21,7 @@ const components: Record<string, ReactElement> = {
 	NumberInput: <NumberInput label="visible"/>,
 	Pagination: <Pagination page={1} pageCount={2} onPageChange={() => {}} className="visible"/>,
 	SelectInput: <SelectInput label="a" options={[{ label: 'visible', value: 'v' }]} defaultValue="v"/>,
-	Spinner: <Spinner type="cog" label="visible"/>,
+	Spinner: <Spinner label="visible"/>,
 	Switch: <Switch label="visible"/>,
 	Table: <Table columns={[{ title: 'visible' }]} data={[]}/>,
 	Tabs: <Tabs><Tab title="visible">a</Tab></Tabs>,
@@ -86,6 +86,13 @@ test('Pagination goes back to a real page', () => {
 	expect(pages(2, 5)).toEqual([1, 1, 3, 5])
 	expect(pages(99, 5)).toEqual([1, 5, 5, 5])
 	expect(pages(1, 0)).toEqual([1, 1, 1, 1])
+})
+
+test('Spinner draws an icon of Font Awesome or its own, and always has a name', () => {
+	const html = renderToString(<Spinner icon={pizi.faCog}/>)
+	expect(html).toContain('<path d="M')
+	expect(html).toContain('Loading')
+	expect(renderToString(<Spinner icon={<b>mine</b>}/>)).toContain('<b>mine</b>')
 })
 
 test('Alerts waits for the browser', () => expect(renderToString(<Alerts/>)).not.toContain('role="alert'))

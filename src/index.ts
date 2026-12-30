@@ -9,7 +9,7 @@ import { Switch, type SwitchProps } from "./components/Controls/Switch/Switch"
 import { Table, type TableColumn, type TableProps, type TableSort } from "./components/Data/Table/Table"
 import { Tabs, Tab, type TabProps, type TabsProps } from "./components/Containers/Tabs/Tabs"
 import { TextInput, type TextInputProps } from "./components/Inputs/TextInput/TextInput"
-import { Spinner } from "./components/Feedback/Spinner/Spinner"
+import { Spinner, type SpinnerProps } from "./components/Feedback/Spinner/Spinner"
 import { Button, type ButtonProps } from "./components/Controls/Button/Button"
 import { ButtonGroup } from "./components/Controls/ButtonGroup/ButtonGroup"
 import { Menu } from "./components/Sites/Menu/Menu"
@@ -77,6 +77,7 @@ export {
     List,
     // Feedback
     Spinner,
+    type SpinnerProps,
     Alerts,
     showAlert,
     type AlertOptions,
@@ -100,3 +101,12 @@ export {
     type IAppContextData,
     type AppContext
 }
+
+// Icons for Spinner. An app only loads the ones it imports
+export { faSpinner } from "@fortawesome/free-solid-svg-icons/faSpinner"
+export { faCircleNotch } from "@fortawesome/free-solid-svg-icons/faCircleNotch"
+export { faSync } from "@fortawesome/free-solid-svg-icons/faSync"
+export { faSyncAlt } from "@fortawesome/free-solid-svg-icons/faSyncAlt"
+export { faCog } from "@fortawesome/free-solid-svg-icons/faCog"
+export { faFan } from "@fortawesome/free-solid-svg-icons/faFan"
+export { faCompactDisc } from "@fortawesome/free-solid-svg-icons/faCompactDisc"

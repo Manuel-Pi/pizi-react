@@ -2,17 +2,12 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react'
 import { Button as Base } from '@base-ui/react/button'
 import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color, Size } from '../../../utils/PiziComponent/PiziComponent'
+import { sizes } from '../../../utils/styles'
 
 const appearances: Record<Appeareance, string> = {
 	fill: 'border-(--tone) bg-(--tone) text-(--on-tone)',
 	border: 'border-(--tone) bg-transparent text-(--tone)',
 	simple: 'border-transparent bg-transparent text-(--tone)'
-}
-
-const sizes: Record<Size, string> = {
-	small: 'text-[0.8rem]',
-	medium: 'text-base',
-	large: 'text-2xl'
 }
 
 export type ButtonProps = Omit<ComponentProps<typeof Base>, 'className' | 'color' | 'children'> & {
