@@ -44,6 +44,10 @@ test('Tabs shows its default panel on the server, and skips a conditional tab', 
 	expect(html.match(/role="tab"/g)).toHaveLength(2)
 })
 
+test('Tabs can be on the left', () => {
+	expect(renderToString(<Tabs orientation="vertical"><Tab title="a">un</Tab></Tabs>)).toContain('aria-orientation="vertical"')
+})
+
 test('Alerts waits for the browser', () => expect(renderToString(<Alerts/>)).not.toContain('role="alert'))
 
 test('Button can submit a form, and className wins over its own classes', () => {

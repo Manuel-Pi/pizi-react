@@ -20,3 +20,9 @@ export const Default: Story = {}
 export const Border: Story = { args: { appearance: 'border' } }
 
 export const Simple: Story = { args: { appearance: 'simple' } }
+
+export const Left: Story = { args: { orientation: 'vertical' } }
+
+export const LeftBorder: Story = { args: { orientation: 'vertical', appearance: 'border' } }
+
+export const LeftSimple: Story = { args: { orientation: 'vertical', appearance: 'simple' } }
