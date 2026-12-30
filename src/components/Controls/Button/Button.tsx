@@ -23,6 +23,7 @@ export type ButtonProps = Omit<ComponentProps<typeof Base>, 'className' | 'color
 	| { icon: IconType, 'aria-label': string, children?: never }
 )
 
+/** Only one `fill` per page, form or modal: its main action. The others are `border`, or `simple` to cancel or in a list */
 export const Button = ({ color, appearance = 'fill', size = 'medium', icon, className, children, ...props }: ButtonProps) =>
 	<Base data-tone={color ?? 'auto'}
 		className={twMerge(

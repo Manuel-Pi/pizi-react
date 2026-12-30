@@ -21,11 +21,14 @@ type Story = StoryObj<typeof Modal>
 
 export const Default: Story = {}
 
+/** The action on the right, named by a verb. In red when it cannot be undone */
 export const Confirm: Story = {
 	args: {
+		title: 'Delete the invoice?',
+		children: <p>It cannot be recovered.</p>,
 		actions: <>
 			<ModalClose render={<Button appearance="simple">Cancel</Button>}/>
-			<ModalClose render={<Button>Ok</Button>}/>
+			<ModalClose render={<Button color="error">Delete</Button>}/>
 		</>
 	}
 }

@@ -54,7 +54,7 @@ export const WithDatabase: Story = {
 export const ClickableRows: Story = {
 	args: {
 		onRowClick: product => showAlert(`${product.name} opened`),
-		columns: [...columns, { title: 'Actions', render: product => <Button size="small" onClick={() => showAlert(`${product.name} deleted`, { color: 'error' })}>Delete</Button> }]
+		columns: [...columns, { title: 'Actions', render: product => <Button size="small" color="error" appearance="simple" onClick={() => showAlert(`${product.name} deleted`, { color: 'error' })}>Delete</Button> }]
 	},
 	render: args => <><Table {...args}/><Alerts/></>
 }
