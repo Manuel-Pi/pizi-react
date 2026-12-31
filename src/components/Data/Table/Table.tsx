@@ -1,8 +1,10 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Autocomplete } from '@base-ui/react/autocomplete'
 import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
 import { boxes, filled } from '../../../utils/styles'
 import { Pagination } from '../../Controls/Pagination/Pagination'
+import { ColumnFilter } from './ColumnFilter'
 
 type Value = string | number | null | undefined
 
@@ -33,12 +35,17 @@ export interface TableColumn<Row> {
 	/** Sorts the column, and is shown if there is no `render`. Without it, the column cannot be sorted */
 	value?: (row: Row) => Value
 	render?: (row: Row) => ReactNode
+	/** Adds a button to keep the rows whose `value` contains a text */
+	filter?: 'text'
 }
 
 export interface TableSort {
 	title: string
 	direction: 'ascending' | 'descending'
 }
+
+/** The text of each filter, by title of column. Empty: no filter */
+export type TableFilters = Record<string, string>
 
 export interface TableProps<Row> {
 	columns: TableColumn<Row>[]
@@ -48,13 +55,19 @@ export interface TableProps<Row> {
 	sort?: TableSort
 	/** For data already sorted, by a database for example: Table keeps its order, and only asks for another sort. Go back to page 1 there */
 	onSortChange?: (sort: TableSort) => void
+	/** The current filters, with `onFiltersChange` */
+	filters?: TableFilters
+	/** For data already filtered, by a database for example: Table shows it all, and only asks for other filters, when the typing stops. Go back to page 1 there */
+	onFiltersChange?: (filters: TableFilters) => void
+	/** Start of the name of the filter buttons, before the title of the column */
+	filterLabel?: string
 	/** Splits the data into pages, unless there is `onPageChange`. Also sets the height, always the one of a full page: higher rows scroll */
 	pageSize?: number
 	/** The current page from 1, with `onPageChange` */
 	page?: number
 	/** The number of pages, with `onPageChange` */
 	pageCount?: number
-	/** For data that is already only one page: Table shows it all, and only asks for another page. Without `onSortChange`, only this page is sorted */
+	/** For data that is already only one page: Table shows it all, and only asks for another page. Without `onSortChange` and `onFiltersChange`, only this page is sorted and filtered */
 	onPageChange?: (page: number) => void
 	/** Makes the rows clickable, and shows the last one clicked. The first column becomes a button for the keyboard: it cannot contain a link or a button */
 	onRowClick?: (row: Row) => void
@@ -67,28 +80,42 @@ export interface TableProps<Row> {
 export const Table = <Row extends { id: string | number }>({
 	columns, data, onRowClick, striped = true, color = 'main', appearance = 'simple', className,
 	defaultSort, sort: givenSort, onSortChange,
+	filters: givenFilters = {}, onFiltersChange, filterLabel = 'Filter',
 	pageSize, page: givenPage = 1, pageCount: givenPageCount = 1, onPageChange
 }: TableProps<Row>) => {
 	const [ownSort, setOwnSort] = useState(defaultSort)
+	const [ownFilters, setOwnFilters] = useState<TableFilters>({})
 	const [ownPage, setOwnPage] = useState(1)
 	const [selected, setSelected] = useState<Row['id']>()
+
+	const filters = onFiltersChange ? givenFilters : ownFilters
+	// Without case nor accents
+	const { contains } = Autocomplete.useFilter()
+	const active = onFiltersChange ? [] : columns.filter(({ title }) => filters[title])
+	const filtered = active.length ? data.filter(row => active.every(({ title, value }) => contains(value?.(row), filters[title]))) : data
 
 	const sort = onSortChange ? givenSort : ownSort
 	const value = !onSortChange && columns.find(({ title }) => title === sort?.title)?.value
 	const order = sort?.direction === 'descending' ? -1 : 1
-	const sorted = value ? [...data].sort((a, b) => order * compare(value(a), value(b))) : data
+	const sorted = value ? [...filtered].sort((a, b) => order * compare(value(a), value(b))) : filtered
 
-	const pageCount = onPageChange ? givenPageCount : Math.ceil(data.length / (pageSize ?? data.length)) || 1
+	const pageCount = onPageChange ? givenPageCount : Math.ceil(filtered.length / (pageSize ?? filtered.length)) || 1
 	const page = onPageChange ? givenPage : Math.min(ownPage, pageCount)
 	const rows = pageSize && !onPageChange ? sorted.slice((page - 1) * pageSize, page * pageSize) : sorted
 
 	// Once the new rows are there: with onPageChange, they can come later than the click
 	const scroller = useRef<HTMLDivElement>(null)
-	useLayoutEffect(() => { scroller.current?.scrollTo({ top: 0 }) }, [page, sort?.title, sort?.direction])
+	useLayoutEffect(() => { scroller.current?.scrollTo({ top: 0 }) }, [page, sort?.title, sort?.direction, JSON.stringify(filters)])
 
 	const setSort = onSortChange ?? setOwnSort
 	const changeSort = (sort: TableSort) => {
 		setSort(sort)
+		setOwnPage(1)
+	}
+
+	const setFilters = onFiltersChange ?? setOwnFilters
+	const changeFilter = (title: string, text: string) => {
+		setFilters({ ...filters, [title]: text })
 		setOwnPage(1)
 	}
 
@@ -102,16 +129,21 @@ export const Table = <Row extends { id: string | number }>({
 		<table className="w-full border-separate border-spacing-0 text-left">
 			<thead>
 				<tr>
-					{columns.map(({ title, value }) => {
+					{columns.map(({ title, value, filter }) => {
 						const direction = title === sort?.title ? sort.direction : undefined
-						return <th key={title} scope="col" aria-sort={direction} className={twMerge('sticky top-0 z-1 h-(--head) px-[0.6rem] py-1.5 text-lg font-light whitespace-nowrap sm:text-[1.4rem]', heads[appearance])}>
-							{value ? <button type="button" className="group flex cursor-pointer items-center gap-2 outline-offset-2 outline-current focus-visible:outline-2"
-								onClick={() => changeSort({ title, direction: direction === 'ascending' ? 'descending' : 'ascending' })}>
-								{title}
-								<svg viewBox="0 0 24 24" aria-hidden className={twMerge('size-[0.8em] fill-none stroke-current stroke-2', !direction && 'opacity-0 group-hover:opacity-50', direction === 'descending' && 'rotate-180')}>
-									<path d="M12 21V4M5 11l7-7 7 7"/>
-								</svg>
-							</button> : title}
+						const name = value ? <button type="button" className="group flex cursor-pointer items-center gap-2 outline-offset-2 outline-current focus-visible:outline-2"
+							onClick={() => changeSort({ title, direction: direction === 'ascending' ? 'descending' : 'ascending' })}>
+							{title}
+							<svg viewBox="0 0 24 24" aria-hidden className={twMerge('size-[0.8em] fill-none stroke-current stroke-2', !direction && 'opacity-0 group-hover:opacity-50', direction === 'descending' && 'rotate-180')}>
+								<path d="M12 21V4M5 11l7-7 7 7"/>
+							</svg>
+						</button> : title
+						// Without its own name, the column would also have the one of its filter, read with each cell
+						return <th key={title} scope="col" aria-label={filter && title} aria-sort={direction} className={twMerge('sticky top-0 z-1 h-(--head) px-[0.6rem] py-1.5 text-lg font-light whitespace-nowrap sm:text-[1.4rem]', heads[appearance])}>
+							{filter ? <div className="flex items-center gap-1">
+								{name}
+								<ColumnFilter label={`${filterLabel} ${title}`} value={filters[title]} onChange={text => changeFilter(title, text)} color={color}/>
+							</div> : name}
 						</th>
 					})}
 				</tr>

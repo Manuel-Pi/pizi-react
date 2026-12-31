@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, fn } from 'storybook/test'
+import { expect, fn, screen, waitFor } from 'storybook/test'
 import { showAlert, Alerts } from '../../Feedback/Alert/Alerts'
 import { Button } from '../../Controls/Button/Button'
-import { Table, type TableColumn, type TableSort } from './Table'
+import { Table, type TableColumn, type TableFilters, type TableSort } from './Table'
 
 const sizes = ['Small', 'Medium', 'Large']
 const products = ['Zucchini', 'Éclair', 'apple', 'Bread 10', 'Bread 2', 'Coffee', 'Water', 'Milk', 'Honey', 'Tea', 'Sugar', 'Rice']
@@ -34,19 +34,46 @@ export const Fill: Story = { args: { appearance: 'fill' } }
 
 export const Paginated: Story = { args: { pageSize: 5 } }
 
+/** The text is searched without case nor accents. Closing a filter at once, or going to another one, loses nothing */
+export const Filters: Story = {
+	args: { pageSize: 5, columns: columns.map(column => column.title === 'Size' ? column : { ...column, filter: 'text' }) },
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole('button', { name: 'Page 3' }))
+		for(const [name, text] of [['Filter Name', 'ECL'], ['Filter Price', '.5']]) {
+			await userEvent.click(canvas.getByRole('button', { name }))
+			await userEvent.type(await screen.findByRole('searchbox', { name }), `${text}{Escape}`)
+		}
+		await waitFor(() => expect(canvas.getByRole('button', { name: 'Filter Price: .5' })).toHaveFocus())
+		await expect(canvas.getByRole('button', { name: 'Filter Name: ECL' })).toBeVisible()
+		await expect(canvas.getAllByRole('row')).toHaveLength(2)
+		await expect(canvas.getByRole('cell', { name: 'Éclair' })).toBeVisible()
+		await expect(canvas.queryByRole('navigation')).toBeNull()
+		await expect(canvas.getByRole('columnheader', { name: 'Name' })).toHaveAttribute('aria-sort', 'ascending')
+	}
+}
+
 const ids = Array.from({ length: 42 }, (_, index) => index + 1)
 
-/** The database sorts, and sends one page: the sort and the page are usually in the URL */
+/** The database filters, sorts, and sends one page: all this is usually in the URL */
 export const WithDatabase: Story = {
 	render: ({ color, appearance, striped }) => {
 		const [page, setPage] = useState(1)
 		const [sort, setSort] = useState<TableSort>({ title: 'Id', direction: 'ascending' })
-		const database = sort.direction === 'ascending' ? ids : ids.toReversed()
+		const [filters, setFilters] = useState<TableFilters>({})
+		const found = ids.filter(id => `Item ${id}`.includes(filters.Name ?? ''))
+		const database = sort.direction === 'ascending' ? found : found.toReversed()
 		return <Table color={color} appearance={appearance} striped={striped}
 			data={database.slice((page - 1) * 5, page * 5).map(id => ({ id }))}
-			columns={[{ title: 'Id', value: row => row.id }, { title: 'Name', render: row => `Item ${row.id}` }]}
+			columns={[{ title: 'Id', value: row => row.id }, { title: 'Name', render: row => `Item ${row.id}`, filter: 'text' }]}
+			filters={filters} onFiltersChange={filters => { setFilters(filters); setPage(1) }}
 			sort={sort} onSortChange={sort => { setSort(sort); setPage(1) }}
-			pageSize={5} page={page} pageCount={Math.ceil(ids.length / 5)} onPageChange={setPage}/>
+			pageSize={5} page={page} pageCount={Math.ceil(found.length / 5)} onPageChange={setPage}/>
+	},
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.click(canvas.getByRole('button', { name: 'Filter Name' }))
+		await userEvent.type(await screen.findByRole('searchbox'), '4')
+		await waitFor(() => expect(canvas.getAllByRole('row').map(row => row.textContent).slice(1)).toEqual(['4Item 4', '14Item 14', '24Item 24', '34Item 34', '40Item 40']))
+		await expect(canvas.getByText('1/2')).toBeVisible()
 	}
 }
 

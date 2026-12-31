@@ -130,6 +130,8 @@ const [params, setParams] = useSearchParams()
 	onSearch={search => setParams({ search }, { replace: true, preventScrollReset: true })}/>
 ```
 
+`filter: 'text'` on a column of `Table` puts the same field behind a button of its title. `Table` filters its `data`, or leaves it to the server with `filters` and `onFiltersChange`.
+
 ### Alerts
 
 `showAlert` only works in the browser: call it in an event or an effect.
