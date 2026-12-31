@@ -1,10 +1,11 @@
 import { faArchway } from '@fortawesome/free-solid-svg-icons/faArchway'
+import { faComments } from '@fortawesome/free-solid-svg-icons/faComments'
 import { faCompass } from '@fortawesome/free-solid-svg-icons/faCompass'
 import { faHeadphones } from '@fortawesome/free-solid-svg-icons/faHeadphones'
 import { faHouse } from '@fortawesome/free-solid-svg-icons/faHouse'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { MemoryRouter, useLocation } from 'react-router'
-import { expect, screen, waitFor } from 'storybook/test'
+import { expect, fn, screen, waitFor } from 'storybook/test'
 import { Button } from '../../Controls/Button/Button'
 import { MenuApp } from './MenuApp'
 
@@ -41,6 +42,29 @@ export const Border: Story = { args: { appearance: 'border' } }
 export const Fill: Story = { args: { appearance: 'fill' } }
 
 export const TopAndBottom: Story = { args: { menuTop: <p>Shown above the links</p>, menuBottom: <p>Shown below the links</p> } }
+
+const onChat = fn()
+
+/** A long name is cut, and the actions still work when the menu is open */
+export const Actions: Story = {
+	globals: { viewport: { value: 'mobile1' } },
+	args: {
+		user: 'Marie-Antoinette de la Tour-Saint-Germain',
+		actions: <Button appearance="simple" icon={faComments} aria-label="Chat" className="[&_svg]:size-6" onClick={onChat}/>
+	},
+	play: async ({ canvas, userEvent }) => {
+		onChat.mockClear()
+		const chat = canvas.getByRole('button', { name: 'Chat' }), menu = canvas.getByRole('button', { name: 'Menu' })
+		await expect(chat.getBoundingClientRect().right).toBeLessThan(menu.getBoundingClientRect().left)
+		await expect(menu.getBoundingClientRect().right).toBeLessThanOrEqual(innerWidth)
+
+		await userEvent.click(menu)
+		await screen.findByRole('dialog', { name: 'Menu' })
+		await expect(canvas.getByRole('button', { name: 'Chat' })).toBe(chat)
+		await userEvent.click(chat)
+		await expect(onChat).toHaveBeenCalledOnce()
+	}
+}
 
 /** On a phone, the button at the bottom stays visible */
 export const Phone: Story = {

@@ -30,6 +30,8 @@ export interface MenuAppProps {
 	/** A link to the homepage: give it a name for screen readers, with `alt` or `aria-label` */
 	logo?: ReactNode
 	user?: ReactNode
+	/** Your own buttons in the bar, before the one of the menu. They stay mounted when it opens */
+	actions?: ReactNode
 	/** Shown above and below the links, in the open menu */
 	menuTop?: ReactNode
 	menuBottom?: ReactNode
@@ -38,7 +40,7 @@ export interface MenuAppProps {
 	className?: string
 }
 
-export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, color = 'main', appearance = 'simple', className }: MenuAppProps) => {
+export const MenuApp = ({ links, children, logo, user, actions, menuTop, menuBottom, color = 'main', appearance = 'simple', className }: MenuAppProps) => {
 	const [open, setOpen] = useState(false)
 	const { key } = useLocation()
 	// Once the new page is there, whatever the link: a link of the menu, of menuTop, or the back button
@@ -50,7 +52,10 @@ export const MenuApp = ({ links, children, logo, user, menuTop, menuBottom, colo
 			<header data-tone={color} className={twMerge('sticky top-0 z-2001 flex h-12 shrink-0 items-center gap-5 px-2', bars[appearance])}>
 				{logo && <Link to="/" className="flex rounded-(--radius-pizi) text-inherit outline-current focus-visible:outline-2">{logo}</Link>}
 				{user && <span className="flex min-w-0 items-center gap-2 text-lg [&>svg]:size-6 [&>svg]:shrink-0"><Icon icon={faUser}/><span className="truncate">{user}</span></span>}
-				<Dialog.Trigger render={<Button appearance="simple" className="ml-auto [&_svg]:size-7" icon={open ? <CrossIcon/> : barsIcon} aria-label="Menu"/>}/>
+				<div className="ml-auto flex shrink-0 items-center gap-2">
+					{actions}
+					<Dialog.Trigger render={<Button appearance="simple" className="[&_svg]:size-7" icon={open ? <CrossIcon/> : barsIcon} aria-label="Menu"/>}/>
+				</div>
 			</header>
 			<main inert={open} className="grow">{children}</main>
 		</div>
