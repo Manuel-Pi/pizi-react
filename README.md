@@ -75,7 +75,7 @@ export default () => <MenuApp links={[{ to: '/', title: 'Home' }]}><Outlet/></Me
 | Controls | `Button`, `ButtonGroup`, `Menu` and `MenuItem`, `Pagination`, `Switch`, `Tooltip` |
 | Data | `Avatar`, `Badge`, `Icon`, `Json`, `List` and `ListItem`, `Table` |
 | Feedback | `Alerts` and `showAlert`, `ErrorScreen`, `Progress`, `Spinner` |
-| Inputs | `CheckBox`, `ListInput`, `NumberInput`, `RadioInput`, `SelectInput` (`searchable` for a long list), `TextArea`, `TextInput` |
+| Inputs | `CheckBox`, `ListInput`, `NumberInput`, `RadioInput`, `SearchInput`, `SelectInput` (`searchable` for a long list), `TextArea`, `TextInput` |
 
 Most of them share these props:
 
@@ -118,6 +118,17 @@ export default ({ actionData }: Route.ComponentProps) =>
 ```
 
 Give a `locale` to `NumberInput` if its numbers can reach 1000: the server and the browser may not write them the same way.
+
+### Search and filters
+
+`SearchInput` calls `onSearch` when the typing stops, after a `delay` of 300 ms by default. With the search in the URL, the `loader` of the page gets it, and React Router cancels the request before.
+
+```tsx
+const [params, setParams] = useSearchParams()
+
+<SearchInput label="Search" value={params.get('search') ?? ''}
+	onSearch={search => setParams({ search }, { replace: true, preventScrollReset: true })}/>
+```
 
 ### Alerts
 
