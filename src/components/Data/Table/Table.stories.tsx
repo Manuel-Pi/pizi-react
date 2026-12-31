@@ -86,6 +86,24 @@ export const ClickableRows: Story = {
 	render: args => <><Table {...args}/><Alerts/></>
 }
 
+/** On the row or on its first column, but not on a button of the row */
+export const DoubleClick: Story = {
+	args: {
+		onRowClick: fn(),
+		onRowDoubleClick: fn(),
+		columns: [...columns, { title: 'Actions', render: () => <Button size="small">Delete</Button> }]
+	},
+	play: async ({ args, canvas, userEvent }) => {
+		await userEvent.dblClick(canvas.getByRole('cell', { name: '11.50 €' }))
+		await userEvent.dblClick(canvas.getByRole('button', { name: 'Coffee' }))
+		await userEvent.dblClick(canvas.getAllByRole('button', { name: 'Delete' })[0])
+		const coffee = expect.objectContaining({ name: 'Coffee' })
+		await expect(args.onRowDoubleClick).toHaveBeenCalledTimes(2)
+		await expect(args.onRowDoubleClick).toHaveBeenNthCalledWith(1, coffee)
+		await expect(args.onRowDoubleClick).toHaveBeenNthCalledWith(2, coffee)
+	}
+}
+
 /** Sorts, changes the page and opens a row without a mouse */
 export const Keyboard: Story = {
 	args: { pageSize: 5, onRowClick: fn() },

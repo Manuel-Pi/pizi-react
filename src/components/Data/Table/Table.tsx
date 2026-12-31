@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { Autocomplete } from '@base-ui/react/autocomplete'
 import { twMerge } from 'tailwind-merge'
 import type { Appeareance, Color } from '../../../utils/PiziComponent/PiziComponent'
@@ -29,6 +29,9 @@ const feet: Record<Appeareance, string> = {
 
 // box-content: the borders come on top of it. A row is one line of text and its padding
 const height = 'box-content h-[calc(var(--head)+var(--rows)*(1lh+0.8rem)+var(--foot))] [--foot:2.5rem] [--head:2.5625rem] sm:[--head:3rem]'
+
+/** A link, a button or a field of the row keeps its own click */
+const isOnRow = ({ target, currentTarget }: MouseEvent) => (target as Element).closest('tr, a, button, label, input, select, textarea, [tabindex]') === currentTarget
 
 export interface TableColumn<Row> {
 	title: string
@@ -71,6 +74,8 @@ export interface TableProps<Row> {
 	onPageChange?: (page: number) => void
 	/** Makes the rows clickable, and shows the last one clicked. The first column becomes a button for the keyboard: it cannot contain a link or a button */
 	onRowClick?: (row: Row) => void
+	/** A shortcut for the mouse, after two `onRowClick`: also give a button that does the same, for the keyboard */
+	onRowDoubleClick?: (row: Row) => void
 	striped?: boolean
 	color?: Color
 	appearance?: Appeareance
@@ -78,7 +83,7 @@ export interface TableProps<Row> {
 }
 
 export const Table = <Row extends { id: string | number }>({
-	columns, data, onRowClick, striped = true, color = 'main', appearance = 'simple', className,
+	columns, data, onRowClick, onRowDoubleClick, striped = true, color = 'main', appearance = 'simple', className,
 	defaultSort, sort: givenSort, onSortChange,
 	filters: givenFilters = {}, onFiltersChange, filterLabel = 'Filter',
 	pageSize, page: givenPage = 1, pageCount: givenPageCount = 1, onPageChange
@@ -152,12 +157,12 @@ export const Table = <Row extends { id: string | number }>({
 				{rows.map(row => <tr key={row.id} className={twMerge(onRowClick && 'cursor-pointer transition-colors', row.id === selected
 						? appearance === 'fill' ? 'bg-(--on-tone) text-(--tone) [--inner-tone:var(--tone)] [--on-inner-tone:var(--on-tone)]' : filled
 						: [striped && 'even:bg-current/10', onRowClick && 'hover:bg-current/15 active:bg-current/30'])}
-					// A link, a button or a field of the row keeps its own click
-					onClick={onRowClick && (({ target, currentTarget }) => (target as Element).closest('tr, a, button, label, input, select, textarea, [tabindex]') === currentTarget && select(row))}>
+					onClick={onRowClick && (event => isOnRow(event) && select(row))}
+					onDoubleClick={onRowDoubleClick && (event => isOnRow(event) && onRowDoubleClick(row))}>
 					{columns.map(({ title, value, render }, index) => {
 						const content = render ? render(row) : value?.(row)
 						return <td key={title} className="px-[0.6rem] py-[0.4rem]">
-							{onRowClick && index === 0 ? <button type="button" aria-current={row.id === selected} className="cursor-pointer text-left outline-offset-2 outline-current focus-visible:outline-2" onClick={() => select(row)}>{content}</button> : content}
+							{onRowClick && index === 0 ? <button type="button" aria-current={row.id === selected} className="cursor-pointer text-left outline-offset-2 outline-current focus-visible:outline-2" onClick={() => select(row)} onDoubleClick={() => onRowDoubleClick?.(row)}>{content}</button> : content}
 						</td>
 					})}
 				</tr>)}
