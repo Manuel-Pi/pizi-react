@@ -4,11 +4,12 @@ import { renderToString } from 'react-dom/server'
 import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router'
 import * as pizi from './index'
 
-const { Accordion, AccordionItem, Alerts, Avatar, Badge, Button, ButtonGroup, CheckBox, ErrorScreen, Json, List, ListInput, ListItem, Menu, MenuApp, MenuItem, Modal, NumberInput, Pagination, Progress, RadioInput, SearchInput, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextArea, TextInput, Tooltip } = pizi
+const { Accordion, AccordionItem, Alerts, Avatar, BackLink, Badge, Button, ButtonGroup, CheckBox, ErrorScreen, Json, List, ListInput, ListItem, Menu, MenuApp, MenuItem, Modal, NumberInput, Pagination, Progress, RadioInput, SearchInput, SelectInput, Spinner, Switch, Tab, Table, Tabs, TextArea, TextInput, Tooltip } = pizi
 
 const components: Record<string, ReactElement> = {
 	Accordion: <Accordion><AccordionItem title="visible">a</AccordionItem></Accordion>,
 	Avatar: <Avatar name="visible"/>,
+	BackLink: <BackLink to="/">visible</BackLink>,
 	Badge: <Badge>visible</Badge>,
 	Button: <Button>visible</Button>,
 	ButtonGroup: <ButtonGroup><Button>visible</Button></ButtonGroup>,
