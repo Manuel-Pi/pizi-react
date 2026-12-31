@@ -24,6 +24,10 @@
 	--animate-tada: tada 1.4s;
 	--animate-breathe: breathe 1s ease-in-out infinite;
 	--animate-slide: slide 1.5s ease-in-out infinite;
+	/* The three parts of TitleScreen, at the same time */
+	--animate-title: title 1.8s cubic-bezier(0.65, 0, 0.35, 1);
+	--animate-title-room: title-room 1.8s cubic-bezier(0.65, 0, 0.35, 1);
+	--animate-title-content: title-content 1.8s ease-out;
 }
 
 /* No animation for the people who asked their system for less of them */
@@ -39,6 +43,19 @@
 	@keyframes slide {
 		from { translate: -100%; }
 		to { translate: 300%; }
+	}
+	@keyframes title {
+		from { opacity: 0; scale: var(--title-scale); }
+		20% { opacity: 1; }
+		40% { scale: var(--title-scale); }
+		85%, to { scale: 1; }
+	}
+	@keyframes title-room {
+		from, 40% { grid-template-rows: 0fr; }
+		85%, to { grid-template-rows: 1fr; }
+	}
+	@keyframes title-content {
+		from, 70% { opacity: 0; translate: 0 1rem; }
 	}
 }
 
