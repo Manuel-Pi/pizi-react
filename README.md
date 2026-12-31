@@ -73,7 +73,7 @@ export default () => <MenuApp links={[{ to: '/', title: 'Home' }]}><Outlet/></Me
 |---|---|
 | Containers | `Accordion` and `AccordionItem`, `MenuApp`, `Modal` and `ModalClose`, `Tabs` and `Tab` |
 | Controls | `BackLink`, `Button`, `ButtonGroup`, `Menu` and `MenuItem`, `Pagination`, `Switch`, `Tooltip` |
-| Data | `Avatar`, `Badge`, `Icon`, `Json`, `List` and `ListItem`, `Table` |
+| Data | `Avatar`, `Badge`, `BarChart`, `Icon`, `Json`, `List` and `ListItem`, `Stat`, `Table` |
 | Feedback | `Alerts` and `showAlert`, `ErrorScreen`, `Progress`, `Spinner` |
 | Inputs | `CheckBox`, `ListInput`, `NumberInput`, `RadioInput`, `SearchInput`, `SelectInput` (`searchable` for a long list), `TextArea`, `TextInput` |
 
