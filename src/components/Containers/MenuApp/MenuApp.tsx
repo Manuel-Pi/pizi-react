@@ -29,8 +29,11 @@ export interface MenuAppProps {
 	children: ReactNode
 	/** A link to the homepage: give it a name for screen readers, with `alt` or `aria-label` */
 	logo?: ReactNode
+	/** The name of the app, next to the logo and in the same link */
+	title?: ReactNode
+	/** On the right, next to the menu. Cut when it is too long for the bar */
 	user?: ReactNode
-	/** Your own buttons in the bar, before the one of the menu. They stay mounted when it opens */
+	/** Your own buttons in the bar, before the user. They stay mounted when the menu opens */
 	actions?: ReactNode
 	/** Shown above and below the links, in the open menu */
 	menuTop?: ReactNode
@@ -40,7 +43,7 @@ export interface MenuAppProps {
 	className?: string
 }
 
-export const MenuApp = ({ links, children, logo, user, actions, menuTop, menuBottom, color = 'main', appearance = 'simple', className }: MenuAppProps) => {
+export const MenuApp = ({ links, children, logo, title, user, actions, menuTop, menuBottom, color = 'main', appearance = 'simple', className }: MenuAppProps) => {
 	const [open, setOpen] = useState(false)
 	const { key } = useLocation()
 	// Once the new page is there, whatever the link: a link of the menu, of menuTop, or the back button
@@ -49,11 +52,11 @@ export const MenuApp = ({ links, children, logo, user, actions, menuTop, menuBot
 	// Not modal: the bar stays usable, and the page is inert instead
 	return <Dialog.Root open={open} onOpenChange={setOpen} modal={false}>
 		<div className={twMerge('flex min-h-dvh flex-col', className)}>
-			<header data-tone={color} className={twMerge('sticky top-0 z-2001 flex h-12 shrink-0 items-center gap-5 px-2', bars[appearance])}>
-				{logo && <Link to="/" className="flex rounded-(--radius-pizi) text-inherit outline-current focus-visible:outline-2">{logo}</Link>}
-				{user && <span className="flex min-w-0 items-center gap-2 text-lg [&>svg]:size-6 [&>svg]:shrink-0"><Icon icon={faUser}/><span className="truncate">{user}</span></span>}
-				<div className="ml-auto flex shrink-0 items-center gap-2">
+			<header data-tone={color} className={twMerge('sticky top-0 z-2001 flex h-12 shrink-0 items-center gap-3 px-2', bars[appearance])}>
+				{(logo || title) && <Link to="/" className="flex shrink-0 items-center gap-2 rounded-(--radius-pizi) text-xl text-inherit no-underline outline-current focus-visible:outline-2">{logo}{title}</Link>}
+				<div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
 					{actions}
+					{user && <span className="flex min-w-0 items-center gap-2 text-lg [&>svg]:size-6 [&>svg]:shrink-0"><Icon icon={faUser}/><span className="truncate">{user}</span></span>}
 					<Dialog.Trigger render={<Button appearance="simple" className="[&_svg]:size-7" icon={open ? <CrossIcon/> : barsIcon} aria-label="Menu"/>}/>
 				</div>
 			</header>

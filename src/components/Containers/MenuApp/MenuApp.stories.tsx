@@ -66,6 +66,20 @@ export const Actions: Story = {
 	}
 }
 
+/** The name of the app stays whole: only a long username is cut */
+export const Title: Story = {
+	globals: { viewport: { value: 'mobile1' } },
+	args: { ...Actions.args, title: 'Pizi Pizza' },
+	play: async ({ canvas }) => {
+		const home = canvas.getByRole('link', { name: 'Home Pizi Pizza' }), user = canvas.getByText(/^Marie/)
+		const parts = [home, canvas.getByRole('button', { name: 'Chat' }), user, canvas.getByRole('button', { name: 'Menu' })].map(part => part.getBoundingClientRect())
+		for(const [index, { left }] of parts.entries()) await expect(left).toBeGreaterThanOrEqual(parts[index - 1]?.right ?? 0)
+		await expect(parts[3].right).toBeLessThanOrEqual(innerWidth)
+		await expect(home.scrollWidth).toBe(home.clientWidth)
+		await expect(user.scrollWidth).toBeGreaterThan(user.clientWidth)
+	}
+}
+
 /** On a phone, the button at the bottom stays visible */
 export const Phone: Story = {
 	globals: { viewport: { value: 'mobile1' } },

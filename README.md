@@ -63,7 +63,7 @@ export const Layout = ({ children }: { children: ReactNode }) =>
 export default () => <MenuApp links={[{ to: '/', title: 'Home' }]}><Outlet/></MenuApp>
 ```
 
-`actions` puts your own buttons in the bar of `MenuApp`, before the one of the menu: `actions={<Button appearance="simple" icon={faBell} aria-label="Notifications"/>}`.
+`actions` puts your own buttons in the bar of `MenuApp`, before the user and the button of the menu: `actions={<Button appearance="simple" icon={faBell} aria-label="Notifications"/>}`.
 
 ## Components
 
