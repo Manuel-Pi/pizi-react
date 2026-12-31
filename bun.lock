@@ -7,7 +7,7 @@
       "dependencies": {
         "@base-ui/react": "~1.10.0",
         "@fortawesome/free-solid-svg-icons": "^7.3.1",
-        "pizi-utils": "git+ssh://git@github.com/Manuel-Pi/pizi-utils.git#v0.6.0",
+        "pizi-utils": "git+ssh://git@github.com/Manuel-Pi/pizi-utils.git#v0.7.0",
         "tailwind-merge": "^3.7.3",
       },
       "devDependencies": {
@@ -441,7 +441,7 @@
 
     "picomatch": ["picomatch@4.0.7", "", {}, "sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA=="],
 
-    "pizi-utils": ["pizi-utils@git+ssh://git@github.com/Manuel-Pi/pizi-utils.git#aca5a7e61201cdade8915f6fe252d3bb731aa953", { "peerDependencies": { "pino": "^10", "pino-pretty": "^13", "zod": "^4" }, "optionalPeers": ["pino", "pino-pretty", "zod"] }, "aca5a7e61201cdade8915f6fe252d3bb731aa953"],
+    "pizi-utils": ["pizi-utils@git+ssh://git@github.com/Manuel-Pi/pizi-utils.git#ec45093f7436b5143783f51c835eb58e632dff29", { "peerDependencies": { "pino": "^10", "pino-pretty": "^13", "zod": "^4" }, "optionalPeers": ["pino", "pino-pretty", "zod"] }, "ec45093f7436b5143783f51c835eb58e632dff29"],
 
     "playwright": ["playwright@1.66.1", "", { "dependencies": { "playwright-core": "1.66.1" }, "bin": "cli.js" }, "sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw=="],
 
